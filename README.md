@@ -153,7 +153,7 @@ On first launch, a short **welcome screen** introduces Rebornix. You can switch 
 - [ ] 🧾 **Licenses**: note down Office and other paid software license keys
 - [ ] 🔒 **BitLocker**: if you use it, save your recovery key
 
-**3. Check the backup folder.** If you see **Rebornix.exe, Drivers, WiFi, Data, Backups** in a folder like `D:\Rebornix`, you're ready. ✅
+**3. Check the backup folder.** If you see **Rebornix.exe, Drivers, WiFi, Data, Backups** in a folder like `D:\Rebornix`, press **Check backup** on the page you are on. When it says the backup is intact, you're ready. ✅
 
 ### 🅱️ During the reinstall
 

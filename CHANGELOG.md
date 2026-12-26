@@ -4,6 +4,10 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+### Added
+- **Check backup** (Restore page, and after a backup): reads every file in the backup and tells you if something is missing, damaged or unreadable before you wipe the PC. It changes nothing.
+- A backup now records the size and SHA-256 fingerprint of each file in `Data\checksums.json`. Backups made with older versions can still be checked, but only for missing files.
+
 ## [1.5.0] - 2026-12-23
 
 ### Changed

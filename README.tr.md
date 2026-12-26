@@ -127,7 +127,7 @@ Program ilk açılışta İngilizce başlar ve seni kısa bir **karşılama ekra
 - [ ] 🧾 **Lisanslar**: Office ve ücretli programların lisans anahtarlarını not et
 - [ ] 🔒 **BitLocker** kullanıyorsan kurtarma anahtarını kaydet
 
-**3. Yedek klasörünü kontrol et.** `D:\Rebornix` gibi klasörde **Rebornix.exe, Drivers, WiFi, Data, Backups** görüyorsan hazırsın. ✅
+**3. Yedek klasörünü kontrol et.** `D:\Rebornix` gibi klasörde **Rebornix.exe, Drivers, WiFi, Data, Backups** görüyorsan açık olan sayfadaki **Yedeği kontrol et**'e bas. "Yedek sağlam" yazınca hazırsın. ✅
 
 ### 🅱️ Format sırasında
 
