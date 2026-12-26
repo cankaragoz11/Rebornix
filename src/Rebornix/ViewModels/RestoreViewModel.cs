@@ -116,6 +116,14 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
         SelectedCandidate = c;
     }
 
+    [RelayCommand]
+    private Task VerifyBackupAsync()
+    {
+        if (_layout is not null) return _app.VerifyBackupAsync(_layout);
+        _app.Dialogs.Warn(Loc.Get("Verify_Title"), Loc.Get("Restore_NoBackupSelected"));
+        return Task.CompletedTask;
+    }
+
     partial void OnSelectedCandidateChanged(BackupCandidate? value)
     {
         if (value is null) return;

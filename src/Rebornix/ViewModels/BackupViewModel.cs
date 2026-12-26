@@ -403,6 +403,18 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
                                   DriverService.DirSize(layout.BackupsDir) + DriverService.DirSize(layout.WindowsSettingsDir);
             Json.Write(layout.ManifestFile, manifest);
             _app.Settings.Current.LastBackupRoot = layout.Root;
+            // Her dosyanın özeti: "Yedeği kontrol et" sonradan bozulan ya da silinen dosyayı bununla bulur
+            try
+            {
+                var n = await BackupVerifyService.WriteChecksumsAsync(layout, _app.PercentReporter("Verify_Recording"), ct);
+                lines.Add(Loc.F("Sum_Checksums", n));
+            }
+            catch (Exception ex)
+            {
+                // Özetler yazılamasa ya da kullanıcı bu adımı iptal etse de yedeğin kendisi tamamdır
+                Log.Warn(Loc.F("Verify_RecordFailed", ex.Message));
+                lines.Add(Loc.F("Verify_RecordFailed", ex.Message));
+            }
         }
 
         lines.Add(Loc.F("Sum_Total", SafePath.FormatBytes(manifest.TotalBytes)));
@@ -420,6 +432,12 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
         _app.Dialogs.Show(manifest.Errors.Count == 0 ? DialogKind.Info : DialogKind.Warning,
             Loc.Get("Backup_DoneTitle"), string.Join("\n", lines), Loc.Get("Btn_Ok"));
     }
+
+    [RelayCommand]
+    private Task VerifyBackupAsync() =>
+        string.IsNullOrWhiteSpace(_app.Settings.Current.LastBackupRoot)
+            ? Task.CompletedTask
+            : _app.VerifyBackupAsync(new BackupLayout(_app.Settings.Current.LastBackupRoot));
 
     /// <summary>Önceki yedek silinmez; _PreviousBackup_TARİH klasörüne taşınır.</summary>
     private static void MovePreviousBackup(BackupLayout layout)
@@ -448,7 +466,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             Directory.Move(dir, Path.Combine(dest, Path.GetFileName(dir)));
         }
         var dataDest = Path.Combine(dest, "Data");
-        foreach (var f in new[] { layout.ManifestFile, layout.AppsFile, layout.ManualAppsFile, layout.AllProgramsFile, layout.ProgressFile })
+        foreach (var f in new[] { layout.ManifestFile, layout.AppsFile, layout.ManualAppsFile, layout.AllProgramsFile, layout.ProgressFile, layout.ChecksumsFile })
         {
             if (!File.Exists(f)) continue;
             Directory.CreateDirectory(dataDest);

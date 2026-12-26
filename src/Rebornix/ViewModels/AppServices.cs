@@ -27,6 +27,42 @@ public sealed class AppServices
     /// <summary>Bu oturumda geri yükleme noktası zaten soruldu/oluşturuldu mu?</summary>
     public bool RestorePointHandled { get; set; }
 
+    /// <summary>İlerlemeyi yalnızca yüzde değişince bildirir (binlerce küçük dosyada arayüzü yormaz).</summary>
+    public Action<double, string> PercentReporter(string statusKey)
+    {
+        var last = -1;
+        return (percent, file) =>
+        {
+            if ((int)percent == last) return;
+            last = (int)percent;
+            Operation.Report(percent, Helpers.Loc.F(statusKey, file));
+        };
+    }
+
+    /// <summary>Yedeği baştan sona okuyup sonucu gösterir. Hiçbir şeyi değiştirmez, Deneme Modunda da gerçekten çalışır.</summary>
+    public Task VerifyBackupAsync(BackupLayout layout) =>
+        Operation.RunAsync(Helpers.Loc.Get("Verify_Title"), async ct =>
+        {
+            var r = await BackupVerifyService.VerifyAsync(layout, PercentReporter("Verify_Reading"), ct);
+            foreach (var p in r.Problems) Log.Warn(p);
+
+            const int shown = 10;
+            var lines = new List<string>();
+            var size = Helpers.SafePath.FormatBytes(r.Bytes);
+            if (r.Ok) lines.Add(Helpers.Loc.F(r.HasChecksums ? "Verify_Ok" : "Verify_OkOld", r.Files, size));
+            else
+            {
+                lines.Add(Helpers.Loc.F("Verify_Bad", r.Problems.Count));
+                lines.AddRange(r.Problems.Take(shown).Select(p => "  • " + p));
+                if (r.Problems.Count > shown) lines.Add(Helpers.Loc.F("Verify_More", r.Problems.Count - shown));
+                lines.Add(Helpers.Loc.Get("Verify_BadAdvice"));
+            }
+            if (File.Exists(layout.WifiFile)) lines.Add(Helpers.Loc.Get("Verify_WifiNote"));
+            if (r.Ok) Log.Success(lines[0]);
+            Dialogs.Show(r.Ok ? DialogKind.Info : DialogKind.Warning, Helpers.Loc.Get("Verify_Title"),
+                string.Join("\n\n", r.Ok ? lines : [string.Join("\n", lines)]), Helpers.Loc.Get("Btn_Ok"));
+        });
+
     /// <summary>
     /// Önemli sistem değişikliğinden önce geri yükleme noktası önerir (oturum başına bir kez).
     /// </summary>

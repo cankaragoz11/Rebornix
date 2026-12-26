@@ -211,6 +211,8 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                    <Button Content="{h:Loc Verify_Button}" Command="{Binding VerifyBackupCommand}" ToolTip="{h:Loc Verify_Tip}"
+                            HorizontalAlignment="Left" Margin="0,12,0,0" />
                 </StackPanel>
             </Border>
         </StackPanel>
