@@ -63,6 +63,45 @@ public sealed class AppServices
                 string.Join("\n\n", r.Ok ? lines : [string.Join("\n", lines)]), Helpers.Loc.Get("Btn_Ok"));
         });
 
+    /// <summary>İki yedeğin listelerini karşılaştırıp farkı gösterir. Hiçbir şeyi değiştirmez.</summary>
+    public Task CompareBackupsAsync(BackupLayout here, BackupLayout other) =>
+        Operation.RunAsync(Helpers.Loc.Get("Compare_Title"), async ct =>
+        {
+            var sections = await Task.Run(() => BackupCompareService.Compare(here, other), ct);
+            Log.Info(CompareText(sections, here, other, int.MaxValue));
+            Dialogs.Show(sections.Any(s => s.Missing.Count > 0 || s.NotHere) ? DialogKind.Warning : DialogKind.Info,
+                Helpers.Loc.Get("Compare_Title"), CompareText(sections, here, other, 12), Helpers.Loc.Get("Btn_Ok"));
+        });
+
+    internal static string CompareText(IReadOnlyList<CompareSection> sections, BackupLayout here, BackupLayout other, int max)
+    {
+        var text = new List<string> { Helpers.Loc.F("Compare_Which", here.Root, other.Root) };
+        var same = sections.Where(s => s.Same).Select(s => s.Title).ToList();
+        if (same.Count == sections.Count) text.Add(Helpers.Loc.Get("Compare_NoDifference"));
+        else
+        {
+            foreach (var s in sections.Where(s => !s.Same))
+            {
+                var lines = new List<string> { s.Title };
+                if (s.NotHere) lines.Add("  " + Helpers.Loc.Get("Compare_NotHere"));
+                if (s.NotThere) lines.Add("  " + Helpers.Loc.Get("Compare_NotThere"));
+                Add(lines, "Compare_Missing", s.Missing);
+                Add(lines, "Compare_Added", s.Added);
+                text.Add(string.Join("\n", lines));
+            }
+            if (same.Count > 0) text.Add(Helpers.Loc.F("Compare_Same", string.Join(", ", same)));
+        }
+        return string.Join("\n\n", text);
+
+        void Add(List<string> lines, string key, IReadOnlyList<string> items)
+        {
+            if (items.Count == 0) return;
+            lines.Add("  " + Helpers.Loc.F(key, items.Count));
+            lines.AddRange(items.Take(max).Select(i => "    • " + i));
+            if (items.Count > max) lines.Add("    " + Helpers.Loc.F("Verify_More", items.Count - max));
+        }
+    }
+
     /// <summary>
     /// Önemli sistem değişikliğinden önce geri yükleme noktası önerir (oturum başına bir kez).
     /// </summary>

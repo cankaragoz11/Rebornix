@@ -124,6 +124,28 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
         return Task.CompletedTask;
     }
 
+    [RelayCommand]
+    private Task CompareBackupAsync()
+    {
+        if (_layout is null)
+        {
+            _app.Dialogs.Warn(Loc.Get("Compare_Title"), Loc.Get("Restore_NoBackupSelected"));
+            return Task.CompletedTask;
+        }
+        var dlg = new OpenFolderDialog { Title = Loc.Get("Compare_ChooseFolder") };
+        return dlg.ShowDialog() == true ? CompareWithAsync(dlg.FolderName) : Task.CompletedTask;
+    }
+
+    internal Task CompareWithAsync(string folder)
+    {
+        var other = new BackupLayout(folder);
+        var problem = !other.LooksLikeBackup() ? "Restore_NotABackup"
+            : string.Equals(other.Root, Layout.Root, StringComparison.OrdinalIgnoreCase) ? "Compare_SameFolder" : null;
+        if (problem is null) return _app.CompareBackupsAsync(Layout, other);
+        _app.Dialogs.Warn(Loc.Get("Compare_Title"), Loc.Get(problem));
+        return Task.CompletedTask;
+    }
+
     partial void OnSelectedCandidateChanged(BackupCandidate? value)
     {
         if (value is null) return;
