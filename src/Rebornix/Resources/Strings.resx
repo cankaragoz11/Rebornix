@@ -665,4 +665,23 @@ Just want to install apps → Quick Install</value></data>
   <data name="Home_RestoreCta" xml:space="preserve"><value>Start restore</value></data>
   <data name="Home_StepNote" xml:space="preserve"><value>Keep the backup on a second disk or USB stick. The disk Windows is installed on is wiped during the reinstall.</value></data>
   <data name="Wel_FormatLine" xml:space="preserve"><value>Windows is reinstalled</value></data>
+  <data name="Verify_Title" xml:space="preserve"><value>Check the backup</value></data>
+  <data name="Verify_Button" xml:space="preserve"><value>Check backup</value></data>
+  <data name="Verify_Tip" xml:space="preserve"><value>Reads every file in the backup and tells you if something is missing or damaged. Changes nothing.</value></data>
+  <data name="Verify_Recording" xml:space="preserve"><value>Recording file fingerprints: {0}</value></data>
+  <data name="Verify_Reading" xml:space="preserve"><value>Checking: {0}</value></data>
+  <data name="Verify_RecordFailed" xml:space="preserve"><value>Fingerprints could not be recorded, so a later check will be less thorough: {0}</value></data>
+  <data name="Verify_Ok" xml:space="preserve"><value>The backup is intact. {0} files ({1}) are exactly as they were when the backup was made.</value></data>
+  <data name="Verify_OkOld" xml:space="preserve"><value>Nothing is missing: {0} files, {1}. This backup was made with an older version that did not record file fingerprints, so damage inside files cannot be seen. Take a new backup for the full check.</value></data>
+  <data name="Verify_Bad" xml:space="preserve"><value>Do not wipe this PC yet. Problems found: {0}</value></data>
+  <data name="Verify_More" xml:space="preserve"><value>…and {0} more. The full list is in the log.</value></data>
+  <data name="Verify_BadAdvice" xml:space="preserve"><value>
+Take a new backup, on another drive if possible, and check it again.</value></data>
+  <data name="Verify_WifiNote" xml:space="preserve"><value>Your Wi-Fi password was not tested here. To try it, use &quot;Unlock backup with password&quot; on the Restore page.</value></data>
+  <data name="Verify_Missing" xml:space="preserve"><value>Missing: {0}</value></data>
+  <data name="Verify_Changed" xml:space="preserve"><value>Damaged or changed: {0}</value></data>
+  <data name="Verify_Unreadable" xml:space="preserve"><value>Cannot be read: {0} ({1})</value></data>
+  <data name="Verify_FewerFiles" xml:space="preserve"><value>Files missing from {0}: {1} of {2} found</value></data>
+  <data name="Verify_ListDamaged" xml:space="preserve"><value>The fingerprint list (Data\checksums.json) is damaged</value></data>
+  <data name="Sum_Checksums" xml:space="preserve"><value>Fingerprints recorded for {0} files. Press &quot;Check backup&quot; before you wipe the PC.</value></data>
 </root>

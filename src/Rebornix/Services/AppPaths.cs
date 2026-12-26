@@ -45,6 +45,7 @@ public sealed class BackupLayout
     public string AppsFile => Path.Combine(DataDir, "winget_apps.json");
     public string ManualAppsFile => Path.Combine(DataDir, "manual_install.json");
     public string AllProgramsFile => Path.Combine(DataDir, "all_programs.json");
+    public string ChecksumsFile => Path.Combine(DataDir, "checksums.json");
     public string ProgressFile => Path.Combine(DataDir, "restore_progress.json");
     public string BackupsDir => Path.Combine(Root, "Backups");
     public string LudusaviDir => Path.Combine(BackupsDir, "Ludusavi");

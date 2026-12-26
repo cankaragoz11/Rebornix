@@ -665,4 +665,23 @@ Nur Apps installieren → Schnellinstallation</value></data>
   <data name="Home_RestoreCta" xml:space="preserve"><value>Wiederherstellung starten</value></data>
   <data name="Home_StepNote" xml:space="preserve"><value>Bewahre die Sicherung auf einem zweiten Laufwerk oder USB-Stick auf. Das Windows-Laufwerk wird beim Neuaufsetzen gelöscht.</value></data>
   <data name="Wel_FormatLine" xml:space="preserve"><value>Windows wird neu installiert</value></data>
+  <data name="Verify_Title" xml:space="preserve"><value>Sicherung prüfen</value></data>
+  <data name="Verify_Button" xml:space="preserve"><value>Sicherung prüfen</value></data>
+  <data name="Verify_Tip" xml:space="preserve"><value>Liest jede Datei der Sicherung und meldet, ob etwas fehlt oder beschädigt ist. Ändert nichts.</value></data>
+  <data name="Verify_Recording" xml:space="preserve"><value>Datei-Fingerabdrücke werden gespeichert: {0}</value></data>
+  <data name="Verify_Reading" xml:space="preserve"><value>Wird geprüft: {0}</value></data>
+  <data name="Verify_RecordFailed" xml:space="preserve"><value>Fingerabdrücke konnten nicht gespeichert werden, eine spätere Prüfung ist weniger gründlich: {0}</value></data>
+  <data name="Verify_Ok" xml:space="preserve"><value>Die Sicherung ist in Ordnung. {0} Dateien ({1}) sind genau so wie beim Erstellen der Sicherung.</value></data>
+  <data name="Verify_OkOld" xml:space="preserve"><value>Es fehlt nichts: {0} Dateien, {1}. Diese Sicherung stammt von einer älteren Version, die keine Fingerabdrücke gespeichert hat. Schäden innerhalb von Dateien sind daher nicht erkennbar. Erstelle für die volle Prüfung eine neue Sicherung.</value></data>
+  <data name="Verify_Bad" xml:space="preserve"><value>Setze diesen PC noch nicht zurück. Gefundene Probleme: {0}</value></data>
+  <data name="Verify_More" xml:space="preserve"><value>…und {0} weitere. Die ganze Liste steht im Protokoll.</value></data>
+  <data name="Verify_BadAdvice" xml:space="preserve"><value>
+Erstelle eine neue Sicherung, möglichst auf einem anderen Laufwerk, und prüfe sie erneut.</value></data>
+  <data name="Verify_WifiNote" xml:space="preserve"><value>Das WLAN-Passwort wurde hier nicht getestet. Probiere es auf der Seite „Wiederherstellen“ mit der Schaltfläche zum Entsperren aus.</value></data>
+  <data name="Verify_Missing" xml:space="preserve"><value>Fehlt: {0}</value></data>
+  <data name="Verify_Changed" xml:space="preserve"><value>Beschädigt oder geändert: {0}</value></data>
+  <data name="Verify_Unreadable" xml:space="preserve"><value>Nicht lesbar: {0} ({1})</value></data>
+  <data name="Verify_FewerFiles" xml:space="preserve"><value>In {0} fehlen Dateien: {1} von {2} gefunden</value></data>
+  <data name="Verify_ListDamaged" xml:space="preserve"><value>Die Liste der Fingerabdrücke (Data\checksums.json) ist beschädigt</value></data>
+  <data name="Sum_Checksums" xml:space="preserve"><value>Fingerabdrücke für {0} Dateien gespeichert. Klicke vor dem Zurücksetzen auf „Sicherung prüfen“.</value></data>
 </root>

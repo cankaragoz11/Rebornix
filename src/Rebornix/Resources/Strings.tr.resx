@@ -665,4 +665,23 @@ Sadece uygulama kuracaksan → Hızlı Kurulum</value></data>
   <data name="Home_RestoreCta" xml:space="preserve"><value>Geri yüklemeye başla</value></data>
   <data name="Home_StepNote" xml:space="preserve"><value>Yedeği ikinci bir diskte veya USB bellekte tut. Format sırasında Windows&apos;un kurulu olduğu disk silinir.</value></data>
   <data name="Wel_FormatLine" xml:space="preserve"><value>Format atılır, Windows yeniden kurulur</value></data>
+  <data name="Verify_Title" xml:space="preserve"><value>Yedeği kontrol et</value></data>
+  <data name="Verify_Button" xml:space="preserve"><value>Yedeği kontrol et</value></data>
+  <data name="Verify_Tip" xml:space="preserve"><value>Yedekteki her dosyayı okur, eksik ya da bozuk olan varsa söyler. Hiçbir şeyi değiştirmez.</value></data>
+  <data name="Verify_Recording" xml:space="preserve"><value>Dosyaların parmak izi kaydediliyor: {0}</value></data>
+  <data name="Verify_Reading" xml:space="preserve"><value>Kontrol ediliyor: {0}</value></data>
+  <data name="Verify_RecordFailed" xml:space="preserve"><value>Parmak izleri kaydedilemedi, sonraki kontrol daha yüzeysel olacak: {0}</value></data>
+  <data name="Verify_Ok" xml:space="preserve"><value>Yedek sağlam. {0} dosya ({1}) yedek alındığı andaki haliyle duruyor.</value></data>
+  <data name="Verify_OkOld" xml:space="preserve"><value>Eksik yok: {0} dosya, {1}. Bu yedek, dosyaların parmak izini kaydetmeyen eski bir sürümle alınmış; dosya içindeki bozulmalar görülemez. Tam kontrol için yeni bir yedek al.</value></data>
+  <data name="Verify_Bad" xml:space="preserve"><value>Bu bilgisayara henüz format atma. Bulunan sorun: {0}</value></data>
+  <data name="Verify_More" xml:space="preserve"><value>…ve {0} tane daha. Tam liste logda.</value></data>
+  <data name="Verify_BadAdvice" xml:space="preserve"><value>
+Yeni bir yedek al, mümkünse başka bir diske, ve onu da kontrol et.</value></data>
+  <data name="Verify_WifiNote" xml:space="preserve"><value>Wi-Fi yedeğinin parolası burada denenmedi. Denemek için Geri Yükle sayfasındaki &quot;Yedeği parolayla aç&quot; düğmesini kullan.</value></data>
+  <data name="Verify_Missing" xml:space="preserve"><value>Eksik: {0}</value></data>
+  <data name="Verify_Changed" xml:space="preserve"><value>Bozulmuş ya da değişmiş: {0}</value></data>
+  <data name="Verify_Unreadable" xml:space="preserve"><value>Okunamıyor: {0} ({1})</value></data>
+  <data name="Verify_FewerFiles" xml:space="preserve"><value>{0} klasöründe eksik dosya var: {2} dosyadan {1} tanesi bulundu</value></data>
+  <data name="Verify_ListDamaged" xml:space="preserve"><value>Parmak izi listesi (Data\checksums.json) bozuk</value></data>
+  <data name="Sum_Checksums" xml:space="preserve"><value>{0} dosyanın parmak izi kaydedildi. Format atmadan önce &quot;Yedeği kontrol et&quot;e bas.</value></data>
 </root>
