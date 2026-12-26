@@ -684,4 +684,20 @@ Erstelle eine neue Sicherung, möglichst auf einem anderen Laufwerk, und prüfe 
   <data name="Verify_FewerFiles" xml:space="preserve"><value>In {0} fehlen Dateien: {1} von {2} gefunden</value></data>
   <data name="Verify_ListDamaged" xml:space="preserve"><value>Die Liste der Fingerabdrücke (Data\checksums.json) ist beschädigt</value></data>
   <data name="Sum_Checksums" xml:space="preserve"><value>Fingerabdrücke für {0} Dateien gespeichert. Klicke vor dem Zurücksetzen auf „Sicherung prüfen“.</value></data>
+  <data name="Compare_Title" xml:space="preserve"><value>Zwei Sicherungen vergleichen</value></data>
+  <data name="Compare_Button" xml:space="preserve"><value>Mit anderer Sicherung vergleichen</value></data>
+  <data name="Compare_Tip" xml:space="preserve"><value>Wähle eine ältere Sicherung und sieh, was sie enthält und diese nicht. Ändert nichts.</value></data>
+  <data name="Compare_ChooseFolder" xml:space="preserve"><value>Ordner der anderen Sicherung wählen</value></data>
+  <data name="Compare_SameFolder" xml:space="preserve"><value>Das ist die bereits geöffnete Sicherung. Wähle einen anderen Ordner.</value></data>
+  <data name="Compare_Which" xml:space="preserve"><value>Diese Sicherung: {0}
+Andere Sicherung: {1}</value></data>
+  <data name="Compare_NoDifference" xml:space="preserve"><value>Beide Sicherungen enthalten dasselbe. Der Inhalt der Dateien wurde nicht verglichen.</value></data>
+  <data name="Compare_Missing" xml:space="preserve"><value>Nur in der anderen Sicherung ({0}):</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Nur in dieser Sicherung ({0}):</value></data>
+  <data name="Compare_NotHere" xml:space="preserve"><value>In dieser Sicherung gar nicht enthalten, in der anderen schon.</value></data>
+  <data name="Compare_NotThere" xml:space="preserve"><value>Die andere Sicherung hat diesen Bereich nicht.</value></data>
+  <data name="Compare_Same" xml:space="preserve"><value>Kein Unterschied: {0}</value></data>
+  <data name="Compare_Folders" xml:space="preserve"><value>Deine eigenen Ordner</value></data>
+  <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} Dateien in der anderen Sicherung, {2} in dieser</value></data>
+  <data name="Compare_WifiCount" xml:space="preserve"><value>{0} Netzwerke in der anderen Sicherung, {1} in dieser (Namen sind verschlüsselt)</value></data>
 </root>

@@ -684,4 +684,20 @@ Yeni bir yedek al, mümkünse başka bir diske, ve onu da kontrol et.</value></d
   <data name="Verify_FewerFiles" xml:space="preserve"><value>{0} klasöründe eksik dosya var: {2} dosyadan {1} tanesi bulundu</value></data>
   <data name="Verify_ListDamaged" xml:space="preserve"><value>Parmak izi listesi (Data\checksums.json) bozuk</value></data>
   <data name="Sum_Checksums" xml:space="preserve"><value>{0} dosyanın parmak izi kaydedildi. Format atmadan önce &quot;Yedeği kontrol et&quot;e bas.</value></data>
+  <data name="Compare_Title" xml:space="preserve"><value>İki yedeği karşılaştır</value></data>
+  <data name="Compare_Button" xml:space="preserve"><value>Başka yedekle karşılaştır</value></data>
+  <data name="Compare_Tip" xml:space="preserve"><value>Eski bir yedek seç, onda olup bunda olmayanları gör. Hiçbir şeyi değiştirmez.</value></data>
+  <data name="Compare_ChooseFolder" xml:space="preserve"><value>Diğer yedek klasörünü seç</value></data>
+  <data name="Compare_SameFolder" xml:space="preserve"><value>Bu zaten açık olan yedek. Başka bir klasör seç.</value></data>
+  <data name="Compare_Which" xml:space="preserve"><value>Bu yedek: {0}
+Diğer yedek: {1}</value></data>
+  <data name="Compare_NoDifference" xml:space="preserve"><value>İki yedekte de aynı şeyler var. Dosyaların içi karşılaştırılmadı.</value></data>
+  <data name="Compare_Missing" xml:space="preserve"><value>Yalnızca diğer yedekte ({0}):</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Yalnızca bu yedekte ({0}):</value></data>
+  <data name="Compare_NotHere" xml:space="preserve"><value>Bu yedeğe hiç alınmamış, diğerinde var.</value></data>
+  <data name="Compare_NotThere" xml:space="preserve"><value>Diğer yedekte bu bölüm yok.</value></data>
+  <data name="Compare_Same" xml:space="preserve"><value>Fark yok: {0}</value></data>
+  <data name="Compare_Folders" xml:space="preserve"><value>Kendi klasörlerin</value></data>
+  <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: diğer yedekte {1} dosya, bunda {2}</value></data>
+  <data name="Compare_WifiCount" xml:space="preserve"><value>Diğer yedekte {0} ağ, bunda {1} (adlar şifreli)</value></data>
 </root>

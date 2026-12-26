@@ -684,4 +684,20 @@ Take a new backup, on another drive if possible, and check it again.</value></da
   <data name="Verify_FewerFiles" xml:space="preserve"><value>Files missing from {0}: {1} of {2} found</value></data>
   <data name="Verify_ListDamaged" xml:space="preserve"><value>The fingerprint list (Data\checksums.json) is damaged</value></data>
   <data name="Sum_Checksums" xml:space="preserve"><value>Fingerprints recorded for {0} files. Press &quot;Check backup&quot; before you wipe the PC.</value></data>
+  <data name="Compare_Title" xml:space="preserve"><value>Compare two backups</value></data>
+  <data name="Compare_Button" xml:space="preserve"><value>Compare with another backup</value></data>
+  <data name="Compare_Tip" xml:space="preserve"><value>Pick an older backup and see what it has that this one doesn&apos;t. Changes nothing.</value></data>
+  <data name="Compare_ChooseFolder" xml:space="preserve"><value>Choose the other backup folder</value></data>
+  <data name="Compare_SameFolder" xml:space="preserve"><value>That is the backup you already have open. Choose a different folder.</value></data>
+  <data name="Compare_Which" xml:space="preserve"><value>This backup: {0}
+Other backup: {1}</value></data>
+  <data name="Compare_NoDifference" xml:space="preserve"><value>Both backups list the same things. The contents of the files were not compared.</value></data>
+  <data name="Compare_Missing" xml:space="preserve"><value>Only in the other backup ({0}):</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Only in this backup ({0}):</value></data>
+  <data name="Compare_NotHere" xml:space="preserve"><value>Not saved in this backup at all, but the other one has it.</value></data>
+  <data name="Compare_NotThere" xml:space="preserve"><value>The other backup does not have this section.</value></data>
+  <data name="Compare_Same" xml:space="preserve"><value>No difference: {0}</value></data>
+  <data name="Compare_Folders" xml:space="preserve"><value>Your own folders</value></data>
+  <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} files in the other backup, {2} in this one</value></data>
+  <data name="Compare_WifiCount" xml:space="preserve"><value>{0} networks in the other backup, {1} in this one (names are encrypted)</value></data>
 </root>
