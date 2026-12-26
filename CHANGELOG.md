@@ -4,6 +4,8 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-26
+
 ### Added
 - **Check backup** (Restore page, and after a backup): reads every file in the backup and tells you if something is missing, damaged or unreadable before you wipe the PC. It changes nothing.
 - A backup now records the size and SHA-256 fingerprint of each file in `Data\checksums.json`. Backups made with older versions can still be checked, but only for missing files.
@@ -24,5 +26,6 @@ All notable changes to Rebornix are listed here. Older versions are described on
 ### Maintenance
 - Dependabot keeps NuGet packages and GitHub Actions up to date.
 
-[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.4.0...v1.5.0
