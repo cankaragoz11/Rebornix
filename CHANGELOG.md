@@ -4,6 +4,9 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+### Added
+- **Compare with another backup** (Restore page): pick an older backup and see what it has that this one doesn't: apps, game saves, your own folders, drivers and Windows settings. A newer version of the same app is not listed as a difference, and folders that lost files are pointed out. Wi-Fi names are encrypted, so only their number is compared. It changes nothing.
+
 ## [1.6.0] - 2026-12-26
 
 ### Added
