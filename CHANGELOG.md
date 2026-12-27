@@ -4,6 +4,8 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-27
+
 ### Added
 - **Compare with another backup** (Restore page): pick an older backup and see what it has that this one doesn't: apps, game saves, your own folders, drivers and Windows settings. A newer version of the same app is not listed as a difference, and folders that lost files are pointed out. Wi-Fi names are encrypted, so only their number is compared. It changes nothing.
 
@@ -29,6 +31,7 @@ All notable changes to Rebornix are listed here. Older versions are described on
 ### Maintenance
 - Dependabot keeps NuGet packages and GitHub Actions up to date.
 
-[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.4.0...v1.5.0
