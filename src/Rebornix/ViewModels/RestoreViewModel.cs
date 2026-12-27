@@ -46,6 +46,8 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private BackupCandidate? _selectedCandidate;
     [ObservableProperty] private string _backupInfo = "";
     [ObservableProperty] private bool _hasBackup;
+    [ObservableProperty] private bool _hasBrowsers;
+    [ObservableProperty] private bool _hasFonts;
 
     [ObservableProperty] private bool _doDrivers = true;
     [ObservableProperty] private bool _doWifi = true;
@@ -247,6 +249,9 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
         HasSettings = SettingItems.Count > 0;
         DoSettings = HasSettings && !_progress.SettingsDone;
         SettingsState = _progress.SettingsDone ? ItemStatus.Success : ItemStatus.Pending;
+
+        HasBrowsers = Directory.Exists(_layout.BrowsersDir);
+        HasFonts = Directory.Exists(_layout.FontsDir);
 
         FailedLines.Clear();
         HasFailures = false;
@@ -791,6 +796,19 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
         if (!_app.DryRun && report.Failed.Count == 0) _progress.SettingsDone = true;
         SaveProgress();
         WindowsSettingsViewModel.ShowReport(_app, report);
+    }
+
+    /// <summary>Yer imlerini tarayıcı, yazı tiplerini Windows içe aktarır; burada yalnızca klasör açılır.</summary>
+    [RelayCommand]
+    private void OpenBrowsers()
+    {
+        if (_layout is not null) Shell.OpenFolder(_layout.BrowsersDir);
+    }
+
+    [RelayCommand]
+    private void OpenFonts()
+    {
+        if (_layout is not null) Shell.OpenFolder(_layout.FontsDir);
     }
 
     [RelayCommand]

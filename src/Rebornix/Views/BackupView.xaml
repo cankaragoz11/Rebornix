@@ -213,6 +213,28 @@
                 </DockPanel>
             </Border>
 
+            <!-- g) Tarayıcı yer imleri -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IncludeBrowsers}" VerticalAlignment="Top" />
+                    <StackPanel>
+                        <TextBlock Text="{h:Loc Backup_BrowserTitle}" Style="{StaticResource H3}" />
+                        <TextBlock Text="{h:Loc Backup_BrowserDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- h) Yazı tipleri -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IncludeFonts}" VerticalAlignment="Top" />
+                    <StackPanel>
+                        <TextBlock Text="{h:Loc Backup_FontsTitle}" Style="{StaticResource H3}" />
+                        <TextBlock Text="{h:Loc Backup_FontsDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
             <Border Style="{StaticResource Banner}" Margin="0,14,0,0">
                 <TextBlock Text="{h:Loc Home_BrowserNote}" Style="{StaticResource Body}" />
             </Border>

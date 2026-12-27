@@ -41,6 +41,8 @@ public sealed class BackupManifest
     public int ManualAppCount { get; set; }
     public int GameCount { get; set; }
     public int CustomFolderCount { get; set; }
+    public int BookmarkCount { get; set; }
+    public int FontCount { get; set; }
     public List<string> SettingsItems { get; set; } = [];
     public long TotalBytes { get; set; }
     public List<string> Errors { get; set; } = [];

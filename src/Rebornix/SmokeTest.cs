@@ -78,6 +78,17 @@ internal static class SmokeTest
             await Settle(window);
             Save(window, Path.Combine(dir, "backup_end.png"));
 
+            // Dolu bir yedek seçiliyken geri yükleme sayfasının sonu (örnek dosyalar, gerçek yedek değil)
+            var sample = new Services.BackupLayout(Path.Combine(dir, "sample-backup"));
+            Directory.CreateDirectory(sample.BrowsersDir);
+            Directory.CreateDirectory(sample.FontsDir);
+            vm.Navigate("restore");
+            vm.Restore.SelectedCandidate = new Services.BackupCandidate(sample.Root, null);
+            await Settle(window);
+            Descendants<System.Windows.Controls.ScrollViewer>(window).Where(s => s.IsVisible).MaxBy(s => s.ScrollableHeight)?.ScrollToEnd();
+            await Settle(window);
+            Save(window, Path.Combine(dir, "restore_end.png"));
+
             // En küçük pencere boyutunda düzen kontrolü
             window.WindowState = WindowState.Normal;
             window.Width = window.MinWidth;

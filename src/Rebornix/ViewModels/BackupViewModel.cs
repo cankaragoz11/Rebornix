@@ -42,6 +42,8 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private bool _includeSaves = true;
     [ObservableProperty] private bool _includeSettings = true;
     [ObservableProperty] private bool _includePcInfo = true;
+    [ObservableProperty] private bool _includeBrowsers = true;
+    [ObservableProperty] private bool _includeFonts = true;
     [ObservableProperty] private string _ludusaviStatus = "";
     [ObservableProperty] private bool _hasSummary;
     [ObservableProperty] private string _sizeText = "";
@@ -102,6 +104,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
     // Seçim değişince eski sayı ekranda kalmasın
     partial void OnIncludeDriversChanged(bool value) => SizeText = "";
     partial void OnIncludeSavesChanged(bool value) => SizeText = "";
+    partial void OnIncludeFontsChanged(bool value) => SizeText = "";
 
     [RelayCommand]
     private Task CalculateSizeAsync() => MeasureAsync(BackupRoot);
@@ -134,6 +137,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
                 known += Games.Where(g => g.IsSelected).Sum(g => g.Save.Bytes);
                 folders.AddRange(CustomFolders.Where(c => c.IsSelected).Select(c => c.ResolvedPath));
             }
+            if (IncludeFonts) known += FontService.Find(FontService.UserFontsDir).Sum(f => f.Length);
             _app.Operation.Report(null, Loc.Get("Size_Working"));
             var need = await Task.Run(() => folders.Aggregate(new FolderSize(known, 0, ""),
                 (sum, f) => sum.Plus(BackupSizeService.Measure(f, ct))), ct);
@@ -274,7 +278,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             _app.Dialogs.Warn(Loc.Get("Backup_Title"), Loc.Get("Backup_NoTarget"));
             return;
         }
-        if (!IncludeDrivers && !WifiVm.IsBackupEnabled && !IncludeApps && !IncludeSaves && !IncludeSettings && !IncludePcInfo)
+        if (!IncludeDrivers && !WifiVm.IsBackupEnabled && !IncludeApps && !IncludeSaves && !IncludeSettings && !IncludePcInfo && !IncludeBrowsers && !IncludeFonts)
         {
             _app.Dialogs.Warn(Loc.Get("Backup_Title"), Loc.Get("Backup_NothingSelected"));
             return;
@@ -451,6 +455,36 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             lines.Add(Loc.F("Sum_Settings", string.Join(", ", manifest.SettingsItems.Select(i => WindowsSettingsService.Def(i).Title))));
         }));
 
+        if (IncludeBrowsers) steps.Add((Loc.Get("Step_Browsers"), async () =>
+        {
+            var profiles = await Task.Run(BrowserDataService.FindProfiles, ct);
+            if (dry)
+            {
+                Log.Info(Loc.F("Dry_Browsers", profiles.Count, layout.BrowsersDir));
+                return;
+            }
+            var problems = new List<string>();
+            var r = await Task.Run(() => BrowserDataService.Backup(profiles, layout.BrowsersDir, problems, ct), ct);
+            manifest.BookmarkCount = r.Bookmarks;
+            manifest.Errors.AddRange(problems);
+            lines.Add(Loc.F("Sum_Browsers", r.Bookmarks, r.Extensions, r.Profiles));
+        }));
+
+        if (IncludeFonts) steps.Add((Loc.Get("Step_Fonts"), async () =>
+        {
+            var fonts = await Task.Run(() => FontService.Find(FontService.UserFontsDir), ct);
+            if (dry)
+            {
+                Log.Info(Loc.F("Dry_Fonts", fonts.Count, layout.FontsDir));
+                return;
+            }
+            var problems = new List<string>();
+            var (n, bytes) = await Task.Run(() => FontService.Backup(fonts, layout.FontsDir, problems, ct), ct);
+            manifest.FontCount = n;
+            manifest.Errors.AddRange(problems);
+            lines.Add(Loc.F("Sum_Fonts", n, SafePath.FormatBytes(bytes)));
+        }));
+
         if (IncludePcInfo) steps.Add((Loc.Get("Step_PcInfo"), async () =>
         {
             var text = PcInfoService.Format(await PcInfoService.ReadAsync(ct), DateTime.Now);
@@ -490,7 +524,8 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
         {
             CopyAppAndTools(layout);
             manifest.TotalBytes = DriverService.DirSize(layout.DriversDir) + DriverService.DirSize(layout.WifiDir) +
-                                  DriverService.DirSize(layout.BackupsDir) + DriverService.DirSize(layout.WindowsSettingsDir);
+                                  DriverService.DirSize(layout.BackupsDir) + DriverService.DirSize(layout.WindowsSettingsDir) +
+                                  DriverService.DirSize(layout.BrowsersDir) + DriverService.DirSize(layout.FontsDir);
             Json.Write(layout.ManifestFile, manifest);
             _app.Settings.Current.LastBackupRoot = layout.Root;
             // Her dosyanın özeti: "Yedeği kontrol et" sonradan bozulan ya da silinen dosyayı bununla bulur
@@ -535,7 +570,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
         if (!layout.LooksLikeBackup()) return;
         var dest = Path.Combine(layout.Root, "_PreviousBackup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
         Directory.CreateDirectory(dest);
-        foreach (var dir in new[] { layout.DriversDir, layout.WifiDir, layout.BackupsDir, layout.WindowsSettingsDir })
+        foreach (var dir in new[] { layout.DriversDir, layout.WifiDir, layout.BackupsDir, layout.WindowsSettingsDir, layout.BrowsersDir, layout.FontsDir })
         {
             if (!Directory.Exists(dir)) continue;
             // Geri alma anlık görüntüleri bu bilgisayara ait, taşınmaz

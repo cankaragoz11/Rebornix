@@ -283,6 +283,26 @@
                     </DockPanel>
                 </Border>
 
+                <!-- ADIM 6: Yer imleri ve yazı tipleri (elle) -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepNumber}"><TextBlock Text="6" Style="{StaticResource StepNumberText}" /></Border>
+                        <StackPanel>
+                            <TextBlock Text="{h:Loc Restore_Step6Title}" Style="{StaticResource H3}" />
+                            <TextBlock Text="{h:Loc Restore_BrowsersHow}" Style="{StaticResource Dim}" Margin="0,6,0,8" />
+                            <Button Content="{h:Loc Restore_BrowsersOpen}" Command="{Binding OpenBrowsersCommand}" HorizontalAlignment="Left"
+                                    Visibility="{Binding HasBrowsers, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Text="{h:Loc Restore_NotInBackup}" Style="{StaticResource Caption}"
+                                       Visibility="{Binding HasBrowsers, Converter={StaticResource InvBoolToVis}}" />
+                            <TextBlock Text="{h:Loc Restore_FontsHow}" Style="{StaticResource Dim}" Margin="0,16,0,8" />
+                            <Button Content="{h:Loc Restore_FontsOpen}" Command="{Binding OpenFontsCommand}" HorizontalAlignment="Left"
+                                    Visibility="{Binding HasFonts, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Text="{h:Loc Restore_NotInBackup}" Style="{StaticResource Caption}"
+                                       Visibility="{Binding HasFonts, Converter={StaticResource InvBoolToVis}}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
                 <!-- Hatalılar -->
                 <Border Style="{StaticResource Card}" Margin="0,14,0,0" BorderBrush="{StaticResource DangerBrush}"
                         Visibility="{Binding HasFailures, Converter={StaticResource BoolToVis}}">
