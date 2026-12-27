@@ -758,4 +758,15 @@ Andere Sicherung: {1}</value></data>
   <data name="Restore_FontsOpen" xml:space="preserve"><value>Schriftarten-Ordner öffnen</value></data>
   <data name="Browser_ExtTitle" xml:space="preserve"><value>Meine Browser-Erweiterungen</value></data>
   <data name="Browser_ExtIntro" xml:space="preserve"><value>Öffne einen Link und füge die Erweiterung wieder hinzu. Öffnet sich die Seite nicht, wurde die Erweiterung vielleicht aus dem Store entfernt; suche dann nach ihrem Namen.</value></data>
+  <data name="Settings_UpdateTitle" xml:space="preserve"><value>Neue Version</value></data>
+  <data name="Settings_UpdateDesc" xml:space="preserve"><value>Fragt GitHub nach der neuesten Version, wenn du auf die Schaltfläche klickst. Rebornix prüft nie von selbst.</value></data>
+  <data name="Settings_UpdateCheck" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="Settings_UpdateBusy" xml:space="preserve"><value>Wird geprüft…</value></data>
+  <data name="Settings_UpdateNone" xml:space="preserve"><value>Du hast die neueste Version.</value></data>
+  <data name="Settings_UpdateNew" xml:space="preserve"><value>Version {0} ist da.</value></data>
+  <data name="Settings_UpdateAsk" xml:space="preserve"><value>Rebornix {0} ist da. Download-Seite öffnen?
+
+Ersetze die alte Rebornix.exe durch die neue. Deine Sicherungen und Einstellungen bleiben im selben Ordner.</value></data>
+  <data name="Settings_UpdateOpen" xml:space="preserve"><value>Download-Seite öffnen</value></data>
+  <data name="Settings_UpdateError" xml:space="preserve"><value>GitHub ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.</value></data>
 </root>

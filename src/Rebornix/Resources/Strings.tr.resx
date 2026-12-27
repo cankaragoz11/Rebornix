@@ -758,4 +758,15 @@ Diğer yedek: {1}</value></data>
   <data name="Restore_FontsOpen" xml:space="preserve"><value>Yazı tipi klasörünü aç</value></data>
   <data name="Browser_ExtTitle" xml:space="preserve"><value>Tarayıcı uzantılarım</value></data>
   <data name="Browser_ExtIntro" xml:space="preserve"><value>Bağlantıyı açıp uzantıyı yeniden ekle. Sayfa açılmıyorsa uzantı mağazadan kaldırılmış olabilir, adıyla ara.</value></data>
+  <data name="Settings_UpdateTitle" xml:space="preserve"><value>Yeni sürüm</value></data>
+  <data name="Settings_UpdateDesc" xml:space="preserve"><value>Düğmeye basınca GitHub&apos;a son sürümü sorar. Rebornix kendiliğinden bakmaz.</value></data>
+  <data name="Settings_UpdateCheck" xml:space="preserve"><value>Şimdi bak</value></data>
+  <data name="Settings_UpdateBusy" xml:space="preserve"><value>Bakılıyor…</value></data>
+  <data name="Settings_UpdateNone" xml:space="preserve"><value>En yeni sürümü kullanıyorsun.</value></data>
+  <data name="Settings_UpdateNew" xml:space="preserve"><value>Sürüm {0} çıktı.</value></data>
+  <data name="Settings_UpdateAsk" xml:space="preserve"><value>Rebornix {0} çıktı. İndirme sayfası açılsın mı?
+
+Yeni Rebornix.exe dosyasını eskisinin yerine koy. Yedeklerin ve ayarların aynı klasörde kalır.</value></data>
+  <data name="Settings_UpdateOpen" xml:space="preserve"><value>İndirme sayfasını aç</value></data>
+  <data name="Settings_UpdateError" xml:space="preserve"><value>GitHub&apos;a ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.</value></data>
 </root>

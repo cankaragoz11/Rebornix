@@ -29,6 +29,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private bool _offerRestorePoint;
     [ObservableProperty] private string _wingetStatus = "";
     [ObservableProperty] private string _ludusaviStatus = "";
+    [ObservableProperty] private string _updateStatus = Loc.Get("Settings_UpdateDesc");
 
     public string BaseDir => AppPaths.BaseDir;
     public string Version => typeof(App).Assembly.GetName().Version?.ToString(3) ?? "";
@@ -61,6 +62,25 @@ public sealed partial class SettingsViewModel : ObservableObject, IPageActivated
         WingetStatus = await _app.Winget.IsAvailableAsync() ? Loc.Get("Home_WingetOk") : Loc.Get("Home_WingetMissing");
         var v = await _app.Ludusavi.GetVersionAsync(CancellationToken.None);
         LudusaviStatus = v is null ? Loc.Get("Saves_LudusaviMissing") : v;
+    }
+
+    [RelayCommand]
+    private async Task CheckUpdateAsync()
+    {
+        UpdateStatus = Loc.Get("Settings_UpdateBusy");
+        try
+        {
+            var newer = await UpdateService.FindAsync(typeof(App).Assembly.GetName().Version!);
+            UpdateStatus = newer is null ? Loc.Get("Settings_UpdateNone") : Loc.F("Settings_UpdateNew", newer);
+            if (newer is not null && _app.Dialogs.Confirm(Loc.Get("Settings_UpdateTitle"), Loc.F("Settings_UpdateAsk", newer),
+                    Loc.Get("Settings_UpdateOpen"), Loc.Get("Btn_Later")))
+                Shell.OpenLink(UpdateService.ReleasePage);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            Log.Warn(ex.Message);
+            UpdateStatus = Loc.Get("Settings_UpdateError");
+        }
     }
 
     [RelayCommand]

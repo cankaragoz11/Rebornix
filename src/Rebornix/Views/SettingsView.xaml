@@ -160,6 +160,16 @@
 
 
 
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{h:Loc Settings_UpdateCheck}" Command="{Binding CheckUpdateCommand}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                    <StackPanel>
+                        <TextBlock Text="{h:Loc Settings_UpdateTitle}" Style="{StaticResource H3}" />
+                        <TextBlock Text="{Binding UpdateStatus}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
             <TextBlock Style="{StaticResource Caption}" Margin="4,16,0,0">
                 <Run Text="Rebornix" /><Run Text=" v" /><Run Text="{Binding Version, Mode=OneWay}" /><Run Text=" · " /><Run Text="{h:Loc Settings_About}" />
             </TextBlock>

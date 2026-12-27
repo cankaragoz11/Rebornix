@@ -758,4 +758,15 @@ Other backup: {1}</value></data>
   <data name="Restore_FontsOpen" xml:space="preserve"><value>Open the fonts folder</value></data>
   <data name="Browser_ExtTitle" xml:space="preserve"><value>My browser extensions</value></data>
   <data name="Browser_ExtIntro" xml:space="preserve"><value>Open a link and add the extension again. If a page doesn&apos;t open, the extension may have been removed from the store; search for its name.</value></data>
+  <data name="Settings_UpdateTitle" xml:space="preserve"><value>New version</value></data>
+  <data name="Settings_UpdateDesc" xml:space="preserve"><value>Asks GitHub for the latest version when you press the button. Rebornix never checks by itself.</value></data>
+  <data name="Settings_UpdateCheck" xml:space="preserve"><value>Check now</value></data>
+  <data name="Settings_UpdateBusy" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Settings_UpdateNone" xml:space="preserve"><value>You have the newest version.</value></data>
+  <data name="Settings_UpdateNew" xml:space="preserve"><value>Version {0} is out.</value></data>
+  <data name="Settings_UpdateAsk" xml:space="preserve"><value>Rebornix {0} is out. Open the download page?
+
+Replace the old Rebornix.exe with the new one. Your backups and settings stay in the same folder.</value></data>
+  <data name="Settings_UpdateOpen" xml:space="preserve"><value>Open download page</value></data>
+  <data name="Settings_UpdateError" xml:space="preserve"><value>Could not reach GitHub. Check your internet connection and try again.</value></data>
 </root>

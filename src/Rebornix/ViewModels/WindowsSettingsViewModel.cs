@@ -111,6 +111,9 @@ public static class Shell
         }
     }
 
+    /// <summary>Adresi Explorer üzerinden açar: tarayıcı Rebornix'in yönetici yetkisiyle başlamaz.</summary>
+    public static void OpenLink(string url) => OpenFolder(url);
+
     public static void OpenFile(string path)
     {
         try
