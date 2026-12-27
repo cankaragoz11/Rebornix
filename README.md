@@ -110,9 +110,10 @@ On first launch, a short **welcome screen** introduces Rebornix. You can switch 
 | 🎮 **Game saves** | [Ludusavi](https://github.com/mtkennerly/ludusavi) finds saves for 10,000+ games, restored to the right place even if your user name changes. |
 | ✅ **Check & compare** | Checks that every file in the backup is still intact before you wipe the PC, and shows what an older backup has that this one doesn't. |
 | 📏 **Enough space?** | Works out the size before copying and warns when the drive is too small, or when a FAT32 stick can't take a large file. |
-| 🖥️ **PC information** | Motherboard, graphics and network card go into the backup as `PC-Info.txt`, so a missing driver is easy to find later. |
+| 🖥️ **PC information** | Motherboard, graphics and network card and your printers (with their network address) go into the backup as `PC-Info.txt`, so a missing driver is easy to find later. |
 | ⭐ **Bookmarks & extensions** | Bookmarks from Chrome, Edge, Firefox, Opera, Brave, Vivaldi and Yandex as files any browser can import, plus links to your extensions. Passwords and history are never read. |
 | 🔤 **Fonts** | Copies the fonts you installed yourself. |
+| ⌨️ **Developer settings** | Git, VS Code, VSCodium, Cursor, Windows Terminal and PowerShell profile, plus a script that reinstalls your editor extensions. SSH keys are left out on purpose. |
 | 🧳 **Portable** | Settings and logs live next to the exe. Nothing is written to AppData or the registry for the app itself. |
 
 <p align="center">
@@ -177,7 +178,7 @@ Install Windows. Format **only the C: drive**; leave the drive with your backup 
 | 3 | 📦 **Apps** | Your programs are downloaded and installed silently one by one. It takes a while; grab a coffee. ☕ |
 | 4 | 🎮 **Game saves** | Best run after signing in to Steam and other game platforms. |
 | 5 | 🎨 **Windows settings** | Brings back your theme, wallpaper, taskbar and more. Don't like it? Undo it. |
-| 6 | ⭐ **Bookmarks and fonts** | By hand: a button opens the folder and the page says what to do. |
+| 6 | ⭐ **Bookmarks, fonts, developer settings** | Bookmarks and fonts by hand: a button opens the folder and the page says what to do. Developer settings go back with one button. |
 
 <p align="center"><img src="docs/screenshots/guide_5.png" alt="Guide: after reinstalling" width="80%"></p>
 
@@ -234,6 +235,7 @@ Backups\            game saves
 WindowsSettings\    Windows settings
 Browsers\           bookmarks and extension links
 Fonts\              fonts you installed
+Developer\          git, editor and terminal settings
 PC-Info.txt         your hardware, for finding a missing driver
 Logs\               activity logs
 ```
