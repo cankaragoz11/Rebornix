@@ -90,6 +90,8 @@ Program ilk açılışta İngilizce başlar ve seni kısa bir **karşılama ekra
 | 🎮 **Oyun kayıtları** | [Ludusavi](https://github.com/mtkennerly/ludusavi) ile 10.000+ oyunun save'leri; kullanıcı adın değişse bile doğru yere döner. |
 | 📏 **Yer yeter mi?** | Yedek başlamadan önce gereken yer hesaplanır. Diskte yer azsa ya da FAT32 bellek büyük bir dosyayı alamayacaksa baştan uyarır. |
 | 🖥️ **Bilgisayar bilgisi** | Anakart, ekran kartı ve ağ kartı gibi bilgiler yedeğe `PC-Info.txt` olarak yazılır; format sonrası eksik sürücüyü kolayca bulursun. |
+| ⭐ **Yer imleri ve uzantılar** | Chrome, Edge, Firefox, Opera, Brave, Vivaldi ve Yandex yer imleri her tarayıcının açabildiği dosyalara yazılır; uzantıların bağlantı listesi olur. Şifre ve geçmişe bakılmaz. |
+| 🔤 **Yazı tipleri** | Senin kurduğun yazı tipleri yedeğe kopyalanır. |
 | 🧳 **Taşınabilir** | Ayarlar ve loglar exe'nin yanında durur. |
 
 ---
@@ -148,6 +150,7 @@ Windows'u kur. Kurulumda **sadece C: diskini** biçimlendir; yedeğin olduğu di
 | 3 | 📦 **Uygulamalar** | Programların internetten tek tek, sessizce kurulur. Biraz sürebilir, çayını al. ☕ |
 | 4 | 🎮 **Oyun kayıtları** | Steam gibi platformlara giriş yaptıktan sonra çalıştırman en iyisi. |
 | 5 | 🎨 **Windows ayarları** | Temanı, duvar kağıdını, görev çubuğunu geri getirir. Beğenmezsen geri alabilirsin. |
+| 6 | ⭐ **Yer imleri ve yazı tipleri** | Bunu sen yaparsın: düğme klasörü açar, sayfa ne yapacağını yazar. |
 
 <p align="center"><img src="docs/screenshots/tr/guide_5.png" alt="Rehber: formattan sonra" width="80%"></p>
 
@@ -202,6 +205,8 @@ WiFi\wifi.rbxenc    şifreli Wi-Fi yedeği
 Data\               uygulama listesi, ayarlar
 Backups\            oyun kayıtları
 WindowsSettings\    Windows ayarları
+Browsers\           yer imleri ve uzantı bağlantıları
+Fonts\              senin kurduğun yazı tipleri
 PC-Info.txt         donanımın (eksik sürücüyü bulmak için)
 Logs\               işlem kayıtları
 ```
