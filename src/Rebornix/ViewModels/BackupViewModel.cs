@@ -41,6 +41,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private bool _includeApps = true;
     [ObservableProperty] private bool _includeSaves = true;
     [ObservableProperty] private bool _includeSettings = true;
+    [ObservableProperty] private bool _includePcInfo = true;
     [ObservableProperty] private string _ludusaviStatus = "";
     [ObservableProperty] private bool _hasSummary;
 
@@ -199,6 +200,14 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
         _app.Settings.Save();
     }
 
+    /// <summary>Yedek almadan da bakılabilsin: aynı metni pencerede gösterir, dosya yazmaz.</summary>
+    [RelayCommand]
+    private Task ShowPcInfoAsync() => _app.Operation.RunAsync(Loc.Get("Step_PcInfo"), async ct =>
+    {
+        var info = await PcInfoService.ReadAsync(ct);
+        _app.Dialogs.Info(Loc.Get("Step_PcInfo"), PcInfoService.Format(info, DateTime.Now).Trim());
+    });
+
     // ───────────── Yedekleme akışı ─────────────
 
     [RelayCommand]
@@ -209,7 +218,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             _app.Dialogs.Warn(Loc.Get("Backup_Title"), Loc.Get("Backup_NoTarget"));
             return;
         }
-        if (!IncludeDrivers && !WifiVm.IsBackupEnabled && !IncludeApps && !IncludeSaves && !IncludeSettings)
+        if (!IncludeDrivers && !WifiVm.IsBackupEnabled && !IncludeApps && !IncludeSaves && !IncludeSettings && !IncludePcInfo)
         {
             _app.Dialogs.Warn(Loc.Get("Backup_Title"), Loc.Get("Backup_NothingSelected"));
             return;
@@ -373,6 +382,18 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             lines.Add(Loc.F("Sum_Settings", string.Join(", ", manifest.SettingsItems.Select(i => WindowsSettingsService.Def(i).Title))));
         }));
 
+        if (IncludePcInfo) steps.Add((Loc.Get("Step_PcInfo"), async () =>
+        {
+            var text = PcInfoService.Format(await PcInfoService.ReadAsync(ct), DateTime.Now);
+            if (dry)
+            {
+                Log.Info(Loc.F("Dry_PcInfo", layout.PcInfoFile));
+                return;
+            }
+            PcInfoService.Write(layout, text);
+            lines.Add(Loc.F("Sum_PcInfo", PcInfoService.FileName));
+        }));
+
         for (var i = 0; i < steps.Count; i++)
         {
             ct.ThrowIfCancellationRequested();
@@ -472,6 +493,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             Directory.CreateDirectory(dataDest);
             File.Move(f, Path.Combine(dataDest, Path.GetFileName(f)));
         }
+        if (File.Exists(layout.PcInfoFile)) File.Move(layout.PcInfoFile, Path.Combine(dest, PcInfoService.FileName));
         Log.Info(Loc.F("Backup_PreviousMoved", dest));
     }
 

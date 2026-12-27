@@ -68,6 +68,13 @@ internal static class SmokeTest
                 Save(window, Path.Combine(dir, $"{nav.Key}.png"));
             }
 
+            // Yedekle sayfası uzun: alt bölümleri de görünsün
+            vm.Navigate("backup");
+            await Settle(window);
+            Descendants<System.Windows.Controls.ScrollViewer>(window).Where(s => s.IsVisible).MaxBy(s => s.ScrollableHeight)?.ScrollToEnd();
+            await Settle(window);
+            Save(window, Path.Combine(dir, "backup_end.png"));
+
             // En küçük pencere boyutunda düzen kontrolü
             window.WindowState = WindowState.Normal;
             window.Width = window.MinWidth;
@@ -120,6 +127,16 @@ internal static class SmokeTest
         report.Append(listener.Errors);
         await File.WriteAllTextAsync(Path.Combine(dir, "smoke_result.txt"), report.ToString());
         Application.Current.Shutdown(errors.Count == 0 ? 0 : 1);
+    }
+
+    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T hit) yield return hit;
+            foreach (var below in Descendants<T>(child)) yield return below;
+        }
     }
 
     private static async Task Settle(Window w)

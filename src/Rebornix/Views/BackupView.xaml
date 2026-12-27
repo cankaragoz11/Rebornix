@@ -196,6 +196,18 @@
                 </StackPanel>
             </Border>
 
+            <!-- f) Bilgisayar bilgisi -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IncludePcInfo}" VerticalAlignment="Top" />
+                    <StackPanel>
+                        <TextBlock Text="{h:Loc Backup_PcTitle}" Style="{StaticResource H3}" />
+                        <TextBlock Text="{h:Loc Backup_PcDesc}" Style="{StaticResource Dim}" Margin="0,4,0,8" />
+                        <Button Content="{h:Loc Backup_PcShow}" Command="{Binding ShowPcInfoCommand}" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
             <Border Style="{StaticResource Banner}" Margin="0,14,0,0">
                 <TextBlock Text="{h:Loc Home_BrowserNote}" Style="{StaticResource Body}" />
             </Border>
