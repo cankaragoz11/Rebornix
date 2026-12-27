@@ -5,7 +5,11 @@ All notable changes to Rebornix are listed here. Older versions are described on
 ## [Unreleased]
 
 ### Added
+- **Is there enough space?** Before copying anything, Rebornix adds up the selected drivers, game saves and folders and compares the total with the free space on the target drive. It warns when the backup may not fit, and when a FAT32 stick can't take a file larger than 4 GB. *Calculate the size* shows the same numbers without starting a backup.
 - **PC information** (Back up page): motherboard, processor, graphics card, memory, drives, network card, sound and Windows version go into the backup as `PC-Info.txt`, with what to do when a driver is missing after the reinstall. *Show now* displays the same text without making a backup. Serial numbers, network addresses and product keys are left out; the file only says whether a Windows key is stored in the motherboard.
+
+### Fixed
+- The red "system drive selected" warning was cut off in a small window.
 
 ## [1.7.0] - 2026-12-27
 

@@ -88,6 +88,7 @@ Program ilk açılışta İngilizce başlar ve seni kısa bir **karşılama ekra
 | 🛟 **Geri alınabilir** | Ayarları geri yüklemeden önce otomatik kopya; tek tıkla eski haline dön. |
 | 🧪 **Deneme modu** | Hiçbir şeyi değiştirmeden ne yapılacağını gösterir. |
 | 🎮 **Oyun kayıtları** | [Ludusavi](https://github.com/mtkennerly/ludusavi) ile 10.000+ oyunun save'leri; kullanıcı adın değişse bile doğru yere döner. |
+| 📏 **Yer yeter mi?** | Yedek başlamadan önce gereken yer hesaplanır. Diskte yer azsa ya da FAT32 bellek büyük bir dosyayı alamayacaksa baştan uyarır. |
 | 🖥️ **Bilgisayar bilgisi** | Anakart, ekran kartı ve ağ kartı gibi bilgiler yedeğe `PC-Info.txt` olarak yazılır; format sonrası eksik sürücüyü kolayca bulursun. |
 | 🧳 **Taşınabilir** | Ayarlar ve loglar exe'nin yanında durur. |
 
