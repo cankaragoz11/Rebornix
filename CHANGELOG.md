@@ -4,6 +4,8 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-28
+
 ### Added
 - **Is there enough space?** Before copying anything, Rebornix adds up the selected drivers, game saves and folders and compares the total with the free space on the target drive. It warns when the backup may not fit, and when a FAT32 stick can't take a file larger than 4 GB. *Calculate the size* shows the same numbers without starting a backup.
 - **Browser bookmarks and extensions** (Back up page): bookmarks from Chrome, Edge, Firefox, Opera, Brave, Vivaldi and Yandex go into the backup as HTML files that any browser can import, one per browser profile. `Extensions.html` lists your extensions with links to their store pages. Passwords, history and cookies are never read, and nothing is written into the browser. Firefox keeps its live bookmarks in a database, so its own latest automatic copy is used.
@@ -42,7 +44,8 @@ All notable changes to Rebornix are listed here. Older versions are described on
 ### Maintenance
 - Dependabot keeps NuGet packages and GitHub Actions up to date.
 
-[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.4.0...v1.5.0
