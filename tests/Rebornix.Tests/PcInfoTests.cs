@@ -14,6 +14,7 @@ public class PcInfoTests
          "Graphics":[{"Name":"Big GPU","Id":"PCI\\VEN_1234&DEV_5678"}],
          "Disks":[{"Name":"Quick SSD","Bytes":1000202273280},{"Name":"Old SSD","Bytes":240054796800}],
          "Network":[{"Name":"Net Card","Id":"PCI\\VEN_8086&DEV_15F3"}],"Sound":[],
+         "Printers":[{"Name":"Ev yazıcısı","Driver":"Print Co 200","Address":"192.0.2.7","Default":true},{"Name":"Print Co 5","Driver":"Print Co 5","Address":"","Default":false}],
          "Windows":"Microsoft Windows 11 Pro","Build":"26300","Language":1055,"KeyInBoard":false}
         """;
 
@@ -39,6 +40,14 @@ public class PcInfoTests
         Assert.Contains(@"Net Card [PCI\VEN_8086&DEV_15F3]", t);
         Assert.Contains("Microsoft Windows 11 Pro (26300)", t);
         Assert.Contains("Türkçe", t);
+    }
+
+    [Fact]
+    public void Printers_ShowTheAddressYouNeedToAddThemAgain()
+    {
+        var t = Text();
+        Assert.Contains($"Ev yazıcısı, Print Co 200, 192.0.2.7, {Loc.Get("Pc_PrinterDefault")}", t);
+        Assert.Contains(": Print Co 5" + Environment.NewLine, t);
     }
 
     [Fact]

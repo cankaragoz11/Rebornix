@@ -20,6 +20,7 @@ public sealed class PcInfo
     public List<PcDisk> Disks { get; set; } = [];
     public List<PcDevice> Network { get; set; } = [];
     public List<PcDevice> Sound { get; set; } = [];
+    public List<PcPrinter> Printers { get; set; } = [];
     public string Windows { get; set; } = "";
     public string Build { get; set; } = "";
     public int Language { get; set; }
@@ -29,6 +30,9 @@ public sealed class PcInfo
 
 public sealed class PcMemory { public long Bytes { get; set; } public int Speed { get; set; } }
 public sealed class PcDisk { public string Name { get; set; } = ""; public long Bytes { get; set; } }
+
+/// <param>Address: ağ yazıcısının adresi ya da paylaşım yolu; USB yazıcıda boş.</param>
+public sealed class PcPrinter { public string Name { get; set; } = ""; public string Driver { get; set; } = ""; public string Address { get; set; } = ""; public bool Default { get; set; } }
 
 /// <param>Id: sürücü aramak için donanım kimliği (ör. PCI\VEN_8086&amp;DEV_15F3).</param>
 public sealed class PcDevice { public string Name { get; set; } = ""; public string Id { get; set; } = ""; }
@@ -50,6 +54,10 @@ public static class PcInfoService
         $bi = Get-CimInstance Win32_BIOS | Select-Object -First 1
         $os = Get-CimInstance Win32_OperatingSystem
         $key = (Get-CimInstance -Query 'SELECT OA3xOriginalProductKey FROM SoftwareLicensingService').OA3xOriginalProductKey
+        $ports = @{}
+        Get-CimInstance Win32_TCPIPPrinterPort | ForEach-Object { $ports[$_.Name] = $_.HostAddress }
+        # PDF, OneNote, faks gibi yazılım yazıcıları listeye girmez: Windows ya da programı onları zaten geri kurar
+        $printers = Get-CimInstance Win32_Printer | Where-Object { $_.Network -or $ports.ContainsKey("$($_.PortName)") -or $_.PortName -match '^(USB|WSD|DOT4|LPT\d|IP_)' }
         [ordered]@{
           Maker = "$($cs.Manufacturer)"; Model = "$($cs.Model)"
           BoardMaker = "$($bb.Manufacturer)"; Board = "$($bb.Product)"
@@ -60,6 +68,7 @@ public static class PcInfoService
           Disks = @(Get-CimInstance Win32_DiskDrive | Where-Object { $_.InterfaceType -ne 'USB' } | Sort-Object Index | ForEach-Object { @{ Name = "$($_.Model)"; Bytes = [long]$_.Size } })
           Network = @(Get-CimInstance Win32_NetworkAdapter -Filter 'PhysicalAdapter=True' | Where-Object { $_.PNPDeviceID -like 'PCI\*' -or $_.PNPDeviceID -like 'USB\*' } | ForEach-Object { @{ Name = "$($_.Name)"; Id = Id $_.PNPDeviceID } })
           Sound = @(Get-CimInstance Win32_SoundDevice | ForEach-Object { @{ Name = "$($_.Name)"; Id = Id $_.PNPDeviceID } })
+          Printers = @($printers | ForEach-Object { @{ Name = "$($_.Name)"; Driver = "$($_.DriverName)"; Address = $(if ($_.Network) { "$($_.Name)" } else { "$($ports["$($_.PortName)"])" }); Default = [bool]$_.Default } })
           Windows = "$($os.Caption)"; Build = "$($os.BuildNumber)"; Language = [int]$os.OSLanguage
           KeyInBoard = [bool]$key
         } | ConvertTo-Json -Depth 4 -Compress
@@ -93,6 +102,7 @@ public static class PcInfoService
         foreach (var d in p.Disks) Row("Pc_Disk", d.Bytes > 0 ? $"{Squeeze(d.Name)}, {DiskSize(d.Bytes)}" : Squeeze(d.Name));
         foreach (var n in p.Network) Row("Pc_Network", Device(n));
         foreach (var s in p.Sound) Row("Pc_Sound", Device(s));
+        foreach (var x in p.Printers) Row("Pc_Printer", Printer(x));
 
         sb.AppendLine();
         Row("Pc_Windows", (Squeeze(p.Windows) + (p.Build.Length > 0 ? $" ({p.Build})" : "")).Trim());
@@ -115,6 +125,15 @@ public static class PcInfoService
         File.WriteAllText(layout.PcInfoFile, text.ReplaceLineEndings("\r\n"), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
 
     private static string Device(PcDevice d) => d.Id.Length > 0 ? $"{Squeeze(d.Name)} [{d.Id}]" : Squeeze(d.Name);
+
+    private static string Printer(PcPrinter p)
+    {
+        var parts = new List<string> { Squeeze(p.Name) };
+        if (p.Driver.Length > 0 && !p.Driver.Equals(p.Name, StringComparison.OrdinalIgnoreCase)) parts.Add(Squeeze(p.Driver));
+        if (p.Address.Length > 0 && p.Address != p.Name) parts.Add(p.Address);
+        if (p.Default) parts.Add(Loc.Get("Pc_PrinterDefault"));
+        return string.Join(", ", parts);
+    }
 
     private static string Squeeze(string s) => string.Join(' ', s.Split(' ', StringSplitOptions.RemoveEmptyEntries));
 

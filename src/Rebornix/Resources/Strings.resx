@@ -719,7 +719,7 @@ Other backup: {1}</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} files in the other backup, {2} in this one</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>{0} networks in the other backup, {1} in this one (names are encrypted)</value></data>
   <data name="Backup_PcTitle" xml:space="preserve"><value>f) PC information</value></data>
-  <data name="Backup_PcDesc" xml:space="preserve"><value>Motherboard, processor, graphics card, memory, drives and network card are written into the backup as PC-Info.txt. If a driver is missing after the reinstall, you know what to look for. Serial numbers and product keys are not written.</value></data>
+  <data name="Backup_PcDesc" xml:space="preserve"><value>Motherboard, processor, graphics card, memory, drives, network card and your printers are written into the backup as PC-Info.txt. If a driver is missing after the reinstall, you know what to look for. Serial numbers and product keys are not written.</value></data>
   <data name="Backup_PcShow" xml:space="preserve"><value>Show now</value></data>
   <data name="Step_PcInfo" xml:space="preserve"><value>PC information</value></data>
   <data name="Sum_PcInfo" xml:space="preserve"><value>PC information written: {0}</value></data>
@@ -740,7 +740,7 @@ Other backup: {1}</value></data>
   <data name="Pc_KeyInBoard" xml:space="preserve"><value>Windows activation: A Windows key is stored in the motherboard. If you install the same edition, it usually activates by itself.</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows activation: No Windows key was found in the motherboard. Before you reinstall, look at Settings &gt; System &gt; Activation. If it says &quot;digital license&quot;, sign in with your Microsoft account, then install the same edition. If you bought a key, keep it at hand.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>If a driver is missing after the reinstall: on another device, look up the model of the motherboard (on a laptop, the computer) on the maker&apos;s site and download the driver from its support page. If the model doesn&apos;t help, search for the ID in square brackets.</value></data>
-  <data name="Pc_NoSecrets" xml:space="preserve"><value>This file contains no serial numbers, network addresses or product keys.</value></data>
+  <data name="Pc_NoSecrets" xml:space="preserve"><value>This file does not contain this PC&apos;s serial numbers, network address or product key.</value></data>
   <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Browser bookmarks and extensions</value></data>
   <data name="Backup_BrowserDesc" xml:space="preserve"><value>Bookmarks from Chrome, Edge, Firefox, Opera, Brave, Vivaldi and Yandex are saved as files any browser can import, and your extensions as a page of links. Passwords, history and cookies are not touched. For Firefox, its own latest automatic copy is used.</value></data>
   <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Fonts</value></data>
@@ -751,7 +751,7 @@ Other backup: {1}</value></data>
   <data name="Dry_Fonts" xml:space="preserve"><value>[DRY RUN] {0} fonts would be copied to: {1}</value></data>
   <data name="Sum_Browsers" xml:space="preserve"><value>Browsers: {0} bookmarks and {1} extensions from {2} profiles</value></data>
   <data name="Sum_Fonts" xml:space="preserve"><value>Fonts: {0} ({1})</value></data>
-  <data name="Restore_Step6Title" xml:space="preserve"><value>Bookmarks and fonts (by hand)</value></data>
+  <data name="Restore_Step6Title" xml:space="preserve"><value>Bookmarks, fonts and developer settings</value></data>
   <data name="Restore_BrowsersHow" xml:space="preserve"><value>Bookmarks: open the import page in your new browser (search its settings for &quot;import bookmarks&quot;), choose &quot;HTML file&quot; and pick the file with that browser&apos;s name. Extensions.html has links to reinstall your extensions.</value></data>
   <data name="Restore_BrowsersOpen" xml:space="preserve"><value>Open the bookmarks folder</value></data>
   <data name="Restore_FontsHow" xml:space="preserve"><value>Fonts: open the folder, press Ctrl+A to select all, then right-click and choose Install.</value></data>
@@ -769,4 +769,21 @@ Other backup: {1}</value></data>
 Replace the old Rebornix.exe with the new one. Your backups and settings stay in the same folder.</value></data>
   <data name="Settings_UpdateOpen" xml:space="preserve"><value>Open download page</value></data>
   <data name="Settings_UpdateError" xml:space="preserve"><value>Could not reach GitHub. Check your internet connection and try again.</value></data>
+  <data name="Backup_DevTitle" xml:space="preserve"><value>i) Developer settings</value></data>
+  <data name="Backup_DevDesc" xml:space="preserve"><value>If you write code: your git settings, VS Code, VSCodium and Cursor settings with the list of extensions, Windows Terminal and your PowerShell profile. Does nothing if you have none of these. SSH keys are left out because they are like passwords.</value></data>
+  <data name="Step_Developer" xml:space="preserve"><value>Developer settings</value></data>
+  <data name="Dry_Developer" xml:space="preserve"><value>[DRY RUN] {0} settings files would be copied to: {1}</value></data>
+  <data name="Sum_Developer" xml:space="preserve"><value>Developer settings: {0} files, {1} editor extensions</value></data>
+  <data name="Sum_DeveloperSecret" xml:space="preserve"><value>Careful: this file seems to contain a password or access key: {0}. Do not share the backup.</value></data>
+  <data name="Restore_DevHow" xml:space="preserve"><value>Developer settings: install git, VS Code and so on first, then put your settings back. For the extensions, double-click &quot;VS Code extensions.cmd&quot; in the folder.</value></data>
+  <data name="Restore_DevRun" xml:space="preserve"><value>Put the settings back</value></data>
+  <data name="Restore_DevOpen" xml:space="preserve"><value>Open the developer folder</value></data>
+  <data name="Restore_DevConfirm" xml:space="preserve"><value>These files will be put back. If this PC has a different version, the old one is kept next to it.
+
+{0}</value></data>
+  <data name="Restore_DevDone" xml:space="preserve"><value>{0} files put back, {1} were already the same.</value></data>
+  <data name="Dry_DevDone" xml:space="preserve"><value>[DRY RUN] {0} files would be put back, {1} are already the same.</value></data>
+  <data name="Restore_DevKept" xml:space="preserve"><value>A different version was kept for: {0}. The old file is in the same folder, its name ends in {1}.</value></data>
+  <data name="Pc_Printer" xml:space="preserve"><value>Printer</value></data>
+  <data name="Pc_PrinterDefault" xml:space="preserve"><value>default</value></data>
 </root>

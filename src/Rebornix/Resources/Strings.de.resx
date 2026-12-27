@@ -719,7 +719,7 @@ Andere Sicherung: {1}</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} Dateien in der anderen Sicherung, {2} in dieser</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>{0} Netzwerke in der anderen Sicherung, {1} in dieser (Namen sind verschlüsselt)</value></data>
   <data name="Backup_PcTitle" xml:space="preserve"><value>f) PC-Informationen</value></data>
-  <data name="Backup_PcDesc" xml:space="preserve"><value>Mainboard, Prozessor, Grafikkarte, Arbeitsspeicher, Laufwerke und Netzwerkkarte werden als PC-Info.txt in die Sicherung geschrieben. Fehlt nach der Neuinstallation ein Treiber, weißt du, wonach du suchen musst. Seriennummern und Produktschlüssel werden nicht gespeichert.</value></data>
+  <data name="Backup_PcDesc" xml:space="preserve"><value>Mainboard, Prozessor, Grafikkarte, Arbeitsspeicher, Laufwerke, Netzwerkkarte und deine Drucker werden als PC-Info.txt in die Sicherung geschrieben. Fehlt nach der Neuinstallation ein Treiber, weißt du, wonach du suchen musst. Seriennummern und Produktschlüssel werden nicht gespeichert.</value></data>
   <data name="Backup_PcShow" xml:space="preserve"><value>Jetzt anzeigen</value></data>
   <data name="Step_PcInfo" xml:space="preserve"><value>PC-Informationen</value></data>
   <data name="Sum_PcInfo" xml:space="preserve"><value>PC-Informationen gespeichert: {0}</value></data>
@@ -740,7 +740,7 @@ Andere Sicherung: {1}</value></data>
   <data name="Pc_KeyInBoard" xml:space="preserve"><value>Windows-Aktivierung: Im Mainboard ist ein Windows-Schlüssel gespeichert. Installierst du dieselbe Edition, wird sie meist von selbst aktiviert.</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows-Aktivierung: Im Mainboard wurde kein Windows-Schlüssel gefunden. Sieh vor der Neuinstallation unter Einstellungen &gt; System &gt; Aktivierung nach. Steht dort „digitale Lizenz“, melde dich mit deinem Microsoft-Konto an und installiere danach dieselbe Edition. Hast du einen Schlüssel gekauft, halte ihn bereit.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>Fehlt nach der Neuinstallation ein Treiber: Suche auf einem anderen Gerät das Modell des Mainboards (beim Notebook das des Computers) auf der Herstellerseite und lade den Treiber von der Supportseite. Hilft das Modell nicht, suche nach der ID in eckigen Klammern.</value></data>
-  <data name="Pc_NoSecrets" xml:space="preserve"><value>Diese Datei enthält keine Seriennummern, Netzwerkadressen oder Produktschlüssel.</value></data>
+  <data name="Pc_NoSecrets" xml:space="preserve"><value>Diese Datei enthält weder Seriennummern noch die Netzwerkadresse oder den Produktschlüssel dieses PCs.</value></data>
   <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Lesezeichen und Erweiterungen</value></data>
   <data name="Backup_BrowserDesc" xml:space="preserve"><value>Lesezeichen aus Chrome, Edge, Firefox, Opera, Brave, Vivaldi und Yandex werden als Dateien gespeichert, die jeder Browser importieren kann, deine Erweiterungen als Seite mit Links. Passwörter, Verlauf und Cookies bleiben unberührt. Bei Firefox wird dessen letzte automatische Kopie verwendet.</value></data>
   <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Schriftarten</value></data>
@@ -751,7 +751,7 @@ Andere Sicherung: {1}</value></data>
   <data name="Dry_Fonts" xml:space="preserve"><value>[TEST] {0} Schriftarten würden kopiert nach: {1}</value></data>
   <data name="Sum_Browsers" xml:space="preserve"><value>Browser: {0} Lesezeichen und {1} Erweiterungen aus {2} Profilen</value></data>
   <data name="Sum_Fonts" xml:space="preserve"><value>Schriftarten: {0} ({1})</value></data>
-  <data name="Restore_Step6Title" xml:space="preserve"><value>Lesezeichen und Schriftarten (von Hand)</value></data>
+  <data name="Restore_Step6Title" xml:space="preserve"><value>Lesezeichen, Schriftarten und Entwickler-Einstellungen</value></data>
   <data name="Restore_BrowsersHow" xml:space="preserve"><value>Lesezeichen: Öffne im neuen Browser die Importseite (suche in den Einstellungen nach „Lesezeichen importieren“), wähle „HTML-Datei“ und dann die Datei mit dem Namen des Browsers. In Extensions.html findest du Links, um deine Erweiterungen neu zu installieren.</value></data>
   <data name="Restore_BrowsersOpen" xml:space="preserve"><value>Lesezeichen-Ordner öffnen</value></data>
   <data name="Restore_FontsHow" xml:space="preserve"><value>Schriftarten: Öffne den Ordner, wähle mit Strg+A alles aus, klicke mit der rechten Maustaste und wähle „Installieren“.</value></data>
@@ -769,4 +769,21 @@ Andere Sicherung: {1}</value></data>
 Ersetze die alte Rebornix.exe durch die neue. Deine Sicherungen und Einstellungen bleiben im selben Ordner.</value></data>
   <data name="Settings_UpdateOpen" xml:space="preserve"><value>Download-Seite öffnen</value></data>
   <data name="Settings_UpdateError" xml:space="preserve"><value>GitHub ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.</value></data>
+  <data name="Backup_DevTitle" xml:space="preserve"><value>i) Entwickler-Einstellungen</value></data>
+  <data name="Backup_DevDesc" xml:space="preserve"><value>Falls du programmierst: deine Git-Einstellungen, VS Code, VSCodium und Cursor samt Erweiterungsliste, Windows Terminal und dein PowerShell-Profil. Ist nichts davon da, passiert nichts. SSH-Schlüssel werden ausgelassen, weil sie wie Passwörter sind.</value></data>
+  <data name="Step_Developer" xml:space="preserve"><value>Entwickler-Einstellungen</value></data>
+  <data name="Dry_Developer" xml:space="preserve"><value>[TEST] {0} Einstellungsdateien würden kopiert nach: {1}</value></data>
+  <data name="Sum_Developer" xml:space="preserve"><value>Entwickler-Einstellungen: {0} Dateien, {1} Editor-Erweiterungen</value></data>
+  <data name="Sum_DeveloperSecret" xml:space="preserve"><value>Achtung: Diese Datei enthält anscheinend ein Passwort oder einen Zugriffsschlüssel: {0}. Gib die Sicherung nicht weiter.</value></data>
+  <data name="Restore_DevHow" xml:space="preserve"><value>Entwickler-Einstellungen: Installiere zuerst Git, VS Code usw. und stelle dann deine Einstellungen wieder her. Für die Erweiterungen doppelklicke im Ordner auf „VS Code extensions.cmd“.</value></data>
+  <data name="Restore_DevRun" xml:space="preserve"><value>Einstellungen wiederherstellen</value></data>
+  <data name="Restore_DevOpen" xml:space="preserve"><value>Entwickler-Ordner öffnen</value></data>
+  <data name="Restore_DevConfirm" xml:space="preserve"><value>Diese Dateien werden zurückgelegt. Gibt es auf diesem PC eine andere Version, bleibt die alte daneben erhalten.
+
+{0}</value></data>
+  <data name="Restore_DevDone" xml:space="preserve"><value>{0} Dateien wiederhergestellt, {1} waren bereits gleich.</value></data>
+  <data name="Dry_DevDone" xml:space="preserve"><value>[TEST] {0} Dateien würden wiederhergestellt, {1} sind bereits gleich.</value></data>
+  <data name="Restore_DevKept" xml:space="preserve"><value>Andere Version behalten für: {0}. Die alte Datei liegt im selben Ordner, ihr Name endet auf {1}.</value></data>
+  <data name="Pc_Printer" xml:space="preserve"><value>Drucker</value></data>
+  <data name="Pc_PrinterDefault" xml:space="preserve"><value>Standard</value></data>
 </root>

@@ -719,7 +719,7 @@ Diğer yedek: {1}</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: diğer yedekte {1} dosya, bunda {2}</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>Diğer yedekte {0} ağ, bunda {1} (adlar şifreli)</value></data>
   <data name="Backup_PcTitle" xml:space="preserve"><value>f) Bilgisayar bilgisi</value></data>
-  <data name="Backup_PcDesc" xml:space="preserve"><value>Anakart, işlemci, ekran kartı, bellek, diskler ve ağ kartı yedeğin içine PC-Info.txt olarak yazılır. Format sonrası bir sürücü eksik kalırsa neyi arayacağını bilirsin. Seri numarası ve ürün anahtarı yazılmaz.</value></data>
+  <data name="Backup_PcDesc" xml:space="preserve"><value>Anakart, işlemci, ekran kartı, bellek, diskler, ağ kartı ve yazıcılar yedeğin içine PC-Info.txt olarak yazılır. Format sonrası bir sürücü eksik kalırsa neyi arayacağını bilirsin. Seri numarası ve ürün anahtarı yazılmaz.</value></data>
   <data name="Backup_PcShow" xml:space="preserve"><value>Şimdi göster</value></data>
   <data name="Step_PcInfo" xml:space="preserve"><value>Bilgisayar bilgisi</value></data>
   <data name="Sum_PcInfo" xml:space="preserve"><value>Bilgisayar bilgisi yazıldı: {0}</value></data>
@@ -740,7 +740,7 @@ Diğer yedek: {1}</value></data>
   <data name="Pc_KeyInBoard" xml:space="preserve"><value>Windows etkinleştirme: Anakartta bir Windows anahtarı kayıtlı. Aynı sürümü kurduğunda çoğunlukla kendiliğinden etkinleşir.</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows etkinleştirme: Anakartta kayıtlı bir Windows anahtarı bulunamadı. Format atmadan önce Ayarlar &gt; Sistem &gt; Etkinleştirme&apos;ye bak. &quot;Dijital lisans&quot; yazıyorsa Microsoft hesabınla oturum aç, sonra aynı sürümü kur. Anahtar satın aldıysan yanında bulunsun.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>Format sonrası bir sürücü eksikse: Başka bir cihazdan anakartın (dizüstünde bilgisayarın) modelini üreticinin sitesinde ara ve destek sayfasından sürücüyü indir. Model işe yaramazsa köşeli parantez içindeki kimliği ara.</value></data>
-  <data name="Pc_NoSecrets" xml:space="preserve"><value>Bu dosyada seri numarası, ağ adresi ya da ürün anahtarı yoktur.</value></data>
+  <data name="Pc_NoSecrets" xml:space="preserve"><value>Bu dosyada bilgisayarın seri numarası, ağ adresi ya da ürün anahtarı yoktur.</value></data>
   <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Tarayıcı yer imleri ve uzantılar</value></data>
   <data name="Backup_BrowserDesc" xml:space="preserve"><value>Chrome, Edge, Firefox, Opera, Brave, Vivaldi ve Yandex yer imleri her tarayıcının içe aktarabildiği dosyalar olarak, uzantıların da bağlantı listesi olarak kaydedilir. Şifrelere, geçmişe ve çerezlere dokunulmaz. Firefox için tarayıcının kendi aldığı son otomatik kopya kullanılır.</value></data>
   <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Yazı tipleri</value></data>
@@ -751,7 +751,7 @@ Diğer yedek: {1}</value></data>
   <data name="Dry_Fonts" xml:space="preserve"><value>[DENEME] {0} yazı tipi şuraya kopyalanacak: {1}</value></data>
   <data name="Sum_Browsers" xml:space="preserve"><value>Tarayıcılar: {2} profilden {0} yer imi, {1} uzantı</value></data>
   <data name="Sum_Fonts" xml:space="preserve"><value>Yazı tipleri: {0} ({1})</value></data>
-  <data name="Restore_Step6Title" xml:space="preserve"><value>Yer imleri ve yazı tipleri (elle)</value></data>
+  <data name="Restore_Step6Title" xml:space="preserve"><value>Yer imleri, yazı tipleri ve programcı ayarları</value></data>
   <data name="Restore_BrowsersHow" xml:space="preserve"><value>Yer imleri: yeni tarayıcında içe aktarma sayfasını aç (ayarlarında &quot;yer işaretlerini içe aktar&quot; diye ara), &quot;HTML dosyası&quot;nı seç ve o tarayıcının adını taşıyan dosyayı göster. Extensions.html dosyasında uzantılarını yeniden kurman için bağlantılar var.</value></data>
   <data name="Restore_BrowsersOpen" xml:space="preserve"><value>Yer imi klasörünü aç</value></data>
   <data name="Restore_FontsHow" xml:space="preserve"><value>Yazı tipleri: klasörü aç, Ctrl+A ile hepsini seç, sağ tıklayıp Yükle&apos;ye bas.</value></data>
@@ -769,4 +769,21 @@ Diğer yedek: {1}</value></data>
 Yeni Rebornix.exe dosyasını eskisinin yerine koy. Yedeklerin ve ayarların aynı klasörde kalır.</value></data>
   <data name="Settings_UpdateOpen" xml:space="preserve"><value>İndirme sayfasını aç</value></data>
   <data name="Settings_UpdateError" xml:space="preserve"><value>GitHub&apos;a ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.</value></data>
+  <data name="Backup_DevTitle" xml:space="preserve"><value>ı) Programcı ayarları</value></data>
+  <data name="Backup_DevDesc" xml:space="preserve"><value>Kod yazıyorsan: git ayarın, VS Code, VSCodium ve Cursor ayarları ile uzantı listesi, Windows Terminal ve PowerShell profili. Bunlar yoksa bir şey yapmaz. SSH anahtarları şifre gibi olduğu için alınmaz.</value></data>
+  <data name="Step_Developer" xml:space="preserve"><value>Programcı ayarları</value></data>
+  <data name="Dry_Developer" xml:space="preserve"><value>[DENEME] {0} ayar dosyası şuraya kopyalanacak: {1}</value></data>
+  <data name="Sum_Developer" xml:space="preserve"><value>Programcı ayarları: {0} dosya, {1} editör uzantısı</value></data>
+  <data name="Sum_DeveloperSecret" xml:space="preserve"><value>Dikkat: şu dosyada bir şifre ya da erişim anahtarı yazılı görünüyor: {0}. Yedeği başkasıyla paylaşma.</value></data>
+  <data name="Restore_DevHow" xml:space="preserve"><value>Programcı ayarları: önce git ve VS Code gibi programlar kurulsun, sonra ayarlarını geri koy. Uzantılar için klasördeki &quot;VS Code extensions.cmd&quot; dosyasına çift tıkla.</value></data>
+  <data name="Restore_DevRun" xml:space="preserve"><value>Ayarları geri koy</value></data>
+  <data name="Restore_DevOpen" xml:space="preserve"><value>Programcı klasörünü aç</value></data>
+  <data name="Restore_DevConfirm" xml:space="preserve"><value>Şu dosyalar yerlerine konacak. Bilgisayarda farklı bir hali varsa eskisi yanında saklanır.
+
+{0}</value></data>
+  <data name="Restore_DevDone" xml:space="preserve"><value>{0} dosya geri kondu, {1} dosya zaten aynıydı.</value></data>
+  <data name="Dry_DevDone" xml:space="preserve"><value>[DENEME] {0} dosya geri konacaktı, {1} dosya zaten aynı.</value></data>
+  <data name="Restore_DevKept" xml:space="preserve"><value>Bilgisayardaki farklı hali korunanlar: {0}. Eski dosya aynı klasörde, adının sonunda {1} yazıyor.</value></data>
+  <data name="Pc_Printer" xml:space="preserve"><value>Yazıcı</value></data>
+  <data name="Pc_PrinterDefault" xml:space="preserve"><value>varsayılan</value></data>
 </root>
