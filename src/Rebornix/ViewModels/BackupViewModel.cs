@@ -44,6 +44,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private bool _includePcInfo = true;
     [ObservableProperty] private string _ludusaviStatus = "";
     [ObservableProperty] private bool _hasSummary;
+    [ObservableProperty] private string _sizeText = "";
 
     public bool IsSystemDriveSelected =>
         SelectedDrive?.IsSystem == true ||
@@ -83,13 +84,65 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             : Path.Combine(value.Root, "Rebornix");
     }
 
-    partial void OnBackupRootChanged(string value) => OnPropertyChanged(nameof(IsSystemDriveSelected));
+    partial void OnBackupRootChanged(string value)
+    {
+        OnPropertyChanged(nameof(IsSystemDriveSelected));
+        SizeText = ""; // başka diskin boş yeri artık geçerli değil
+    }
 
     [RelayCommand]
     private void BrowseRoot()
     {
         var dlg = new OpenFolderDialog { Title = Loc.Get("Backup_ChooseFolder") };
         if (dlg.ShowDialog() == true) BackupRoot = SafePath.Normalize(dlg.FolderName);
+    }
+
+    // ───────────── Boyut ─────────────
+
+    // Seçim değişince eski sayı ekranda kalmasın
+    partial void OnIncludeDriversChanged(bool value) => SizeText = "";
+    partial void OnIncludeSavesChanged(bool value) => SizeText = "";
+
+    [RelayCommand]
+    private Task CalculateSizeAsync() => MeasureAsync(BackupRoot);
+
+    /// <summary>Seçilenlerin boyutunu ve hedefteki boş yeri okur, sayfada gösterir. İptal edilirse null.</summary>
+    private async Task<(FolderSize Need, TargetSpace Target)?> MeasureAsync(string root)
+    {
+        (FolderSize, TargetSpace)? result = null;
+        await _app.Operation.RunAsync(Loc.Get("Size_Working"), async ct =>
+        {
+            var notCounted = new List<string>();
+            long known = 0;
+            if (IncludeDrivers)
+            {
+                try
+                {
+                    if (!DriversVm.IsLoaded) await DriversVm.LoadCoreAsync(ct);
+                    known += DriversVm.SelectedBytes;
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    Log.Error(Loc.Get("Drivers_Loading"), ex);
+                    notCounted.Add(Loc.Get("Size_DriversNotLoaded"));
+                }
+            }
+            var folders = new List<string>();
+            if (IncludeSaves)
+            {
+                if (Games.Count == 0) notCounted.Add(Loc.Get("Size_GamesNotScanned"));
+                known += Games.Where(g => g.IsSelected).Sum(g => g.Save.Bytes);
+                folders.AddRange(CustomFolders.Where(c => c.IsSelected).Select(c => c.ResolvedPath));
+            }
+            _app.Operation.Report(null, Loc.Get("Size_Working"));
+            var need = await Task.Run(() => folders.Aggregate(new FolderSize(known, 0, ""),
+                (sum, f) => sum.Plus(BackupSizeService.Measure(f, ct))), ct);
+            var target = await Task.Run(() => BackupSizeService.ReadTarget(root), ct);
+            SizeText = BackupSizeService.Describe(need, target, notCounted);
+            Log.Info(SizeText);
+            result = (need, target);
+        });
+        return result;
     }
 
     // ───────────── Save'ler ─────────────
@@ -133,7 +186,9 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
 
     private void OnGameChanged(object? s, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(GameItem.IsSelected)) OnPropertyChanged(nameof(GamesSelectionText));
+        if (e.PropertyName != nameof(GameItem.IsSelected)) return;
+        OnPropertyChanged(nameof(GamesSelectionText));
+        SizeText = "";
     }
 
     [RelayCommand]
@@ -196,6 +251,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
 
     private void SaveCustomFolders()
     {
+        SizeText = "";
         _app.Settings.Current.CustomFolders = CustomFolders.Select(c => c.TokenPath).ToList();
         _app.Settings.Save();
     }
@@ -237,6 +293,19 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
                 Loc.Get("Backup_SystemDriveContinue"), Loc.Get("Btn_Cancel"), danger: true))
             return;
 
+        // Yer yetmeyecekse yarım saatlik kopyanın sonunda değil, şimdi söyle
+        if (await MeasureAsync(root) is not { } size) return;
+        if (!BackupSizeService.Fits(size.Need, size.Target) &&
+            !_app.Dialogs.Confirm(Loc.Get("Size_TooSmallTitle"),
+                Loc.F("Size_TooSmall", SafePath.FormatBytes(size.Need.Bytes), SafePath.FormatBytes(size.Target.FreeBytes ?? 0)),
+                Loc.Get("Size_ContinueAnyway"), Loc.Get("Btn_Cancel"), danger: true))
+            return;
+        if (BackupSizeService.HasTooBigFile(size.Need, size.Target) &&
+            !_app.Dialogs.Confirm(Loc.Get("Size_BigFileTitle"),
+                Loc.F("Size_BigFile", size.Need.LargestFile, SafePath.FormatBytes(size.Need.LargestBytes)),
+                Loc.Get("Size_ContinueAnyway"), Loc.Get("Btn_Cancel"), danger: true))
+            return;
+
         // Wi-Fi: profiller yüklenmiş ve en az bir tane seçili olmalı; parola iki kez sorulur
         string? wifiPassword = null;
         if (WifiVm.IsBackupEnabled)
@@ -259,7 +328,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             if (choice != 0) return;
         }
 
-        if (!_app.Dialogs.Confirm(Loc.Get("Backup_Title"), Loc.F("Backup_Confirm", root) + (_app.DryRun ? "\n\n" + Loc.Get("Dry_Banner") : "")))
+        if (!_app.Dialogs.Confirm(Loc.Get("Backup_Title"), Loc.F("Backup_Confirm", root) + "\n\n" + SizeText + (_app.DryRun ? "\n\n" + Loc.Get("Dry_Banner") : "")))
             return;
 
         SummaryLines.Clear();

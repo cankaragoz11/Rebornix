@@ -39,15 +39,20 @@
                         <Button Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE72C;" Command="{Binding RefreshDrivesCommand}"
                                 ToolTip="{h:Loc Btn_Refresh}" Margin="4,0,0,0" />
                     </Grid>
+                    <DockPanel Margin="0,12,0,0">
+                        <Button Content="{h:Loc Size_Calculate}" Command="{Binding CalculateSizeCommand}" />
+                        <TextBlock Text="{Binding SizeText}" Style="{StaticResource Body}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="14,0,0,0"
+                                   AutomationProperties.LiveSetting="Polite" />
+                    </DockPanel>
                     <Border Style="{StaticResource DangerBanner}" Margin="0,14,0,0" Padding="16,14"
                             Visibility="{Binding IsSystemDriveSelected, Converter={StaticResource BoolToVis}}">
-                        <StackPanel Orientation="Horizontal">
+                        <DockPanel>
                             <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="26" Foreground="{StaticResource DangerBrush}" Margin="0,0,14,0" />
-                            <StackPanel MaxWidth="820">
+                            <StackPanel MaxWidth="820" HorizontalAlignment="Left">
                                 <TextBlock Text="{h:Loc Backup_SystemDriveTitle}" Style="{StaticResource H3}" Foreground="{StaticResource DangerBrush}" />
-                                <TextBlock Text="{h:Loc Backup_SystemDriveBanner}" Style="{StaticResource Body}" />
+                                <TextBlock Text="{h:Loc Backup_SystemDriveBanner}" Style="{StaticResource Body}" TextWrapping="Wrap" />
                             </StackPanel>
-                        </StackPanel>
+                        </DockPanel>
                     </Border>
                 </StackPanel>
             </Border>

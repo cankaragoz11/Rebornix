@@ -70,7 +70,10 @@ internal static class SmokeTest
 
             // Yedekle sayfası uzun: alt bölümleri de görünsün
             vm.Navigate("backup");
+            for (var i = 0; i < 60 && vm.Operation.IsBusy; i++) await Task.Delay(500);
+            await vm.Backup.CalculateSizeCommand.ExecuteAsync(null);
             await Settle(window);
+            Save(window, Path.Combine(dir, "backup_size.png"));
             Descendants<System.Windows.Controls.ScrollViewer>(window).Where(s => s.IsVisible).MaxBy(s => s.ScrollableHeight)?.ScrollToEnd();
             await Settle(window);
             Save(window, Path.Combine(dir, "backup_end.png"));

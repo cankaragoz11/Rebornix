@@ -409,6 +409,24 @@ A copy of your current settings is made first; you can undo it on the &quot;Wind
   <data name="Status_Skipped" xml:space="preserve"><value>Skipped</value></data>
   <data name="Status_Failed" xml:space="preserve"><value>Failed</value></data>
   <data name="Status_DryRun" xml:space="preserve"><value>Dry run</value></data>
+  <data name="Size_BigFile" xml:space="preserve"><value>The drive you picked is formatted as FAT32, which can&apos;t hold files larger than 4 GB. This file can&apos;t go into the backup:
+{0} ({1})
+
+It is better to choose another drive.</value></data>
+  <data name="Size_BigFileTitle" xml:space="preserve"><value>This drive doesn&apos;t take large files</value></data>
+  <data name="Size_Calculate" xml:space="preserve"><value>Calculate the size</value></data>
+  <data name="Size_ContinueAnyway" xml:space="preserve"><value>Continue anyway</value></data>
+  <data name="Size_DriversNotLoaded" xml:space="preserve"><value>drivers (the list could not be read)</value></data>
+  <data name="Size_GamesNotScanned" xml:space="preserve"><value>game saves (games not scanned yet)</value></data>
+  <data name="Size_Line" xml:space="preserve"><value>Needs about {0}; the drive you picked has {1} free.</value></data>
+  <data name="Size_LineNoFree" xml:space="preserve"><value>Needs about {0}.</value></data>
+  <data name="Size_NotCounted" xml:space="preserve"><value>Not counted: {0}.</value></data>
+  <data name="Size_OnlyFree" xml:space="preserve"><value>The drive you picked has {0} free.</value></data>
+  <data name="Size_TooSmall" xml:space="preserve"><value>The backup needs about {0}, but the drive you picked has only {1} free. The backup may stay incomplete.
+
+Choose another drive or untick the large folders.</value></data>
+  <data name="Size_TooSmallTitle" xml:space="preserve"><value>There may not be enough space</value></data>
+  <data name="Size_Working" xml:space="preserve"><value>Calculating the size of the backup</value></data>
   <data name="Step_Apps" xml:space="preserve"><value>Apps</value></data>
   <data name="Step_Drivers" xml:space="preserve"><value>Drivers</value></data>
   <data name="Step_Saves" xml:space="preserve"><value>Saves</value></data>

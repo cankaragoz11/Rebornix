@@ -388,6 +388,24 @@ Gerekli yerlerde ayrıca onay istenebilir. Devam edilsin mi?</value></data>
   <data name="Status_Skipped" xml:space="preserve"><value>Atlandı</value></data>
   <data name="Status_Failed" xml:space="preserve"><value>Hatalı</value></data>
   <data name="Status_DryRun" xml:space="preserve"><value>Deneme</value></data>
+  <data name="Size_BigFile" xml:space="preserve"><value>Seçtiğin disk FAT32 biçiminde. Bu biçim 4 GB&apos;tan büyük dosya kabul etmez, şu dosya yedeğe giremez:
+{0} ({1})
+
+Başka bir disk seçmen daha iyi olur.</value></data>
+  <data name="Size_BigFileTitle" xml:space="preserve"><value>Bu disk büyük dosya kabul etmiyor</value></data>
+  <data name="Size_Calculate" xml:space="preserve"><value>Boyutu hesapla</value></data>
+  <data name="Size_ContinueAnyway" xml:space="preserve"><value>Yine de devam et</value></data>
+  <data name="Size_DriversNotLoaded" xml:space="preserve"><value>sürücüler (liste okunamadı)</value></data>
+  <data name="Size_GamesNotScanned" xml:space="preserve"><value>oyun kayıtları (oyunlar henüz taranmadı)</value></data>
+  <data name="Size_Line" xml:space="preserve"><value>Yaklaşık {0} yer gerekiyor, seçtiğin diskte {1} boş.</value></data>
+  <data name="Size_LineNoFree" xml:space="preserve"><value>Yaklaşık {0} yer gerekiyor.</value></data>
+  <data name="Size_NotCounted" xml:space="preserve"><value>Hesaba katılmayan: {0}.</value></data>
+  <data name="Size_OnlyFree" xml:space="preserve"><value>Seçtiğin diskte {0} boş.</value></data>
+  <data name="Size_TooSmall" xml:space="preserve"><value>Yedek yaklaşık {0} yer tutacak ama seçtiğin diskte {1} boş. Yedek yarım kalabilir.
+
+Başka bir disk seç ya da büyük klasörlerin işaretini kaldır.</value></data>
+  <data name="Size_TooSmallTitle" xml:space="preserve"><value>Yer yetmeyebilir</value></data>
+  <data name="Size_Working" xml:space="preserve"><value>Yedeğin boyutu hesaplanıyor</value></data>
   <data name="Step_Apps" xml:space="preserve"><value>Uygulamalar</value></data>
   <data name="Step_Drivers" xml:space="preserve"><value>Sürücüler</value></data>
   <data name="Step_Saves" xml:space="preserve"><value>Save&apos;ler</value></data>
