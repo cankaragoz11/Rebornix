@@ -48,6 +48,7 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private bool _hasBackup;
     [ObservableProperty] private bool _hasBrowsers;
     [ObservableProperty] private bool _hasFonts;
+    [ObservableProperty] private bool _hasDeveloper;
 
     [ObservableProperty] private bool _doDrivers = true;
     [ObservableProperty] private bool _doWifi = true;
@@ -252,6 +253,7 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
 
         HasBrowsers = Directory.Exists(_layout.BrowsersDir);
         HasFonts = Directory.Exists(_layout.FontsDir);
+        HasDeveloper = Directory.Exists(_layout.DeveloperDir);
 
         FailedLines.Clear();
         HasFailures = false;
@@ -810,6 +812,31 @@ public sealed partial class RestoreViewModel : ObservableObject, IPageActivated
     {
         if (_layout is not null) Shell.OpenFolder(_layout.FontsDir);
     }
+
+    [RelayCommand]
+    private void OpenDeveloper()
+    {
+        if (_layout is not null) Shell.OpenFolder(_layout.DeveloperDir);
+    }
+
+    [RelayCommand]
+    private Task RestoreDeveloperAsync() => _app.Operation.RunAsync(Loc.Get("Step_Developer"), async ct =>
+    {
+        if (_layout is null) return;
+        var dir = _layout.DeveloperDir;
+        var files = await Task.Run(() => DeveloperService.InBackup(dir), ct);
+        if (files.Count > 0 && !_app.Dialogs.Confirm(Loc.Get("Step_Developer"),
+                Loc.F("Restore_DevConfirm", string.Join("\n", files.Select(f => "• " + f.Relative))) +
+                (_app.DryRun ? "\n\n" + Loc.Get("Dry_Banner") : ""))) return;
+        var problems = new List<string>();
+        var dry = _app.DryRun;
+        var r = await Task.Run(() => DeveloperService.Restore(dir, UserFolders.Current, dry, problems, ct), ct);
+        var text = Loc.F(dry ? "Dry_DevDone" : "Restore_DevDone", r.Copied, r.Same);
+        if (r.Kept.Count > 0) text += "\n\n" + Loc.F("Restore_DevKept", string.Join(", ", r.Kept), DeveloperService.OldSuffix);
+        if (problems.Count > 0) text += "\n\n" + string.Join("\n", problems);
+        Log.Info(text);
+        _app.Dialogs.Show(problems.Count == 0 ? DialogKind.Info : DialogKind.Warning, Loc.Get("Step_Developer"), text, Loc.Get("Btn_Ok"));
+    });
 
     [RelayCommand]
     private void ResetProgress()

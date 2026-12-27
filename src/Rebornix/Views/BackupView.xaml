@@ -235,6 +235,17 @@
                 </DockPanel>
             </Border>
 
+            <!-- ı) Programcı ayarları -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding IncludeDeveloper}" VerticalAlignment="Top" />
+                    <StackPanel>
+                        <TextBlock Text="{h:Loc Backup_DevTitle}" Style="{StaticResource H3}" />
+                        <TextBlock Text="{h:Loc Backup_DevDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
             <Border Style="{StaticResource Banner}" Margin="0,14,0,0">
                 <TextBlock Text="{h:Loc Home_BrowserNote}" Style="{StaticResource Body}" />
             </Border>

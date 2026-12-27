@@ -82,6 +82,7 @@ internal static class SmokeTest
             var sample = new Services.BackupLayout(Path.Combine(dir, "sample-backup"));
             Directory.CreateDirectory(sample.BrowsersDir);
             Directory.CreateDirectory(sample.FontsDir);
+            Directory.CreateDirectory(sample.DeveloperDir);
             vm.Navigate("restore");
             vm.Restore.SelectedCandidate = new Services.BackupCandidate(sample.Root, null);
             await Settle(window);

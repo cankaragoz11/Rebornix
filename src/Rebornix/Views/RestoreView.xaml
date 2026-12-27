@@ -299,6 +299,13 @@
                                     Visibility="{Binding HasFonts, Converter={StaticResource BoolToVis}}" />
                             <TextBlock Text="{h:Loc Restore_NotInBackup}" Style="{StaticResource Caption}"
                                        Visibility="{Binding HasFonts, Converter={StaticResource InvBoolToVis}}" />
+                            <StackPanel Visibility="{Binding HasDeveloper, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{h:Loc Restore_DevHow}" Style="{StaticResource Dim}" Margin="0,16,0,8" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="{h:Loc Restore_DevRun}" Command="{Binding RestoreDeveloperCommand}" Margin="0,0,10,0" />
+                                    <Button Content="{h:Loc Restore_DevOpen}" Command="{Binding OpenDeveloperCommand}" />
+                                </StackPanel>
+                            </StackPanel>
                         </StackPanel>
                     </DockPanel>
                 </Border>

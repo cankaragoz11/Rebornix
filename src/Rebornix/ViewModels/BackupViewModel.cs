@@ -44,6 +44,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
     [ObservableProperty] private bool _includePcInfo = true;
     [ObservableProperty] private bool _includeBrowsers = true;
     [ObservableProperty] private bool _includeFonts = true;
+    [ObservableProperty] private bool _includeDeveloper = true;
     [ObservableProperty] private string _ludusaviStatus = "";
     [ObservableProperty] private bool _hasSummary;
     [ObservableProperty] private string _sizeText = "";
@@ -278,7 +279,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             _app.Dialogs.Warn(Loc.Get("Backup_Title"), Loc.Get("Backup_NoTarget"));
             return;
         }
-        if (!IncludeDrivers && !WifiVm.IsBackupEnabled && !IncludeApps && !IncludeSaves && !IncludeSettings && !IncludePcInfo && !IncludeBrowsers && !IncludeFonts)
+        if (!IncludeDrivers && !WifiVm.IsBackupEnabled && !IncludeApps && !IncludeSaves && !IncludeSettings && !IncludePcInfo && !IncludeBrowsers && !IncludeFonts && !IncludeDeveloper)
         {
             _app.Dialogs.Warn(Loc.Get("Backup_Title"), Loc.Get("Backup_NothingSelected"));
             return;
@@ -485,6 +486,22 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             lines.Add(Loc.F("Sum_Fonts", n, SafePath.FormatBytes(bytes)));
         }));
 
+        if (IncludeDeveloper) steps.Add((Loc.Get("Step_Developer"), async () =>
+        {
+            if (dry)
+            {
+                Log.Info(Loc.F("Dry_Developer", DeveloperService.Find(UserFolders.Current).Count, layout.DeveloperDir));
+                return;
+            }
+            var problems = new List<string>();
+            var r = await Task.Run(() => DeveloperService.Backup(UserFolders.Current, layout.DeveloperDir, problems, ct), ct);
+            manifest.DeveloperFileCount = r.Files;
+            manifest.Errors.AddRange(problems);
+            // Program yazmayan birinin özetinde bu satır hiç görünmez
+            if (r.Files + r.Extensions > 0) lines.Add(Loc.F("Sum_Developer", r.Files, r.Extensions));
+            if (r.WithSecrets.Count > 0) lines.Add(Loc.F("Sum_DeveloperSecret", string.Join(", ", r.WithSecrets)));
+        }));
+
         if (IncludePcInfo) steps.Add((Loc.Get("Step_PcInfo"), async () =>
         {
             var text = PcInfoService.Format(await PcInfoService.ReadAsync(ct), DateTime.Now);
@@ -525,7 +542,8 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
             CopyAppAndTools(layout);
             manifest.TotalBytes = DriverService.DirSize(layout.DriversDir) + DriverService.DirSize(layout.WifiDir) +
                                   DriverService.DirSize(layout.BackupsDir) + DriverService.DirSize(layout.WindowsSettingsDir) +
-                                  DriverService.DirSize(layout.BrowsersDir) + DriverService.DirSize(layout.FontsDir);
+                                  DriverService.DirSize(layout.BrowsersDir) + DriverService.DirSize(layout.FontsDir) +
+                                  DriverService.DirSize(layout.DeveloperDir);
             Json.Write(layout.ManifestFile, manifest);
             _app.Settings.Current.LastBackupRoot = layout.Root;
             // Her dosyanın özeti: "Yedeği kontrol et" sonradan bozulan ya da silinen dosyayı bununla bulur
@@ -570,7 +588,7 @@ public sealed partial class BackupViewModel : ObservableObject, IPageActivated
         if (!layout.LooksLikeBackup()) return;
         var dest = Path.Combine(layout.Root, "_PreviousBackup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
         Directory.CreateDirectory(dest);
-        foreach (var dir in new[] { layout.DriversDir, layout.WifiDir, layout.BackupsDir, layout.WindowsSettingsDir, layout.BrowsersDir, layout.FontsDir })
+        foreach (var dir in new[] { layout.DriversDir, layout.WifiDir, layout.BackupsDir, layout.WindowsSettingsDir, layout.BrowsersDir, layout.FontsDir, layout.DeveloperDir })
         {
             if (!Directory.Exists(dir)) continue;
             // Geri alma anlık görüntüleri bu bilgisayara ait, taşınmaz
