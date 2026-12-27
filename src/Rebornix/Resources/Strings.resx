@@ -204,7 +204,7 @@ Do you still want to remove it from the backup?</value></data>
   <data name="Home_AdminOk" xml:space="preserve"><value>Running with administrator rights</value></data>
   <data name="Home_BackupDesc" xml:space="preserve"><value>Save drivers, Wi-Fi passwords, your app list, game saves and Windows settings to a second drive.</value></data>
   <data name="Home_BackupTitle" xml:space="preserve"><value>Back up</value></data>
-  <data name="Home_BrowserNote" xml:space="preserve"><value>Browser passwords and bookmarks are not backed up. Sign in to your browser account (Google, Firefox, Microsoft) and turn on sync; they come back when you sign in again after the reinstall.</value></data>
+  <data name="Home_BrowserNote" xml:space="preserve"><value>Browser passwords are not backed up. Sign in to your browser account (Google, Firefox, Microsoft) and turn on sync; they come back when you sign in again after the reinstall.</value></data>
   <data name="Home_CatalogDesc" xml:space="preserve"><value>Pick popular apps like Chrome, Steam, Discord and Spotify from the catalog and install them all at once.</value></data>
   <data name="Home_CatalogTitle" xml:space="preserve"><value>Quick Install</value></data>
   <data name="Home_Checking" xml:space="preserve"><value>Checking…</value></data>
@@ -741,4 +741,21 @@ Other backup: {1}</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows activation: No Windows key was found in the motherboard. Before you reinstall, look at Settings &gt; System &gt; Activation. If it says &quot;digital license&quot;, sign in with your Microsoft account, then install the same edition. If you bought a key, keep it at hand.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>If a driver is missing after the reinstall: on another device, look up the model of the motherboard (on a laptop, the computer) on the maker&apos;s site and download the driver from its support page. If the model doesn&apos;t help, search for the ID in square brackets.</value></data>
   <data name="Pc_NoSecrets" xml:space="preserve"><value>This file contains no serial numbers, network addresses or product keys.</value></data>
+  <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Browser bookmarks and extensions</value></data>
+  <data name="Backup_BrowserDesc" xml:space="preserve"><value>Bookmarks from Chrome, Edge, Firefox, Opera, Brave, Vivaldi and Yandex are saved as files any browser can import, and your extensions as a page of links. Passwords, history and cookies are not touched. For Firefox, its own latest automatic copy is used.</value></data>
+  <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Fonts</value></data>
+  <data name="Backup_FontsDesc" xml:space="preserve"><value>Copies the fonts you installed yourself. Fonts that came with Windows or were installed for all users are left out.</value></data>
+  <data name="Step_Browsers" xml:space="preserve"><value>Browser bookmarks</value></data>
+  <data name="Step_Fonts" xml:space="preserve"><value>Fonts</value></data>
+  <data name="Dry_Browsers" xml:space="preserve"><value>[DRY RUN] Bookmarks from {0} browser profiles would be written to: {1}</value></data>
+  <data name="Dry_Fonts" xml:space="preserve"><value>[DRY RUN] {0} fonts would be copied to: {1}</value></data>
+  <data name="Sum_Browsers" xml:space="preserve"><value>Browsers: {0} bookmarks and {1} extensions from {2} profiles</value></data>
+  <data name="Sum_Fonts" xml:space="preserve"><value>Fonts: {0} ({1})</value></data>
+  <data name="Restore_Step6Title" xml:space="preserve"><value>Bookmarks and fonts (by hand)</value></data>
+  <data name="Restore_BrowsersHow" xml:space="preserve"><value>Bookmarks: open the import page in your new browser (search its settings for &quot;import bookmarks&quot;), choose &quot;HTML file&quot; and pick the file with that browser&apos;s name. Extensions.html has links to reinstall your extensions.</value></data>
+  <data name="Restore_BrowsersOpen" xml:space="preserve"><value>Open the bookmarks folder</value></data>
+  <data name="Restore_FontsHow" xml:space="preserve"><value>Fonts: open the folder, press Ctrl+A to select all, then right-click and choose Install.</value></data>
+  <data name="Restore_FontsOpen" xml:space="preserve"><value>Open the fonts folder</value></data>
+  <data name="Browser_ExtTitle" xml:space="preserve"><value>My browser extensions</value></data>
+  <data name="Browser_ExtIntro" xml:space="preserve"><value>Open a link and add the extension again. If a page doesn&apos;t open, the extension may have been removed from the store; search for its name.</value></data>
 </root>

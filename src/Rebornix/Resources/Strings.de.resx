@@ -204,7 +204,7 @@ Trotzdem aus der Sicherung entfernen?</value></data>
   <data name="Home_AdminOk" xml:space="preserve"><value>Läuft mit Administratorrechten</value></data>
   <data name="Home_BackupDesc" xml:space="preserve"><value>Treiber, WLAN-Passwörter, App-Liste, Spielstände und Windows-Einstellungen auf einem zweiten Laufwerk speichern.</value></data>
   <data name="Home_BackupTitle" xml:space="preserve"><value>Sichern</value></data>
-  <data name="Home_BrowserNote" xml:space="preserve"><value>Browser-Passwörter und Lesezeichen werden nicht gesichert. Melde dich in deinem Browser-Konto (Google, Firefox, Microsoft) an und aktiviere die Synchronisierung; nach der Neuinstallation kommen sie mit der Anmeldung zurück.</value></data>
+  <data name="Home_BrowserNote" xml:space="preserve"><value>Browser-Passwörter werden nicht gesichert. Melde dich im Browser bei deinem Konto (Google, Firefox, Microsoft) an und schalte die Synchronisierung ein; nach der Neuinstallation sind sie wieder da, sobald du dich anmeldest.</value></data>
   <data name="Home_CatalogDesc" xml:space="preserve"><value>Beliebte Apps wie Chrome, Steam, Discord und Spotify aus dem Katalog wählen und alle auf einmal installieren.</value></data>
   <data name="Home_CatalogTitle" xml:space="preserve"><value>Schnellinstallation</value></data>
   <data name="Home_Checking" xml:space="preserve"><value>Wird geprüft…</value></data>
@@ -741,4 +741,21 @@ Andere Sicherung: {1}</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows-Aktivierung: Im Mainboard wurde kein Windows-Schlüssel gefunden. Sieh vor der Neuinstallation unter Einstellungen &gt; System &gt; Aktivierung nach. Steht dort „digitale Lizenz“, melde dich mit deinem Microsoft-Konto an und installiere danach dieselbe Edition. Hast du einen Schlüssel gekauft, halte ihn bereit.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>Fehlt nach der Neuinstallation ein Treiber: Suche auf einem anderen Gerät das Modell des Mainboards (beim Notebook das des Computers) auf der Herstellerseite und lade den Treiber von der Supportseite. Hilft das Modell nicht, suche nach der ID in eckigen Klammern.</value></data>
   <data name="Pc_NoSecrets" xml:space="preserve"><value>Diese Datei enthält keine Seriennummern, Netzwerkadressen oder Produktschlüssel.</value></data>
+  <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Lesezeichen und Erweiterungen</value></data>
+  <data name="Backup_BrowserDesc" xml:space="preserve"><value>Lesezeichen aus Chrome, Edge, Firefox, Opera, Brave, Vivaldi und Yandex werden als Dateien gespeichert, die jeder Browser importieren kann, deine Erweiterungen als Seite mit Links. Passwörter, Verlauf und Cookies bleiben unberührt. Bei Firefox wird dessen letzte automatische Kopie verwendet.</value></data>
+  <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Schriftarten</value></data>
+  <data name="Backup_FontsDesc" xml:space="preserve"><value>Kopiert die Schriftarten, die du selbst installiert hast. Mit Windows gelieferte oder für alle Benutzer installierte Schriftarten werden ausgelassen.</value></data>
+  <data name="Step_Browsers" xml:space="preserve"><value>Lesezeichen</value></data>
+  <data name="Step_Fonts" xml:space="preserve"><value>Schriftarten</value></data>
+  <data name="Dry_Browsers" xml:space="preserve"><value>[TEST] Lesezeichen aus {0} Browserprofilen würden geschrieben nach: {1}</value></data>
+  <data name="Dry_Fonts" xml:space="preserve"><value>[TEST] {0} Schriftarten würden kopiert nach: {1}</value></data>
+  <data name="Sum_Browsers" xml:space="preserve"><value>Browser: {0} Lesezeichen und {1} Erweiterungen aus {2} Profilen</value></data>
+  <data name="Sum_Fonts" xml:space="preserve"><value>Schriftarten: {0} ({1})</value></data>
+  <data name="Restore_Step6Title" xml:space="preserve"><value>Lesezeichen und Schriftarten (von Hand)</value></data>
+  <data name="Restore_BrowsersHow" xml:space="preserve"><value>Lesezeichen: Öffne im neuen Browser die Importseite (suche in den Einstellungen nach „Lesezeichen importieren“), wähle „HTML-Datei“ und dann die Datei mit dem Namen des Browsers. In Extensions.html findest du Links, um deine Erweiterungen neu zu installieren.</value></data>
+  <data name="Restore_BrowsersOpen" xml:space="preserve"><value>Lesezeichen-Ordner öffnen</value></data>
+  <data name="Restore_FontsHow" xml:space="preserve"><value>Schriftarten: Öffne den Ordner, wähle mit Strg+A alles aus, klicke mit der rechten Maustaste und wähle „Installieren“.</value></data>
+  <data name="Restore_FontsOpen" xml:space="preserve"><value>Schriftarten-Ordner öffnen</value></data>
+  <data name="Browser_ExtTitle" xml:space="preserve"><value>Meine Browser-Erweiterungen</value></data>
+  <data name="Browser_ExtIntro" xml:space="preserve"><value>Öffne einen Link und füge die Erweiterung wieder hinzu. Öffnet sich die Seite nicht, wurde die Erweiterung vielleicht aus dem Store entfernt; suche dann nach ihrem Namen.</value></data>
 </root>

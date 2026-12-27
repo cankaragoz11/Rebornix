@@ -31,7 +31,7 @@ public static class BackupVerifyService
     /// <summary>Yedeğin geri yükleme için gereken bütün dosyaları (exe, araçlar, ilerleme ve geri alma kayıtları hariç).</summary>
     private static IEnumerable<string> BackupFiles(BackupLayout layout)
     {
-        foreach (var dir in new[] { layout.DriversDir, layout.WifiDir, layout.BackupsDir, layout.WindowsSettingsDir })
+        foreach (var dir in new[] { layout.DriversDir, layout.WifiDir, layout.BackupsDir, layout.WindowsSettingsDir, layout.BrowsersDir, layout.FontsDir })
         {
             if (!Directory.Exists(dir)) continue;
             foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
