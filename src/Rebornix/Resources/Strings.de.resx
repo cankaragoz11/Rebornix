@@ -700,4 +700,27 @@ Andere Sicherung: {1}</value></data>
   <data name="Compare_Folders" xml:space="preserve"><value>Deine eigenen Ordner</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} Dateien in der anderen Sicherung, {2} in dieser</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>{0} Netzwerke in der anderen Sicherung, {1} in dieser (Namen sind verschlüsselt)</value></data>
+  <data name="Backup_PcTitle" xml:space="preserve"><value>f) PC-Informationen</value></data>
+  <data name="Backup_PcDesc" xml:space="preserve"><value>Mainboard, Prozessor, Grafikkarte, Arbeitsspeicher, Laufwerke und Netzwerkkarte werden als PC-Info.txt in die Sicherung geschrieben. Fehlt nach der Neuinstallation ein Treiber, weißt du, wonach du suchen musst. Seriennummern und Produktschlüssel werden nicht gespeichert.</value></data>
+  <data name="Backup_PcShow" xml:space="preserve"><value>Jetzt anzeigen</value></data>
+  <data name="Step_PcInfo" xml:space="preserve"><value>PC-Informationen</value></data>
+  <data name="Sum_PcInfo" xml:space="preserve"><value>PC-Informationen gespeichert: {0}</value></data>
+  <data name="Dry_PcInfo" xml:space="preserve"><value>[TEST] Zu schreibende PC-Informationen: {0}</value></data>
+  <data name="Pc_ReadFailed" xml:space="preserve"><value>Die Hardware-Informationen konnten nicht gelesen werden.</value></data>
+  <data name="Pc_Header" xml:space="preserve"><value>Rebornix PC-Informationen, {0}</value></data>
+  <data name="Pc_Computer" xml:space="preserve"><value>Computer</value></data>
+  <data name="Pc_Board" xml:space="preserve"><value>Mainboard</value></data>
+  <data name="Pc_Bios" xml:space="preserve"><value>BIOS-Version</value></data>
+  <data name="Pc_Processor" xml:space="preserve"><value>Prozessor</value></data>
+  <data name="Pc_Memory" xml:space="preserve"><value>Arbeitsspeicher (RAM)</value></data>
+  <data name="Pc_Graphics" xml:space="preserve"><value>Grafikkarte</value></data>
+  <data name="Pc_Disk" xml:space="preserve"><value>Laufwerk</value></data>
+  <data name="Pc_Network" xml:space="preserve"><value>Netzwerkkarte</value></data>
+  <data name="Pc_Sound" xml:space="preserve"><value>Audio</value></data>
+  <data name="Pc_Windows" xml:space="preserve"><value>Windows-Version</value></data>
+  <data name="Pc_Language" xml:space="preserve"><value>Windows-Sprache</value></data>
+  <data name="Pc_KeyInBoard" xml:space="preserve"><value>Windows-Aktivierung: Im Mainboard ist ein Windows-Schlüssel gespeichert. Installierst du dieselbe Edition, wird sie meist von selbst aktiviert.</value></data>
+  <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows-Aktivierung: Im Mainboard wurde kein Windows-Schlüssel gefunden. Sieh vor der Neuinstallation unter Einstellungen &gt; System &gt; Aktivierung nach. Steht dort „digitale Lizenz“, melde dich mit deinem Microsoft-Konto an und installiere danach dieselbe Edition. Hast du einen Schlüssel gekauft, halte ihn bereit.</value></data>
+  <data name="Pc_MissingDriver" xml:space="preserve"><value>Fehlt nach der Neuinstallation ein Treiber: Suche auf einem anderen Gerät das Modell des Mainboards (beim Notebook das des Computers) auf der Herstellerseite und lade den Treiber von der Supportseite. Hilft das Modell nicht, suche nach der ID in eckigen Klammern.</value></data>
+  <data name="Pc_NoSecrets" xml:space="preserve"><value>Diese Datei enthält keine Seriennummern, Netzwerkadressen oder Produktschlüssel.</value></data>
 </root>

@@ -700,4 +700,27 @@ Diğer yedek: {1}</value></data>
   <data name="Compare_Folders" xml:space="preserve"><value>Kendi klasörlerin</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: diğer yedekte {1} dosya, bunda {2}</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>Diğer yedekte {0} ağ, bunda {1} (adlar şifreli)</value></data>
+  <data name="Backup_PcTitle" xml:space="preserve"><value>f) Bilgisayar bilgisi</value></data>
+  <data name="Backup_PcDesc" xml:space="preserve"><value>Anakart, işlemci, ekran kartı, bellek, diskler ve ağ kartı yedeğin içine PC-Info.txt olarak yazılır. Format sonrası bir sürücü eksik kalırsa neyi arayacağını bilirsin. Seri numarası ve ürün anahtarı yazılmaz.</value></data>
+  <data name="Backup_PcShow" xml:space="preserve"><value>Şimdi göster</value></data>
+  <data name="Step_PcInfo" xml:space="preserve"><value>Bilgisayar bilgisi</value></data>
+  <data name="Sum_PcInfo" xml:space="preserve"><value>Bilgisayar bilgisi yazıldı: {0}</value></data>
+  <data name="Dry_PcInfo" xml:space="preserve"><value>[DENEME] Bilgisayar bilgisi yazılacak: {0}</value></data>
+  <data name="Pc_ReadFailed" xml:space="preserve"><value>Donanım bilgisi okunamadı.</value></data>
+  <data name="Pc_Header" xml:space="preserve"><value>Rebornix bilgisayar bilgisi, {0}</value></data>
+  <data name="Pc_Computer" xml:space="preserve"><value>Bilgisayar</value></data>
+  <data name="Pc_Board" xml:space="preserve"><value>Anakart</value></data>
+  <data name="Pc_Bios" xml:space="preserve"><value>BIOS sürümü</value></data>
+  <data name="Pc_Processor" xml:space="preserve"><value>İşlemci</value></data>
+  <data name="Pc_Memory" xml:space="preserve"><value>Bellek (RAM)</value></data>
+  <data name="Pc_Graphics" xml:space="preserve"><value>Ekran kartı</value></data>
+  <data name="Pc_Disk" xml:space="preserve"><value>Disk</value></data>
+  <data name="Pc_Network" xml:space="preserve"><value>Ağ kartı</value></data>
+  <data name="Pc_Sound" xml:space="preserve"><value>Ses</value></data>
+  <data name="Pc_Windows" xml:space="preserve"><value>Windows sürümü</value></data>
+  <data name="Pc_Language" xml:space="preserve"><value>Windows dili</value></data>
+  <data name="Pc_KeyInBoard" xml:space="preserve"><value>Windows etkinleştirme: Anakartta bir Windows anahtarı kayıtlı. Aynı sürümü kurduğunda çoğunlukla kendiliğinden etkinleşir.</value></data>
+  <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows etkinleştirme: Anakartta kayıtlı bir Windows anahtarı bulunamadı. Format atmadan önce Ayarlar &gt; Sistem &gt; Etkinleştirme&apos;ye bak. &quot;Dijital lisans&quot; yazıyorsa Microsoft hesabınla oturum aç, sonra aynı sürümü kur. Anahtar satın aldıysan yanında bulunsun.</value></data>
+  <data name="Pc_MissingDriver" xml:space="preserve"><value>Format sonrası bir sürücü eksikse: Başka bir cihazdan anakartın (dizüstünde bilgisayarın) modelini üreticinin sitesinde ara ve destek sayfasından sürücüyü indir. Model işe yaramazsa köşeli parantez içindeki kimliği ara.</value></data>
+  <data name="Pc_NoSecrets" xml:space="preserve"><value>Bu dosyada seri numarası, ağ adresi ya da ürün anahtarı yoktur.</value></data>
 </root>

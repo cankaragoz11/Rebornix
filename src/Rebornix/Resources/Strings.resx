@@ -700,4 +700,27 @@ Other backup: {1}</value></data>
   <data name="Compare_Folders" xml:space="preserve"><value>Your own folders</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} files in the other backup, {2} in this one</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>{0} networks in the other backup, {1} in this one (names are encrypted)</value></data>
+  <data name="Backup_PcTitle" xml:space="preserve"><value>f) PC information</value></data>
+  <data name="Backup_PcDesc" xml:space="preserve"><value>Motherboard, processor, graphics card, memory, drives and network card are written into the backup as PC-Info.txt. If a driver is missing after the reinstall, you know what to look for. Serial numbers and product keys are not written.</value></data>
+  <data name="Backup_PcShow" xml:space="preserve"><value>Show now</value></data>
+  <data name="Step_PcInfo" xml:space="preserve"><value>PC information</value></data>
+  <data name="Sum_PcInfo" xml:space="preserve"><value>PC information written: {0}</value></data>
+  <data name="Dry_PcInfo" xml:space="preserve"><value>[DRY RUN] PC information to write: {0}</value></data>
+  <data name="Pc_ReadFailed" xml:space="preserve"><value>The hardware information could not be read.</value></data>
+  <data name="Pc_Header" xml:space="preserve"><value>Rebornix PC information, {0}</value></data>
+  <data name="Pc_Computer" xml:space="preserve"><value>Computer</value></data>
+  <data name="Pc_Board" xml:space="preserve"><value>Motherboard</value></data>
+  <data name="Pc_Bios" xml:space="preserve"><value>BIOS version</value></data>
+  <data name="Pc_Processor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Pc_Memory" xml:space="preserve"><value>Memory (RAM)</value></data>
+  <data name="Pc_Graphics" xml:space="preserve"><value>Graphics card</value></data>
+  <data name="Pc_Disk" xml:space="preserve"><value>Drive</value></data>
+  <data name="Pc_Network" xml:space="preserve"><value>Network card</value></data>
+  <data name="Pc_Sound" xml:space="preserve"><value>Sound</value></data>
+  <data name="Pc_Windows" xml:space="preserve"><value>Windows version</value></data>
+  <data name="Pc_Language" xml:space="preserve"><value>Windows language</value></data>
+  <data name="Pc_KeyInBoard" xml:space="preserve"><value>Windows activation: A Windows key is stored in the motherboard. If you install the same edition, it usually activates by itself.</value></data>
+  <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows activation: No Windows key was found in the motherboard. Before you reinstall, look at Settings &gt; System &gt; Activation. If it says &quot;digital license&quot;, sign in with your Microsoft account, then install the same edition. If you bought a key, keep it at hand.</value></data>
+  <data name="Pc_MissingDriver" xml:space="preserve"><value>If a driver is missing after the reinstall: on another device, look up the model of the motherboard (on a laptop, the computer) on the maker&apos;s site and download the driver from its support page. If the model doesn&apos;t help, search for the ID in square brackets.</value></data>
+  <data name="Pc_NoSecrets" xml:space="preserve"><value>This file contains no serial numbers, network addresses or product keys.</value></data>
 </root>

@@ -37,7 +37,7 @@ public static class BackupVerifyService
             foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
                 if (!SafePath.IsUnder(f, layout.SnapshotsDir)) yield return f;
         }
-        foreach (var f in new[] { layout.ManifestFile, layout.AppsFile, layout.ManualAppsFile, layout.AllProgramsFile })
+        foreach (var f in new[] { layout.ManifestFile, layout.AppsFile, layout.ManualAppsFile, layout.AllProgramsFile, layout.PcInfoFile })
             if (File.Exists(f)) yield return f;
     }
 
