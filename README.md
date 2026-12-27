@@ -84,7 +84,7 @@ On first launch, a short **welcome screen** introduces Rebornix. You can switch 
     <td width="33%" valign="top">
       <h3>💾 Back up</h3>
       <sub>BEFORE reinstalling</sub><br><br>
-      Drivers · Wi-Fi passwords (password-encrypted) · list of installed apps · game saves · Windows settings, all in one folder on a second drive.
+      Drivers · Wi-Fi passwords (password-encrypted) · list of installed apps · game saves · Windows settings · what hardware is in the PC, all in one folder on a second drive.
     </td>
     <td width="33%" valign="top">
       <h3>♻️ Restore</h3>
@@ -226,6 +226,7 @@ WiFi\wifi.rbxenc    encrypted Wi-Fi backup
 Data\               app list, settings
 Backups\            game saves
 WindowsSettings\    Windows settings
+PC-Info.txt         your hardware, for finding a missing driver
 Logs\               activity logs
 ```
 </details>

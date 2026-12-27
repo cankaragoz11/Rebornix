@@ -4,6 +4,9 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+### Added
+- **PC information** (Back up page): motherboard, processor, graphics card, memory, drives, network card, sound and Windows version go into the backup as `PC-Info.txt`, with what to do when a driver is missing after the reinstall. *Show now* displays the same text without making a backup. Serial numbers, network addresses and product keys are left out; the file only says whether a Windows key is stored in the motherboard.
+
 ## [1.7.0] - 2026-12-27
 
 ### Added
