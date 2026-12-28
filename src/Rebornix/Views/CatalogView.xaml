@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:h="clr-namespace:Rebornix.Helpers"
+             xmlns:c="clr-namespace:Rebornix.Controls"
              xmlns:vm="clr-namespace:Rebornix.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:CatalogViewModel}">
     <UserControl.Resources>
@@ -11,34 +12,47 @@
         <Style x:Key="CardCheck" TargetType="CheckBox">
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
-                        <Border x:Name="Bd" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1.5"
-                                CornerRadius="8" Padding="16,14">
+                        <Border x:Name="Bd" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12">
                             <Grid>
-                                <ContentPresenter />
-                                <Border x:Name="Box" Width="18" Height="18" CornerRadius="4" BorderThickness="1.5" BorderBrush="{StaticResource TextDimBrush}"
+                                <Border x:Name="Fill" Background="{StaticResource AccentSoftBrush}" CornerRadius="11" Opacity="0" />
+                                <Border x:Name="Hover" Background="{StaticResource HoverOverlayBrush}" CornerRadius="11" Opacity="0" />
+                                <ContentPresenter Margin="16,14" />
+                                <Border x:Name="Box" Width="20" Height="20" CornerRadius="10" BorderThickness="1.5" BorderBrush="{StaticResource TextDimBrush}" Margin="0,14,14,0"
                                         HorizontalAlignment="Right" VerticalAlignment="Top">
-                                    <Path x:Name="Mark" Data="M 3.5,9 L 7,12.5 L 13.5,5.5" Stroke="{StaticResource AccentFgBrush}" StrokeThickness="2" StrokeEndLineCap="Round"
-                                          StrokeStartLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed" />
+                                    <Border x:Name="Tick" Margin="-1.5" CornerRadius="10" Background="{StaticResource AccentBrush}" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                        <Border.RenderTransform><ScaleTransform x:Name="TickScale" ScaleX="0.6" ScaleY="0.6" /></Border.RenderTransform>
+                                        <Path Data="M 5.5,10.2 L 8.7,13.4 L 14.5,7" Stroke="{StaticResource AccentFgBrush}" StrokeThickness="2" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeLineJoin="Round" />
+                                    </Border>
                                 </Border>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Surface2Brush}" />
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource DurFast}" /></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource DurFast}" /></Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                                <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentBrush}" />
-                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                                <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentTextBrush}" />
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource DurFast}" />
+                                    <DoubleAnimation Storyboard.TargetName="Tick" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource DurFast}" />
+                                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="{StaticResource DurBase}" EasingFunction="{StaticResource Ease}" />
+                                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="{StaticResource DurBase}" EasingFunction="{StaticResource Ease}" />
+                                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource DurFast}" />
+                                    <DoubleAnimation Storyboard.TargetName="Tick" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource DurFast}" />
+                                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleX" To="0.6" Duration="{StaticResource DurFast}" />
+                                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleY" To="0.6" Duration="{StaticResource DurFast}" />
+                                </Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Box" Property="Visibility" Value="Collapsed" />
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.75" />
+                                <Setter TargetName="Bd" Property="Background" Value="Transparent" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -47,118 +61,102 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Margin="32,28,32,20">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-
-        <DockPanel>
-            <Button DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Command="{Binding InstallCommand}" Padding="22,11" VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentFgBrush}" Margin="0,0,10,0" />
-                    <TextBlock Text="{h:Loc Catalog_Install}" />
+        <Border Style="{StaticResource PageHeader}">
+            <DockPanel MaxWidth="1120">
+                <ContentControl DockPanel.Dock="Right" Focusable="False" VerticalAlignment="Center" Margin="24,0,0,0">
+                <Button Style="{StaticResource AccentButton}" Command="{Binding InstallCommand}" MinHeight="42" Padding="20,9" FontSize="14.5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentFgBrush}" Margin="0,0,10,0" />
+                        <TextBlock Text="{h:Loc Catalog_Install}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                </ContentControl>
+                <StackPanel>
+                    <TextBlock Text="{h:Loc Catalog_Title}" Style="{StaticResource H1}" />
+                    <TextBlock Text="{h:Loc Catalog_Subtitle}" Style="{StaticResource Dim}" Margin="0,4,0,0" MaxWidth="700" HorizontalAlignment="Left" />
                 </StackPanel>
-            </Button>
-            <StackPanel>
-                <TextBlock Text="{h:Loc Catalog_Title}" Style="{StaticResource H1}" />
-                <TextBlock Text="{h:Loc Catalog_Subtitle}" Style="{StaticResource Dim}" Margin="0,6,0,0" />
-            </StackPanel>
-        </DockPanel>
-
-        <!-- Arama / filtre -->
-        <Grid Grid.Row="1" Margin="0,18,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="200" />
-                <ColumnDefinition Width="220" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Grid>
-                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Padding="34,7,10,7" />
-                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource TextDimBrush}" Margin="12,0,0,0"
-                           HorizontalAlignment="Left" IsHitTestVisible="False" />
-            </Grid>
-            <ComboBox Grid.Column="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" Margin="10,0,0,0" />
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
-                <Button Content="{h:Loc Btn_SelectAll}" Command="{Binding SelectAllCommand}" Margin="0,0,8,0" />
-                <Button Content="{h:Loc Btn_Clear}" Command="{Binding ClearSelectionCommand}" Margin="0,0,8,0" />
-                <Button Style="{StaticResource IconButton}" Content="&#xE72C;" Command="{Binding DetectInstalledCommand}" ToolTip="{h:Loc Catalog_Redetect}" />
-            </StackPanel>
-        </Grid>
-
-        <!-- Profiller -->
-        <Border Grid.Row="2" Style="{StaticResource InnerCard}" Margin="0,12,0,12">
-            <DockPanel>
-                <TextBlock DockPanel.Dock="Right" Text="{Binding SelectionText}" Style="{StaticResource Caption}" TextWrapping="NoWrap"
-                           VerticalAlignment="Center" Margin="12,0,0,0" ToolTip="{Binding StatusText}" />
-                <WrapPanel>
-                    <TextBlock Text="{h:Loc Catalog_Profile}" Style="{StaticResource Body}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                    <ComboBox ItemsSource="{Binding ProfileNames}" SelectedItem="{Binding SelectedProfile}" Width="200" Margin="0,2,10,2" />
-                    <Button Content="{h:Loc Catalog_ProfileLoad}" Command="{Binding LoadProfileCommand}" Margin="0,2,8,2" />
-                    <Button Content="{h:Loc Catalog_ProfileSave}" Command="{Binding SaveProfileCommand}" Margin="0,2,8,2" />
-                    <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Command="{Binding DeleteProfileCommand}" ToolTip="{h:Loc Catalog_ProfileDelete}" />
-                    <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Command="{Binding OpenCatalogFileCommand}" ToolTip="{h:Loc Catalog_EditFile}" />
-                </WrapPanel>
             </DockPanel>
         </Border>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Margin="36,0,36,14" MaxWidth="1120">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="180" />
+                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" c:Ui.Hint="{h:Loc Catalog_SearchHint}" Padding="36,7,10,7" AutomationProperties.Name="{h:Loc Catalog_SearchHint}" />
+                    <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="14" Foreground="{StaticResource TextDimBrush}" Margin="13,0,0,0" HorizontalAlignment="Left" IsHitTestVisible="False" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" Margin="8,0,0,0" AutomationProperties.Name="{h:Loc Catalog_AllCategories}" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="4,0,-8,0">
+                        <Button Style="{StaticResource GhostButton}" Content="{h:Loc Btn_SelectAll}" Command="{Binding SelectAllCommand}" />
+                        <Button Style="{StaticResource GhostButton}" Content="{h:Loc Btn_Clear}" Command="{Binding ClearSelectionCommand}" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE72C;" Command="{Binding DetectInstalledCommand}" ToolTip="{h:Loc Catalog_Redetect}" AutomationProperties.Name="{h:Loc Catalog_Redetect}" />
+                    </StackPanel>
+                </Grid>
+                <DockPanel Margin="0,10,0,0">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding SelectionText}" Style="{StaticResource Dim}" TextWrapping="NoWrap" VerticalAlignment="Center" Margin="12,0,0,0" ToolTip="{Binding StatusText}" AutomationProperties.LiveSetting="Polite" />
+                    <WrapPanel>
+                        <TextBlock Text="{h:Loc Catalog_Profile}" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="2,0,10,0" />
+                        <ComboBox ItemsSource="{Binding ProfileNames}" SelectedItem="{Binding SelectedProfile}" Width="170" Margin="0,0,8,0" AutomationProperties.Name="{h:Loc Catalog_ProfileTitle}" />
+                        <Button Content="{h:Loc Catalog_ProfileLoad}" Command="{Binding LoadProfileCommand}" Margin="0,0,4,0" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE74E;" Command="{Binding SaveProfileCommand}" ToolTip="{h:Loc Catalog_ProfileSave}" AutomationProperties.Name="{h:Loc Catalog_ProfileSave}" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE74D;" Command="{Binding DeleteProfileCommand}" ToolTip="{h:Loc Catalog_ProfileDelete}" AutomationProperties.Name="{h:Loc Catalog_ProfileDelete}" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE70F;" Command="{Binding OpenCatalogFileCommand}" ToolTip="{h:Loc Catalog_EditFile}" AutomationProperties.Name="{h:Loc Catalog_EditFile}" />
+                    </WrapPanel>
+                </DockPanel>
+            </StackPanel>
 
-        <!-- Kartlar -->
-        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding View}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <CheckBox Style="{StaticResource CardCheck}" IsChecked="{Binding IsSelected}" Width="262" Height="132" Margin="0,0,12,12"
-                                  IsEnabled="{Binding IsInstalled, Converter={StaticResource InvBool}}" ToolTip="{Binding Id}">
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                                    <Border Width="36" Height="36" CornerRadius="6" Background="{StaticResource Surface3Brush}">
-                                        <TextBlock Text="{Binding Initial}" FontFamily="{StaticResource HeadFont}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <ScrollViewer Grid.Row="1" Style="{StaticResource PageScroll}">
+                <ItemsControl ItemsSource="{Binding View}" Margin="36,2,36,28" MaxWidth="1120" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><c:FluidGrid MinItemWidth="250" Gap="12" /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Style="{StaticResource CardCheck}" IsChecked="{Binding IsSelected}" MinHeight="106" IsEnabled="{Binding IsInstalled, Converter={StaticResource InvBool}}"
+                                      ToolTip="{Binding Id}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{Binding Name}">
+                                <DockPanel>
+                                    <DockPanel DockPanel.Dock="Top">
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="{StaticResource SuccessSoftBrush}" VerticalAlignment="Top" Margin="0" Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="{h:Loc Catalog_InstalledBadge}" Style="{StaticResource BadgeText}" Foreground="{StaticResource SuccessBrush}" />
+                                        </Border>
+                                        <!-- Uygulamanın kendi rengi: adından üretilir, hep aynı kalır -->
+                                        <Border Width="38" Height="38" CornerRadius="10" Background="{Binding Name, Converter={StaticResource NameBrush}}">
+                                            <TextBlock Text="{Binding Initial}" FontFamily="{StaticResource HeadFont}" FontSize="17" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel Margin="12,0,26,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource H3}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                            <TextBlock Text="{Binding CategoryName}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <Border DockPanel.Dock="Bottom" HorizontalAlignment="Left" Visibility="{Binding IsInstalled, Converter={StaticResource InvBoolToVis}}">
+                                        <ContentPresenter Content="{Binding Status}" ContentTemplate="{StaticResource StatusBadge}" />
                                     </Border>
-                                    <StackPanel Margin="12,0,26,0" VerticalAlignment="Center" MaxWidth="170">
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding CategoryName}" Style="{StaticResource Caption}" />
-                                    </StackPanel>
-                                </StackPanel>
-                                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                                    <Border Style="{StaticResource Badge}" Background="{StaticResource SuccessSoftBrush}" Margin="0,0,6,0"
-                                            Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
-                                        <TextBlock Text="{h:Loc Catalog_InstalledBadge}" Style="{StaticResource BadgeText}" Foreground="{StaticResource SuccessBrush}" />
-                                    </Border>
-                                    <ContentPresenter Content="{Binding Status}" ContentTemplate="{StaticResource StatusBadge}">
-                                        <ContentPresenter.Style>
-                                            <Style TargetType="ContentPresenter">
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding DataContext.Status, RelativeSource={RelativeSource AncestorType=CheckBox}}" Value="Pending">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding DataContext.IsInstalled, RelativeSource={RelativeSource AncestorType=CheckBox}}" Value="True">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </ContentPresenter.Style>
-                                    </ContentPresenter>
-                                </StackPanel>
-                                <TextBlock Text="{Binding Description}" Style="{StaticResource Caption}" Margin="0,10,0,6" TextTrimming="CharacterEllipsis"
-                                           ToolTip="{Binding Message}" />
-                            </DockPanel>
-                        </CheckBox>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource Dim}" FontSize="13" Margin="0,10,0,4" MaxHeight="42" VerticalAlignment="Top" TextTrimming="CharacterEllipsis" ToolTip="{Binding Message}" />
+                                </DockPanel>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
 
-        <DockPanel Grid.Row="4" Margin="0,10,0,0" Visibility="{Binding HasFailures, Converter={StaticResource BoolToVis}}">
-            <Button DockPanel.Dock="Right" Content="{h:Loc Restore_RetryFailed}" Command="{Binding RetryFailedCommand}" Style="{StaticResource AccentButton}" />
-            <TextBlock Text="{h:Loc Catalog_HasFailures}" Style="{StaticResource Body}" Foreground="{StaticResource DangerBrush}" VerticalAlignment="Center" />
-        </DockPanel>
+            <Border Grid.Row="2" Style="{StaticResource DangerBanner}" Margin="36,8,36,16" MaxWidth="1120" Visibility="{Binding HasFailures, Converter={StaticResource BoolToVis}}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{h:Loc Restore_RetryFailed}" Command="{Binding RetryFailedCommand}" Style="{StaticResource AccentButton}" />
+                    <TextBlock Text="{h:Loc Catalog_HasFailures}" Style="{StaticResource Body}" Foreground="{StaticResource DangerBrush}" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

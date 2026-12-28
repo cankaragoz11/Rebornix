@@ -6,28 +6,29 @@
         xmlns:h="clr-namespace:Rebornix.Helpers"
         xmlns:vm="clr-namespace:Rebornix.ViewModels"
         xmlns:v="clr-namespace:Rebornix.Views"
+        xmlns:c="clr-namespace:Rebornix.Controls"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:MainViewModel}"
-        Title="Rebornix" Width="1280" Height="820" MinWidth="1000" MinHeight="650"
+        Title="Rebornix" Width="1280" Height="820" MinWidth="1000" MinHeight="690"
         WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}"
         Foreground="{StaticResource TextBrush}" FontFamily="{StaticResource UiFont}"
         Icon="pack://application:,,,/Assets/Rebornix.ico"
         TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
     <Grid Background="{StaticResource BgBrush}">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="224" />
+            <ColumnDefinition Width="236" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- ═══════════ Sol menü ═══════════ -->
-        <Border Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
-            <DockPanel Margin="12,20,12,14">
+        <Border Background="{StaticResource SidebarBrush}">
+            <DockPanel Margin="12,16,12,14">
                 <!-- Marka -->
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,22">
-                    <Image Source="{StaticResource LogoImage}" Width="28" Height="28" VerticalAlignment="Center" />
-                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Rebornix" FontFamily="{StaticResource HeadFont}" FontSize="16" FontWeight="SemiBold" />
-                        <TextBlock Text="{h:Loc App_Tagline}" Style="{StaticResource Caption}" FontSize="11.5" />
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,0,0,18">
+                    <Image Source="{StaticResource LogoImage}" Width="34" Height="34" VerticalAlignment="Center" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Rebornix" FontFamily="{StaticResource HeadFont}" FontSize="17" FontWeight="SemiBold" TextOptions.TextFormattingMode="Ideal" />
+                        <TextBlock Text="{h:Loc App_Tagline}" Style="{StaticResource Caption}" FontSize="12" />
                     </StackPanel>
                 </StackPanel>
 
@@ -47,41 +48,55 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Button Style="{StaticResource IconButton}" Command="{Binding Appearance.ToggleThemeCommand}" Content="{Binding Appearance.ToggleGlyph}"
-                                ToolTip="{h:Loc Theme_Toggle}" AutomationProperties.Name="{h:Loc Theme_Toggle}" Width="36" Height="36" FontSize="14"
-                                BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Foreground="{StaticResource TextBrush}" />
+                                ToolTip="{h:Loc Theme_Toggle}" AutomationProperties.Name="{h:Loc Theme_Toggle}" Foreground="{StaticResource TextBrush}" />
                         <ComboBox Grid.Column="1" Margin="8,0,0,0" ItemsSource="{Binding Appearance.Languages}" SelectedItem="{Binding Appearance.SelectedLanguage}"
                                   DisplayMemberPath="Name" ToolTip="{h:Loc Settings_LanguageTitle}" AutomationProperties.Name="{h:Loc Settings_LanguageTitle}" />
                     </Grid>
                 </StackPanel>
 
                 <!-- Menü: Formattan önce / Formattan sonra / Araçlar / Uygulama -->
-                <ListBox x:Name="NavList" ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNav}" Style="{StaticResource NavList}"
-                         ItemContainerStyle="{StaticResource NavItem}" AutomationProperties.Name="Rebornix">
-                    <ListBox.GroupStyle>
-                        <GroupStyle>
-                            <GroupStyle.HeaderTemplate>
-                                <DataTemplate>
-                                    <TextBlock x:Name="Head" Text="{Binding Name}" Style="{StaticResource Eyebrow}" Margin="12,16,0,6" />
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding Name}" Value="{x:Null}">
-                                            <Setter TargetName="Head" Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </GroupStyle.HeaderTemplate>
-                        </GroupStyle>
-                    </ListBox.GroupStyle>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="15" Width="18"
-                                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                <TextBlock Text="{Binding Title}" Margin="12,0,0,0" FontSize="13.5" VerticalAlignment="Center"
-                                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <Grid x:Name="NavHost">
+                    <!-- Seçili öğenin zemini: seçim değişince yeni öğeye kayar (MainWindow.xaml.cs) -->
+                    <Border x:Name="NavPill" Height="36" VerticalAlignment="Top" CornerRadius="8" Background="{StaticResource NavPillBrush}" Opacity="0">
+                        <Border Width="3" Height="16" CornerRadius="1.5" Background="{StaticResource AccentTextBrush}" HorizontalAlignment="Left" />
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="NavPillShift" />
+                        </Border.RenderTransform>
+                    </Border>
+                    <ListBox x:Name="NavList" ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNav}" Style="{StaticResource NavList}"
+                             ItemContainerStyle="{StaticResource NavItem}" AutomationProperties.Name="Rebornix">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="Head" Text="{Binding Name}" Style="{StaticResource Caption}" FontSize="12" Margin="12,12,0,4" />
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Name}" Value="{x:Null}">
+                                                <Setter TargetName="Head" Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="Ico" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="17" Width="20"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                    <TextBlock x:Name="Txt" Text="{Binding Title}" Margin="12,0,0,0" FontSize="13.5" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                </StackPanel>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                        <Setter TargetName="Ico" Property="Foreground" Value="{StaticResource AccentTextBrush}" />
+                                        <Setter TargetName="Txt" Property="FontWeight" Value="SemiBold" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
             </DockPanel>
         </Border>
 
@@ -92,30 +107,12 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <ContentControl x:Name="PageHost" Content="{Binding CurrentPage, NotifyOnTargetUpdated=True}" Focusable="False">
-                <ContentControl.RenderTransform>
-                    <TranslateTransform x:Name="PageShift" />
-                </ContentControl.RenderTransform>
-                <ContentControl.Triggers>
-                    <EventTrigger RoutedEvent="Binding.TargetUpdated">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.15" />
-                                <DoubleAnimation Storyboard.TargetName="PageShift" Storyboard.TargetProperty="Y" From="6" To="0" Duration="0:0:0.18">
-                                    <DoubleAnimation.EasingFunction>
-                                        <CubicEase EasingMode="EaseOut" />
-                                    </DoubleAnimation.EasingFunction>
-                                </DoubleAnimation>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </ContentControl.Triggers>
-            </ContentControl>
+            <ContentControl x:Name="PageHost" Content="{Binding CurrentPage, NotifyOnTargetUpdated=True}" Focusable="False" Binding.TargetUpdated="OnPageShown" />
 
             <!-- Alt panel: genel ilerleme + canlı log -->
             <Border Grid.Row="1" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
                 <StackPanel>
-                    <Grid Margin="20,10,14,10">
+                    <Grid Margin="36,6,20,6" MinHeight="36">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -131,14 +128,34 @@
                                 <TextBlock Grid.Column="1" Text="{Binding Operation.Status}" Style="{StaticResource Caption}"
                                            TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center" />
                             </Grid>
-                            <ProgressBar Margin="0,7,0,0" Value="{Binding Operation.Progress, Mode=OneWay}" Maximum="100"
+                            <ProgressBar Margin="0,7,0,0" c:Ui.Progress="{Binding Operation.Progress, Mode=OneWay}" Maximum="100"
                                          IsIndeterminate="{Binding Operation.IsIndeterminate}"
                                          Visibility="{Binding Operation.IsBusy, Converter={StaticResource BoolToVis}}" />
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding Operation.IsBusy, Converter={StaticResource InvBoolToVis}}">
-                                <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource SuccessBrush}" Margin="0,0,8,0" />
-                                <TextBlock Text="{Binding LastLog.Message, FallbackValue=''}" Style="{StaticResource Caption}"
-                                           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
-                            </StackPanel>
+                            <DockPanel Visibility="{Binding Operation.IsBusy, Converter={StaticResource InvBoolToVis}}" Background="Transparent"
+                                       ToolTip="{Binding LastLog.Headline}">
+                                <!-- Son işin sonucu: bitti, uyarı ya da hata -->
+                                <TextBlock FontSize="13" Margin="0,0,8,0"
+                                           Visibility="{Binding LastLog.Headline, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+                                            <Setter Property="Text" Value="&#xE73E;" />
+                                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding LastLog.Level, FallbackValue=Info}" Value="Warning">
+                                                    <Setter Property="Text" Value="&#xE7BA;" />
+                                                    <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding LastLog.Level, FallbackValue=Info}" Value="Error">
+                                                    <Setter Property="Text" Value="&#xE783;" />
+                                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding LastLog.Headline, FallbackValue=''}" Style="{StaticResource Caption}"
+                                           TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                            </DockPanel>
                         </StackPanel>
                         <Button Grid.Column="1" Content="{h:Loc Btn_Cancel}" Command="{Binding Operation.CancelCommand}" Margin="14,0,0,0"
                                 Visibility="{Binding Operation.IsBusy, Converter={StaticResource BoolToVis}}" />

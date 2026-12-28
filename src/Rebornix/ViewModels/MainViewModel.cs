@@ -60,7 +60,11 @@ public sealed partial class MainViewModel : ObservableObject
         _currentPage = Home;
 
         app.Settings.Changed += () => OnPropertyChanged(nameof(IsDryRun));
-        Log.EntryAdded += e => LastLog = e;
+        // Çalıştırılan komutlar (Debug) ayrıntıdır; alt çubukta yalnız kullanıcıya anlamlı satırlar görünür
+        Log.EntryAdded += e =>
+        {
+            if (e.Level != LogLevel.Debug) LastLog = e;
+        };
     }
 
     public AppServices App { get; }
@@ -85,7 +89,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     [ObservableProperty] private NavItem _selectedNav;
     [ObservableProperty] private object _currentPage;
-    [ObservableProperty] private bool _isLogPanelOpen = true;
+    [ObservableProperty] private bool _isLogPanelOpen;
     [ObservableProperty] private LogEntry? _lastLog;
 
     partial void OnSelectedNavChanged(NavItem value)

@@ -10,7 +10,7 @@
   <data name="Backup_AppCopied" xml:space="preserve"><value>Uygulama, katalog ve Ludusavi yedek klasörüne kopyalandı: {0}</value></data>
   <data name="Backup_AppCopyFailed" xml:space="preserve"><value>Uygulama kopyası yedek klasörüne konamadı: {0}</value></data>
   <data name="Backup_AppsDesc" xml:space="preserve"><value>winget ile kurulu uygulamaların listesi JSON olarak kaydedilir. winget&apos;in tanımadığı programlar ayrı bir &quot;elle kurulması gerekenler&quot; listesine yazılır.</value></data>
-  <data name="Backup_AppsTitle" xml:space="preserve"><value>c) Uygulama listesi</value></data>
+  <data name="Backup_AppsTitle" xml:space="preserve"><value>Uygulama listesi</value></data>
   <data name="Backup_BadPath" xml:space="preserve"><value>Yedek klasörü yolu geçersiz.</value></data>
   <data name="Backup_ChooseFolder" xml:space="preserve"><value>Yedeğin kaydedileceği klasörü seçin</value></data>
   <data name="Backup_Confirm" xml:space="preserve"><value>Yedekleme şu klasöre yapılacak:
@@ -20,7 +20,7 @@ Bilgisayarındaki hiçbir dosya silinmez veya değiştirilmez; sadece okunup yed
   <data name="Backup_DoneTitle" xml:space="preserve"><value>Yedekleme özeti</value></data>
   <data name="Backup_DriversDesc" xml:space="preserve"><value>Windows&apos;a sonradan yüklenmiş (üçüncü parti) sürücüler dışa aktarılır. Ağ/Wi-Fi sürücüleri mutlaka yedeklenir.</value></data>
   <data name="Backup_DriversHint" xml:space="preserve"><value>Hangi sürücülerin yedekleneceğini soldaki &quot;Sürücüler&quot; sayfasından tek tek seçebilirsin.</value></data>
-  <data name="Backup_DriversTitle" xml:space="preserve"><value>a) Sürücüler</value></data>
+  <data name="Backup_DriversTitle" xml:space="preserve"><value>Sürücüler</value></data>
   <data name="Backup_ExistingMessage" xml:space="preserve"><value>{0} klasöründe daha önce alınmış bir yedek var.
 
 Eski yedek SİLİNMEZ; aynı klasörün içinde &quot;_PreviousBackup_TARİH&quot; adlı bir klasöre taşınır ve yeni yedek alınır.</value></data>
@@ -32,9 +32,9 @@ Eski yedek SİLİNMEZ; aynı klasörün içinde &quot;_PreviousBackup_TARİH&quo
   <data name="Backup_NothingSelected" xml:space="preserve"><value>Yedeklenecek hiçbir bölüm seçilmedi.</value></data>
   <data name="Backup_PreviousMoved" xml:space="preserve"><value>Önceki yedek taşındı: {0}</value></data>
   <data name="Backup_SavesDesc" xml:space="preserve"><value>Ludusavi ile oyun kayıtları (save) bulunur ve kopyalanır. Ayrıca kendi seçtiğin klasörleri de ekleyebilirsin.</value></data>
-  <data name="Backup_SavesTitle" xml:space="preserve"><value>d) Oyun ve uygulama kayıtları (save)</value></data>
+  <data name="Backup_SavesTitle" xml:space="preserve"><value>Oyun ve uygulama kayıtları (save)</value></data>
   <data name="Backup_SettingsDesc" xml:space="preserve"><value>Tema, duvar kağıdı, görev çubuğu, Dosya Gezgini, fare/klavye, bölge biçimleri ve kullanıcı ortam değişkenleri. Ayrıntılar &quot;Windows Ayarları&quot; sayfasında.</value></data>
-  <data name="Backup_SettingsTitle" xml:space="preserve"><value>e) Windows ayarları</value></data>
+  <data name="Backup_SettingsTitle" xml:space="preserve"><value>Windows ayarları</value></data>
   <data name="Backup_Start" xml:space="preserve"><value>Yedeklemeyi başlat</value></data>
   <data name="Backup_Subtitle" xml:space="preserve"><value>Format atmadan önce: sürücüler, Wi-Fi, uygulama listesi, oyun kayıtları ve Windows ayarları ikinci diske kaydedilir.</value></data>
   <data name="Backup_SystemDriveBanner" xml:space="preserve"><value>Seçtiğin hedef, Windows&apos;un kurulu olduğu disk. Format atınca bu diskteki her şey silinir ve yedeğin de gider! Lütfen ikinci bir disk, harici disk veya USB bellek seç.</value></data>
@@ -50,7 +50,7 @@ Yine de devam etmek istiyor musun?</value></data>
   <data name="Backup_TargetTitle" xml:space="preserve"><value>Yedek hedefi</value></data>
   <data name="Backup_Title" xml:space="preserve"><value>Yedekle</value></data>
   <data name="Backup_WifiDesc" xml:space="preserve"><value>Varsayılan olarak KAPALI. Açarsan kayıtlı Wi-Fi ağların ve şifreleri, senin belirlediğin parolayla şifrelenmiş tek bir dosyaya yedeklenir.</value></data>
-  <data name="Backup_WifiTitle" xml:space="preserve"><value>b) Wi-Fi şifreleri</value></data>
+  <data name="Backup_WifiTitle" xml:space="preserve"><value>Wi-Fi şifreleri</value></data>
   <data name="Btn_Browse" xml:space="preserve"><value>Gözat…</value></data>
   <data name="Btn_Cancel" xml:space="preserve"><value>İptal</value></data>
   <data name="Btn_Clear" xml:space="preserve"><value>Temizle</value></data>
@@ -554,16 +554,12 @@ Kalemler: {1}</value></data>
   <data name="Wel_Next" xml:space="preserve"><value>İleri</value></data>
   <data name="Wel_Start" xml:space="preserve"><value>Hemen başla</value></data>
   <data name="Wel_Guide" xml:space="preserve"><value>Nasıl kullanılır?</value></data>
-  <data name="Wel_S1_Kicker" xml:space="preserve"><value>HOŞ GELDİN</value></data>
   <data name="Wel_S1_Title" xml:space="preserve"><value>Bilgisayarın yeniden doğsun.</value></data>
   <data name="Wel_S1_Text" xml:space="preserve"><value>Format atmadan önce her şeyi kaydet, sonra tek tıkla geri getir.</value></data>
-  <data name="Wel_S2_Kicker" xml:space="preserve"><value>FORMATTAN ÖNCE</value></data>
   <data name="Wel_S2_Title" xml:space="preserve"><value>Tek tıkla yedekle</value></data>
   <data name="Wel_S2_Text" xml:space="preserve"><value>Sürücülerin, Wi-Fi şifrelerin, programların, oyun kayıtların ve ayarların ikinci diskte tek klasörde.</value></data>
-  <data name="Wel_S3_Kicker" xml:space="preserve"><value>FORMATTAN SONRA</value></data>
   <data name="Wel_S3_Title" xml:space="preserve"><value>Her şey yerine döner</value></data>
   <data name="Wel_S3_Text" xml:space="preserve"><value>Doğru sırayla ve otomatik. Sen sadece izle.</value></data>
-  <data name="Wel_S4_Kicker" xml:space="preserve"><value>GÜVENLİ VE KOLAY</value></data>
   <data name="Wel_S4_Title" xml:space="preserve"><value>Hazırsan başlayalım</value></data>
   <data name="Wel_S4_Text" xml:space="preserve"><value>Kurulum yok; Türkçe, İngilizce ve Almanca; her adım geri alınabilir.</value></data>
   <data name="Wel_Chip_Drivers" xml:space="preserve"><value>Sürücüler</value></data>
@@ -675,10 +671,10 @@ Sadece uygulama kuracaksan → Hızlı Kurulum</value></data>
   <data name="Wifi_BadHeader" xml:space="preserve"><value>Yedek başlığı geçersiz.</value></data>
   <data name="Wifi_EmptyContent" xml:space="preserve"><value>Yedek içeriği boş veya okunamıyor.</value></data>
   <data name="Wel_Language" xml:space="preserve"><value>Dil</value></data>
-  <data name="Nav_SectionBefore" xml:space="preserve"><value>FORMATTAN ÖNCE</value></data>
-  <data name="Nav_SectionAfter" xml:space="preserve"><value>FORMATTAN SONRA</value></data>
-  <data name="Nav_SectionTools" xml:space="preserve"><value>ARAÇLAR</value></data>
-  <data name="Nav_SectionApp" xml:space="preserve"><value>UYGULAMA</value></data>
+  <data name="Nav_SectionBefore" xml:space="preserve"><value>Formattan önce</value></data>
+  <data name="Nav_SectionAfter" xml:space="preserve"><value>Formattan sonra</value></data>
+  <data name="Nav_SectionTools" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="Nav_SectionApp" xml:space="preserve"><value>Uygulama</value></data>
   <data name="Home_BackupCta" xml:space="preserve"><value>Yedeklemeye başla</value></data>
   <data name="Home_RestoreCta" xml:space="preserve"><value>Geri yüklemeye başla</value></data>
   <data name="Home_StepNote" xml:space="preserve"><value>Yedeği ikinci bir diskte veya USB bellekte tut. Format sırasında Windows&apos;un kurulu olduğu disk silinir.</value></data>
@@ -718,7 +714,7 @@ Diğer yedek: {1}</value></data>
   <data name="Compare_Folders" xml:space="preserve"><value>Kendi klasörlerin</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: diğer yedekte {1} dosya, bunda {2}</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>Diğer yedekte {0} ağ, bunda {1} (adlar şifreli)</value></data>
-  <data name="Backup_PcTitle" xml:space="preserve"><value>f) Bilgisayar bilgisi</value></data>
+  <data name="Backup_PcTitle" xml:space="preserve"><value>Bilgisayar bilgisi</value></data>
   <data name="Backup_PcDesc" xml:space="preserve"><value>Anakart, işlemci, ekran kartı, bellek, diskler, ağ kartı ve yazıcılar yedeğin içine PC-Info.txt olarak yazılır. Format sonrası bir sürücü eksik kalırsa neyi arayacağını bilirsin. Seri numarası ve ürün anahtarı yazılmaz.</value></data>
   <data name="Backup_PcShow" xml:space="preserve"><value>Şimdi göster</value></data>
   <data name="Step_PcInfo" xml:space="preserve"><value>Bilgisayar bilgisi</value></data>
@@ -741,9 +737,9 @@ Diğer yedek: {1}</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows etkinleştirme: Anakartta kayıtlı bir Windows anahtarı bulunamadı. Format atmadan önce Ayarlar &gt; Sistem &gt; Etkinleştirme&apos;ye bak. &quot;Dijital lisans&quot; yazıyorsa Microsoft hesabınla oturum aç, sonra aynı sürümü kur. Anahtar satın aldıysan yanında bulunsun.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>Format sonrası bir sürücü eksikse: Başka bir cihazdan anakartın (dizüstünde bilgisayarın) modelini üreticinin sitesinde ara ve destek sayfasından sürücüyü indir. Model işe yaramazsa köşeli parantez içindeki kimliği ara.</value></data>
   <data name="Pc_NoSecrets" xml:space="preserve"><value>Bu dosyada bilgisayarın seri numarası, ağ adresi ya da ürün anahtarı yoktur.</value></data>
-  <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Tarayıcı yer imleri ve uzantılar</value></data>
+  <data name="Backup_BrowserTitle" xml:space="preserve"><value>Tarayıcı yer imleri ve uzantılar</value></data>
   <data name="Backup_BrowserDesc" xml:space="preserve"><value>Chrome, Edge, Firefox, Opera, Brave, Vivaldi ve Yandex yer imleri her tarayıcının içe aktarabildiği dosyalar olarak, uzantıların da bağlantı listesi olarak kaydedilir. Şifrelere, geçmişe ve çerezlere dokunulmaz. Firefox için tarayıcının kendi aldığı son otomatik kopya kullanılır.</value></data>
-  <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Yazı tipleri</value></data>
+  <data name="Backup_FontsTitle" xml:space="preserve"><value>Yazı tipleri</value></data>
   <data name="Backup_FontsDesc" xml:space="preserve"><value>Senin kurduğun yazı tiplerini kopyalar. Windows&apos;la gelenler ve bütün kullanıcılar için kurulanlar alınmaz.</value></data>
   <data name="Step_Browsers" xml:space="preserve"><value>Tarayıcı yer imleri</value></data>
   <data name="Step_Fonts" xml:space="preserve"><value>Yazı tipleri</value></data>
@@ -769,7 +765,7 @@ Diğer yedek: {1}</value></data>
 Yeni Rebornix.exe dosyasını eskisinin yerine koy. Yedeklerin ve ayarların aynı klasörde kalır.</value></data>
   <data name="Settings_UpdateOpen" xml:space="preserve"><value>İndirme sayfasını aç</value></data>
   <data name="Settings_UpdateError" xml:space="preserve"><value>GitHub&apos;a ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.</value></data>
-  <data name="Backup_DevTitle" xml:space="preserve"><value>ı) Programcı ayarları</value></data>
+  <data name="Backup_DevTitle" xml:space="preserve"><value>Programcı ayarları</value></data>
   <data name="Backup_DevDesc" xml:space="preserve"><value>Kod yazıyorsan: git ayarın, VS Code, VSCodium ve Cursor ayarları ile uzantı listesi, Windows Terminal ve PowerShell profili. Bunlar yoksa bir şey yapmaz. SSH anahtarları şifre gibi olduğu için alınmaz.</value></data>
   <data name="Step_Developer" xml:space="preserve"><value>Programcı ayarları</value></data>
   <data name="Dry_Developer" xml:space="preserve"><value>[DENEME] {0} ayar dosyası şuraya kopyalanacak: {1}</value></data>
@@ -786,4 +782,6 @@ Yeni Rebornix.exe dosyasını eskisinin yerine koy. Yedeklerin ve ayarların ayn
   <data name="Restore_DevKept" xml:space="preserve"><value>Bilgisayardaki farklı hali korunanlar: {0}. Eski dosya aynı klasörde, adının sonunda {1} yazıyor.</value></data>
   <data name="Pc_Printer" xml:space="preserve"><value>Yazıcı</value></data>
   <data name="Pc_PrinterDefault" xml:space="preserve"><value>varsayılan</value></data>
+  <data name="Catalog_SearchHint" xml:space="preserve"><value>Uygulama ara</value></data>
+  <data name="Backup_WhatTitle" xml:space="preserve"><value>Neler yedeklensin?</value></data>
 </root>

@@ -4,328 +4,105 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:h="clr-namespace:Rebornix.Helpers"
+             xmlns:c="clr-namespace:Rebornix.Controls"
              xmlns:vm="clr-namespace:Rebornix.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:WelcomeViewModel}"
              d:DesignWidth="1280" d:DesignHeight="800">
     <UserControl.Resources>
-        <CubicEase x:Key="EaseOut" EasingMode="EaseOut" />
-
-        <!-- Slayt görünür olunca kısa bir belirme ve küçük bir kayma -->
-        <Style x:Key="Slide" TargetType="Grid">
-            <Setter Property="Opacity" Value="0" />
-            <Style.Triggers>
-                <Trigger Property="IsVisible" Value="True">
-                    <Trigger.EnterActions>
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22" />
-                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
-                                                 From="16" To="0" Duration="0:0:0.28" EasingFunction="{StaticResource EaseOut}" />
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </Trigger.EnterActions>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <Style x:Key="BigTitle" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource HeadFont}" />
-            <Setter Property="FontSize" Value="40" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        <SolidColorBrush x:Key="HeroLine" Color="#33FFFFFF" />
+        <Style x:Key="BigTitle" TargetType="TextBlock" BasedOn="{StaticResource H1}">
+            <Setter Property="FontSize" Value="44" />
+            <Setter Property="LineHeight" Value="50" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="LineHeight" Value="46" />
-            <Setter Property="Margin" Value="0,16,0,0" />
         </Style>
-        <Style x:Key="Lead" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="Foreground" Value="{StaticResource TextDimBrush}" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="LineHeight" Value="24" />
-            <Setter Property="MaxWidth" Value="480" />
+        <Style x:Key="Lead" TargetType="TextBlock" BasedOn="{StaticResource Dim}">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="LineHeight" Value="26" />
+            <Setter Property="MaxWidth" Value="460" />
             <Setter Property="HorizontalAlignment" Value="Left" />
-            <Setter Property="Margin" Value="0,14,0,0" />
+            <Setter Property="Margin" Value="0,16,0,0" />
         </Style>
     </UserControl.Resources>
 
     <Grid Background="{StaticResource BgBrush}">
-        <Grid Margin="44,26,44,30">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="11*" />
+            <ColumnDefinition Width="9*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sol: söz ve gezinme -->
+        <Grid Margin="52,30,44,34">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-
-            <!-- Üst çubuk -->
             <DockPanel>
-                <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Command="{Binding FinishCommand}" Content="{h:Loc Wel_Skip}" />
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,14,0" VerticalAlignment="Center">
-                    <TextBlock Text="&#xE774;" Style="{StaticResource Icon}" FontSize="14" Foreground="{StaticResource TextDimBrush}" Margin="0,0,8,0" ToolTip="{h:Loc Wel_Language}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE774;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Margin="0,0,10,0" />
                     <ComboBox Width="130" ItemsSource="{Binding Appearance.Languages}" SelectedItem="{Binding Appearance.SelectedLanguage}"
                               DisplayMemberPath="Name" ToolTip="{h:Loc Wel_Language}" AutomationProperties.Name="{h:Loc Wel_Language}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="{StaticResource LogoImage}" Width="28" Height="28" />
-                    <TextBlock Text="Rebornix" FontFamily="{StaticResource HeadFont}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    <Image Source="{StaticResource LogoImage}" Width="34" Height="34" />
+                    <TextBlock Text="Rebornix" Style="{StaticResource H2}" Margin="12,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
             </DockPanel>
 
-            <!-- ═══════ Slaytlar ═══════ -->
-            <Grid Grid.Row="1" MaxWidth="1040" VerticalAlignment="Center">
-                <!-- 1: Wel_S1_Kicker -->
-                <Grid Style="{StaticResource Slide}" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=0}">
-                    <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="11*" />
-                        <ColumnDefinition Width="56" />
-                        <ColumnDefinition Width="9*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="01 / 04" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
-                            <TextBlock Text="{h:Loc Wel_S1_Kicker}" Style="{StaticResource Eyebrow}" Margin="14,0,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{h:Loc Wel_S1_Title}" Style="{StaticResource BigTitle}" />
-                        <TextBlock Text="{h:Loc Wel_S1_Text}" Style="{StaticResource Lead}" />
+            <Grid Grid.Row="1">
+                    <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=0}">
+                        <TextBlock Text="{h:Loc Wel_S1_Title}" Style="{StaticResource BigTitle}" c:Ui.Enter="0" />
+                        <TextBlock Text="{h:Loc Wel_S1_Text}" Style="{StaticResource Lead}" c:Ui.Enter="60" />
                     </StackPanel>
-                    <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0" VerticalAlignment="Center">
-                        <StackPanel>
-                            <Border Padding="22,18" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0">
-                                <StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="01" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{h:Loc Nav_SectionBefore}" Style="{StaticResource Eyebrow}" Margin="10,0,0,0" />
-                                    </StackPanel>
-                                    <TextBlock Text="{h:Loc Home_BackupTitle}" Style="{StaticResource H2}" Margin="0,8,0,0" />
-                                </StackPanel>
-                            </Border>
-                            <Border Background="{StaticResource Surface2Brush}" Padding="22,10" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,1">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE895;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource TextDimBrush}" />
-                                    <TextBlock Text="{h:Loc Wel_FormatLine}" Style="{StaticResource Caption}" Margin="10,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Border>
-                            <Border Padding="22,18" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0">
-                                <StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="02" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{h:Loc Nav_SectionAfter}" Style="{StaticResource Eyebrow}" Margin="10,0,0,0" />
-                                    </StackPanel>
-                                    <TextBlock Text="{h:Loc Home_RestoreTitle}" Style="{StaticResource H2}" Margin="0,8,0,0" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-
-                <!-- 2: Wel_S2_Kicker -->
-                <Grid Style="{StaticResource Slide}" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=1}">
-                    <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="11*" />
-                        <ColumnDefinition Width="56" />
-                        <ColumnDefinition Width="9*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="02 / 04" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
-                            <TextBlock Text="{h:Loc Wel_S2_Kicker}" Style="{StaticResource Eyebrow}" Margin="14,0,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{h:Loc Wel_S2_Title}" Style="{StaticResource BigTitle}" />
-                        <TextBlock Text="{h:Loc Wel_S2_Text}" Style="{StaticResource Lead}" />
+                    <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=1}">
+                        <TextBlock Text="{h:Loc Wel_S2_Title}" Style="{StaticResource BigTitle}" c:Ui.Enter="0" />
+                        <TextBlock Text="{h:Loc Wel_S2_Text}" Style="{StaticResource Lead}" c:Ui.Enter="60" />
                     </StackPanel>
-                    <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0" VerticalAlignment="Center">
-                        <StackPanel>
-                            <Border Background="{StaticResource Surface2Brush}" CornerRadius="8,8,0,0" Padding="20,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xEDA2;" Style="{StaticResource Icon}" FontSize="14" Foreground="{StaticResource AccentBrush}" />
-                                    <TextBlock Text="{h:Loc Wel_Disk}" Style="{StaticResource Eyebrow}" Margin="10,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource SuccessBrush}" />
-                                    <TextBlock Text="&#xE964;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Drivers}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource SuccessBrush}" />
-                                    <TextBlock Text="&#xE701;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Wifi}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource SuccessBrush}" />
-                                    <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Apps}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource SuccessBrush}" />
-                                    <TextBlock Text="&#xE7FC;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Games}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource SuccessBrush}" />
-                                    <TextBlock Text="&#xE713;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Settings}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-
-                <!-- 3: Wel_S3_Kicker -->
-                <Grid Style="{StaticResource Slide}" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=2}">
-                    <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="11*" />
-                        <ColumnDefinition Width="56" />
-                        <ColumnDefinition Width="9*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="03 / 04" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
-                            <TextBlock Text="{h:Loc Wel_S3_Kicker}" Style="{StaticResource Eyebrow}" Margin="14,0,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{h:Loc Wel_S3_Title}" Style="{StaticResource BigTitle}" />
-                        <TextBlock Text="{h:Loc Wel_S3_Text}" Style="{StaticResource Lead}" />
+                    <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=2}">
+                        <TextBlock Text="{h:Loc Wel_S3_Title}" Style="{StaticResource BigTitle}" c:Ui.Enter="0" />
+                        <TextBlock Text="{h:Loc Wel_S3_Text}" Style="{StaticResource Lead}" c:Ui.Enter="60" />
                     </StackPanel>
-                    <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0" VerticalAlignment="Center">
-                        <StackPanel>
-                            <Border Background="{StaticResource Surface2Brush}" CornerRadius="8,8,0,0" Padding="20,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE777;" Style="{StaticResource Icon}" FontSize="14" Foreground="{StaticResource AccentBrush}" />
-                                    <TextBlock Text="{h:Loc Nav_SectionAfter}" Style="{StaticResource Eyebrow}" Margin="10,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="1" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" Width="18" VerticalAlignment="Center" />
-                                    <TextBlock Text="&#xE964;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Drivers}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="2" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" Width="18" VerticalAlignment="Center" />
-                                    <TextBlock Text="&#xE701;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Wifi}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="3" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" Width="18" VerticalAlignment="Center" />
-                                    <TextBlock Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Apps}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="4" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" Width="18" VerticalAlignment="Center" />
-                                    <TextBlock Text="&#xE7FC;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Games}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,13">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="5" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" Width="18" VerticalAlignment="Center" />
-                                    <TextBlock Text="&#xE713;" Style="{StaticResource Icon}" FontSize="15" Foreground="{StaticResource TextDimBrush}" Width="22" />
-                                    <TextBlock Text="{h:Loc Wel_Chip_Settings}" Style="{StaticResource Body}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                </DockPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-
-                <!-- 4: Wel_S4_Kicker -->
-                <Grid Style="{StaticResource Slide}" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=3}">
-                    <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="11*" />
-                        <ColumnDefinition Width="56" />
-                        <ColumnDefinition Width="9*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="04 / 04" Style="{StaticResource Eyebrow}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
-                            <TextBlock Text="{h:Loc Wel_S4_Kicker}" Style="{StaticResource Eyebrow}" Margin="14,0,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{h:Loc Wel_S4_Title}" Style="{StaticResource BigTitle}" />
-                        <TextBlock Text="{h:Loc Wel_S4_Text}" Style="{StaticResource Lead}" />
-                        <StackPanel Orientation="Horizontal" Margin="0,30,0,0">
-                            <Button Style="{StaticResource AccentButton}" Command="{Binding FinishCommand}" Padding="22,11" FontSize="14.5" Margin="0,0,10,0">
+                    <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=3}">
+                        <TextBlock Text="{h:Loc Wel_S4_Title}" Style="{StaticResource BigTitle}" c:Ui.Enter="0" />
+                        <TextBlock Text="{h:Loc Wel_S4_Text}" Style="{StaticResource Lead}" c:Ui.Enter="60" />
+                        <WrapPanel Margin="0,30,0,0" c:Ui.Enter="120">
+                            <Button Style="{StaticResource AccentButton}" Command="{Binding FinishCommand}" MinHeight="44" Padding="22,10" FontSize="15" Margin="0,0,10,8">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{h:Loc Wel_Start}" />
-                                    <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentFgBrush}" FontSize="13" Margin="10,1,0,0" />
+                                    <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentFgBrush}" FontSize="13" Margin="12,1,0,0" />
                                 </StackPanel>
                             </Button>
-                            <Button Command="{Binding OpenGuideCommand}" Padding="18,11" FontSize="14.5">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE897;" Style="{StaticResource Icon}" FontSize="14" Margin="0,0,10,0" />
-                                    <TextBlock Text="{h:Loc Wel_Guide}" />
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
+                            <Button Command="{Binding OpenGuideCommand}" Content="{h:Loc Wel_Guide}" MinHeight="44" Padding="20,10" FontSize="15" Margin="0,0,0,8" />
+                        </WrapPanel>
                     </StackPanel>
-                    <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0" VerticalAlignment="Center">
-                        <StackPanel>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0" Padding="20,16">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="17" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Top" Margin="0,2,16,0" />
-                                    <StackPanel>
-                                        <TextBlock Text="{h:Loc Wel_F1_Title}" Style="{StaticResource H3}" />
-                                        <TextBlock Text="{h:Loc Wel_F1_Text}" Style="{StaticResource Dim}" Margin="0,2,0,0" />
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,16">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7A7;" Style="{StaticResource Icon}" FontSize="17" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Top" Margin="0,2,16,0" />
-                                    <StackPanel>
-                                        <TextBlock Text="{h:Loc Wel_F2_Title}" Style="{StaticResource H3}" />
-                                        <TextBlock Text="{h:Loc Wel_F2_Text}" Style="{StaticResource Dim}" Margin="0,2,0,0" />
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,16">
-                                <DockPanel>
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7B3;" Style="{StaticResource Icon}" FontSize="17" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Top" Margin="0,2,16,0" />
-                                    <StackPanel>
-                                        <TextBlock Text="{h:Loc Wel_F3_Title}" Style="{StaticResource H3}" />
-                                        <TextBlock Text="{h:Loc Wel_F3_Text}" Style="{StaticResource Dim}" Margin="0,2,0,0" />
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-                </Grid>
             </Grid>
 
-            <!-- Alt: ilerleme çizgileri + ileri -->
-            <Grid Grid.Row="2" MaxWidth="1040">
-                <ItemsControl ItemsSource="{Binding Dots}" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <DockPanel Grid.Row="2" MinHeight="44">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding IsLast, Converter={StaticResource InvBoolToVis}}">
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding FinishCommand}" Content="{h:Loc Wel_Skip}" Margin="0,0,6,0" />
+                    <Button Style="{StaticResource AccentButton}" Command="{Binding NextCommand}" MinHeight="42" Padding="22,9">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{h:Loc Wel_Next}" />
+                            <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentFgBrush}" FontSize="13" Margin="12,1,0,0" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Dots}" HorizontalAlignment="Left" VerticalAlignment="Center" Focusable="False">
                     <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Button Command="{Binding DataContext.GoToCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
-                                    Cursor="Hand" Margin="0,0,6,0" FocusVisualStyle="{StaticResource FocusVisual}">
+                                    Cursor="Hand" Margin="0,0,2,0" FocusVisualStyle="{StaticResource FocusVisual}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="Transparent" Padding="0,10">
-                                            <Border x:Name="Dot" Width="28" Height="3" CornerRadius="1.5" Background="{StaticResource Surface3Brush}" />
+                                        <Border Background="Transparent" Padding="3,12">
+                                            <Border x:Name="Dot" Width="8" Height="8" CornerRadius="4" Background="{StaticResource Surface3Brush}" />
                                         </Border>
                                         <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Dot" Property="Background" Value="{StaticResource TextDimBrush}" /></Trigger>
                                             <DataTrigger Value="True">
                                                 <DataTrigger.Binding>
                                                     <MultiBinding Converter="{StaticResource SameValue}">
@@ -333,7 +110,9 @@
                                                         <Binding Path="DataContext.Index" RelativeSource="{RelativeSource AncestorType=UserControl}" />
                                                     </MultiBinding>
                                                 </DataTrigger.Binding>
-                                                <Setter TargetName="Dot" Property="Background" Value="{StaticResource AccentBrush}" />
+                                                <Setter TargetName="Dot" Property="Background" Value="{StaticResource AccentTextBrush}" />
+                                                <DataTrigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="Width" To="26" Duration="{StaticResource DurBase}" EasingFunction="{StaticResource Ease}" /></Storyboard></BeginStoryboard></DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="Width" To="8" Duration="{StaticResource DurBase}" EasingFunction="{StaticResource Ease}" /></Storyboard></BeginStoryboard></DataTrigger.ExitActions>
                                             </DataTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -342,14 +121,171 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <Button HorizontalAlignment="Right" Style="{StaticResource AccentButton}" Command="{Binding NextCommand}" Padding="22,10"
-                        Visibility="{Binding IsLast, Converter={StaticResource InvBoolToVis}}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{h:Loc Wel_Next}" />
-                        <TextBlock Text="&#xE72A;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentFgBrush}" FontSize="13" Margin="10,1,0,0" />
-                    </StackPanel>
-                </Button>
-            </Grid>
+            </DockPanel>
         </Grid>
+
+        <!-- Sağ: ne olacağını gösteren mavi alan. Kendisi sabit durur, içi değişir. -->
+        <Border Grid.Column="1" Margin="0,14,14,14" CornerRadius="20" Background="{StaticResource HeroBrush}">
+            <Grid>
+                <Canvas ClipToBounds="True" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="360" Height="250" Opacity="0.09">
+                    <Path Data="M 47.43,13.62 A 24,24 0 1 1 16.57,13.62" Stroke="White" StrokeThickness="4.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.RenderTransform><ScaleTransform ScaleX="7.4" ScaleY="7.4" /></Path.RenderTransform>
+                    </Path>
+                    <Path Data="M 20.78,10.08 L 18.51,18.26 L 12.34,10.91 Z" Fill="White">
+                        <Path.RenderTransform><ScaleTransform ScaleX="7.4" ScaleY="7.4" /></Path.RenderTransform>
+                    </Path>
+                </Canvas>
+                <Grid Margin="44,40" MaxWidth="420">
+                        <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=0}">
+                            <Border Padding="0,26" c:Ui.Enter="90">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE74E;" Style="{StaticResource Icon}" FontSize="24" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Home_BackupTitle}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                        <TextBlock Text="{h:Loc Nav_SectionBefore}" Style="{StaticResource Body}" FontSize="15" Foreground="{StaticResource HeroTextDimBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,26" c:Ui.Enter="145">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE895;" Style="{StaticResource Icon}" FontSize="24" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_FormatLine}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,26" c:Ui.Enter="200">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE777;" Style="{StaticResource Icon}" FontSize="24" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Home_RestoreTitle}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                        <TextBlock Text="{h:Loc Nav_SectionAfter}" Style="{StaticResource Body}" FontSize="15" Foreground="{StaticResource HeroTextDimBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=1}">
+                            <TextBlock Text="{h:Loc Wel_Disk}" Style="{StaticResource H2}" FontSize="24" Foreground="White" Margin="0,0,0,10" c:Ui.Enter="40" />
+                            <Border Padding="0,17" c:Ui.Enter="90">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE964;" Style="{StaticResource Icon}" FontSize="19" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Drivers}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="145">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE701;" Style="{StaticResource Icon}" FontSize="19" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Wifi}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="200">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE71D;" Style="{StaticResource Icon}" FontSize="19" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Apps}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="255">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7FC;" Style="{StaticResource Icon}" FontSize="19" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Games}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="310">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE713;" Style="{StaticResource Icon}" FontSize="19" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <TextBlock DockPanel.Dock="Right" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="15" Foreground="White" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Settings}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=2}">
+                            <TextBlock Text="{h:Loc Nav_SectionAfter}" Style="{StaticResource H2}" FontSize="24" Foreground="White" Margin="0,0,0,10" c:Ui.Enter="40" />
+                            <Border Padding="0,17" c:Ui.Enter="90">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="White" Margin="0,0,16,0"><TextBlock Text="1" FontWeight="Bold" FontSize="14" Foreground="{StaticResource HeroInkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Drivers}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="145">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="White" Margin="0,0,16,0"><TextBlock Text="2" FontWeight="Bold" FontSize="14" Foreground="{StaticResource HeroInkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Wifi}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="200">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="White" Margin="0,0,16,0"><TextBlock Text="3" FontWeight="Bold" FontSize="14" Foreground="{StaticResource HeroInkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Apps}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="255">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="White" Margin="0,0,16,0"><TextBlock Text="4" FontWeight="Bold" FontSize="14" Foreground="{StaticResource HeroInkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Games}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,17" c:Ui.Enter="310">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="15" Background="White" Margin="0,0,16,0"><TextBlock Text="5" FontWeight="Bold" FontSize="14" Foreground="{StaticResource HeroInkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_Chip_Settings}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Visibility="{Binding Index, Converter={StaticResource EqVis}, ConverterParameter=3}">
+                            <Border Padding="0,24" c:Ui.Enter="90">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="22" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_F1_Title}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                        <TextBlock Text="{h:Loc Wel_F1_Text}" Style="{StaticResource Body}" FontSize="15" Foreground="{StaticResource HeroTextDimBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,24" c:Ui.Enter="145">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7A7;" Style="{StaticResource Icon}" FontSize="22" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_F2_Title}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                        <TextBlock Text="{h:Loc Wel_F2_Text}" Style="{StaticResource Body}" FontSize="15" Foreground="{StaticResource HeroTextDimBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource HeroLine}" BorderThickness="0,1,0,0" Padding="0,24" c:Ui.Enter="200">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE7B3;" Style="{StaticResource Icon}" FontSize="22" Foreground="White" Width="24" Margin="0,0,16,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{h:Loc Wel_F3_Title}" Style="{StaticResource H3}" FontSize="18" Foreground="White" />
+                                        <TextBlock Text="{h:Loc Wel_F3_Text}" Style="{StaticResource Body}" FontSize="15" Foreground="{StaticResource HeroTextDimBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

@@ -4,52 +4,38 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:h="clr-namespace:Rebornix.Helpers"
+             xmlns:c="clr-namespace:Rebornix.Controls"
              xmlns:vm="clr-namespace:Rebornix.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="32,28,32,28" MaxWidth="980" HorizontalAlignment="Left">
-            <TextBlock Text="{h:Loc Settings_Title}" Style="{StaticResource H1}" />
-            <TextBlock Text="{h:Loc Settings_Subtitle}" Style="{StaticResource Dim}" Margin="0,6,0,20" />
-
-            <!-- Görünüm: dil + tema -->
-            <Border Style="{StaticResource Card}">
-                <DockPanel>
-                    <ComboBox DockPanel.Dock="Right" Width="200" VerticalAlignment="Center" Margin="16,0,0,0"
-                              ItemsSource="{Binding Appearance.Languages}" SelectedItem="{Binding Appearance.SelectedLanguage}" DisplayMemberPath="Name" />
-                    <StackPanel Orientation="Horizontal">
-                        <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,14,0">
-                            <TextBlock Text="&#xE774;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
-                        </Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="{h:Loc Settings_LanguageTitle}" Style="{StaticResource H3}" />
-                            <TextBlock Text="{h:Loc Settings_LanguageDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
-                        </StackPanel>
-                    </StackPanel>
-                </DockPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource PageHeader}">
+            <DockPanel MaxWidth="1120">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top" Margin="0,0,14,0">
-                            <TextBlock Text="&#xE790;" Style="{StaticResource Icon}" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
-                        </Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="{h:Loc Settings_ThemeTitle}" Style="{StaticResource H3}" />
-                            <TextBlock Text="{h:Loc Settings_ThemeDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
-                        </StackPanel>
-                    </StackPanel>
-                    <!-- Üç büyük seçenek kartı -->
-                    <ItemsControl ItemsSource="{Binding Appearance.Themes}" Margin="0,16,0,0">
+                    <TextBlock Text="{h:Loc Settings_Title}" Style="{StaticResource H1}" />
+                    <TextBlock Text="{h:Loc Settings_Subtitle}" Style="{StaticResource Dim}" Margin="0,4,0,0" MaxWidth="700" HorizontalAlignment="Left" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1" Style="{StaticResource PageScroll}">
+            <StackPanel Margin="36,4,36,36" MaxWidth="1120">
+                <Border Style="{StaticResource Panel}" Margin="0">
+                    <StackPanel>
+                <c:RowItem Glyph="&#xE774;" Title="{h:Loc Settings_LanguageTitle}" Description="{h:Loc Settings_LanguageDesc}" IsFirst="True">
+                    <c:RowItem.Action><ComboBox Width="190" ItemsSource="{Binding Appearance.Languages}" SelectedItem="{Binding Appearance.SelectedLanguage}" DisplayMemberPath="Name" AutomationProperties.Name="{h:Loc Settings_LanguageTitle}" /></c:RowItem.Action>
+                </c:RowItem>
+                <c:RowItem Glyph="&#xE790;" Title="{h:Loc Settings_ThemeTitle}" Description="{h:Loc Settings_ThemeDesc}">
+                    <ItemsControl ItemsSource="{Binding Appearance.Themes}" Focusable="False" MaxWidth="660" HorizontalAlignment="Left">
                         <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <UniformGrid Columns="3" />
-                            </ItemsPanelTemplate>
+                            <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <RadioButton GroupName="Theme" Command="{Binding DataContext.Appearance.SelectThemeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                             CommandParameter="{Binding}" Margin="0,0,10,0" Cursor="Hand">
+                                             CommandParameter="{Binding}" Margin="0,0,14,0" Cursor="Hand" FocusVisualStyle="{StaticResource FocusVisual}" AutomationProperties.Name="{Binding Name}">
                                     <RadioButton.IsChecked>
                                         <MultiBinding Converter="{StaticResource SameObject}" Mode="OneWay">
                                             <Binding />
@@ -58,25 +44,67 @@
                                     </RadioButton.IsChecked>
                                     <RadioButton.Template>
                                         <ControlTemplate TargetType="RadioButton">
-                                            <Border x:Name="Bd" CornerRadius="8" Padding="16,14" Background="{StaticResource Surface2Brush}"
-                                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1.5">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Border x:Name="Tile" Width="32" Height="32" CornerRadius="6" Background="{StaticResource Surface3Brush}">
-                                                        <TextBlock x:Name="Glyph" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="16" HorizontalAlignment="Center"
-                                                                   Foreground="{StaticResource TextDimBrush}" />
-                                                    </Border>
-                                                    <TextBlock Text="{Binding Name}" Margin="12,0,0,0" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
-                                                               Foreground="{StaticResource TextBrush}" />
-                                                </StackPanel>
-                                            </Border>
+                                            <StackPanel Background="Transparent">
+                                                <Border x:Name="Bd" CornerRadius="12" Padding="3" BorderBrush="{StaticResource BorderBrush}" BorderThickness="2">
+                                                    <Grid Height="92">
+                                                        <Border x:Name="DarkMini" CornerRadius="8" Background="#0E1626">
+                                                            <Grid>
+                                                                <Border Width="34" HorizontalAlignment="Left" Margin="10,10,0,10">
+                                                                    <StackPanel>
+                                                                        <Border Height="7" CornerRadius="3.5" Background="#2F6BF0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#3A4868" Margin="0,7,8,0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#3A4868" Margin="0,6,4,0" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                                <Border Margin="54,10,0,0" CornerRadius="7,0,0,0" Background="#1A2540">
+                                                                    <StackPanel Margin="10,10,16,0">
+                                                                        <Border Height="16" CornerRadius="4" Background="#2F6BF0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#3A4868" Margin="0,8,24,0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#3A4868" Margin="0,6,48,0" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </Grid>
+                                                        </Border>
+                                                        <Border x:Name="LightMini" CornerRadius="8" Background="#EEF2F9" Visibility="Collapsed">
+                                                            <Grid>
+                                                                <Border Width="34" HorizontalAlignment="Left" Margin="10,10,0,10">
+                                                                    <StackPanel>
+                                                                        <Border Height="7" CornerRadius="3.5" Background="#2F6BF0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#C6D0E2" Margin="0,7,8,0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#C6D0E2" Margin="0,6,4,0" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                                <Border Margin="54,10,0,0" CornerRadius="7,0,0,0" Background="#FFFFFF">
+                                                                    <StackPanel Margin="10,10,16,0">
+                                                                        <Border Height="16" CornerRadius="4" Background="#2F6BF0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#C6D0E2" Margin="0,8,24,0" />
+                                                                        <Border Height="5" CornerRadius="2.5" Background="#C6D0E2" Margin="0,6,48,0" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </Grid>
+                                                        </Border>
+                                                    </Grid>
+                                                </Border>
+                                                <TextBlock x:Name="Label" Text="{Binding Name}" Style="{StaticResource Body}" Margin="0,8,0,0" HorizontalAlignment="Center" />
+                                            </StackPanel>
                                             <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentHoverBrush}" />
-                                                </Trigger>
+                                                <DataTrigger Binding="{Binding Code}" Value="Light"><Setter TargetName="LightMini" Property="Visibility" Value="Visible" /><Setter TargetName="DarkMini" Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                                <DataTrigger Binding="{Binding Code}" Value="System">
+                                                    <Setter TargetName="LightMini" Property="Visibility" Value="Visible" />
+                                                    <!-- Yarısı açık, yarısı koyu -->
+                                                    <Setter TargetName="LightMini" Property="OpacityMask">
+                                                        <Setter.Value>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.35">
+                                                                <GradientStop Offset="0.5" Color="Black" />
+                                                                <GradientStop Offset="0.5" Color="Transparent" />
+                                                            </LinearGradientBrush>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource TextDimBrush}" /></Trigger>
                                                 <Trigger Property="IsChecked" Value="True">
-                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                                                    <Setter TargetName="Tile" Property="Background" Value="{StaticResource AccentSoftBrush}" />
-                                                    <Setter TargetName="Glyph" Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentTextBrush}" />
+                                                    <Setter TargetName="Label" Property="FontWeight" Value="SemiBold" />
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -85,94 +113,48 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <DockPanel>
-                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DryRun}" VerticalAlignment="Center" />                    <StackPanel>
-                        <TextBlock Text="{h:Loc Settings_DryTitle}" Style="{StaticResource H3}" />
-                        <TextBlock Text="{h:Loc Settings_DryDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                </c:RowItem>
                     </StackPanel>
-                </DockPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <StackPanel>
-                    <DockPanel>
-                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding OfferRestorePoint}" VerticalAlignment="Center" />
-                        <StackPanel>
-                            <TextBlock Text="{h:Loc Settings_RpTitle}" Style="{StaticResource H3}" />
-                            <TextBlock Text="{h:Loc Settings_RpDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
-                        </StackPanel>
-                    </DockPanel>
-                    <Button Content="{h:Loc Settings_RpNow}" Command="{Binding CreateRestorePointCommand}" HorizontalAlignment="Left" Margin="0,12,0,0" />
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <StackPanel>
-                    <TextBlock Text="{h:Loc Settings_ToolsTitle}" Style="{StaticResource H3}" />
-                    <Grid Margin="0,12,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="160" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <TextBlock Text="winget" Style="{StaticResource Body}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="{Binding WingetStatus}" Style="{StaticResource Dim}" VerticalAlignment="Center" />
-                        <Button Grid.Column="2" Content="{h:Loc Settings_WingetInstall}" Command="{Binding InstallWingetCommand}" />
-                        <TextBlock Grid.Row="1" Text="Ludusavi" Style="{StaticResource Body}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,10,0,0" />
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LudusaviStatus}" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="0,10,0,0" />
-                        <Button Grid.Row="1" Grid.Column="2" Content="{h:Loc Settings_LudusaviUpdate}" Command="{Binding UpdateLudusaviCommand}" Margin="0,10,0,0" />
-                    </Grid>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <StackPanel>
-                    <TextBlock Text="{h:Loc Settings_FoldersTitle}" Style="{StaticResource H3}" />
-                    <TextBlock Text="{h:Loc Settings_FoldersDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
-                    <TextBlock Text="{Binding BaseDir}" FontFamily="{StaticResource MonoFont}" Foreground="{StaticResource TextBrush}" Margin="0,8,0,10" TextWrapping="Wrap" />
-                    <WrapPanel>
-                        <Button Content="{h:Loc Settings_OpenBase}" Command="{Binding OpenFolderCommand}" CommandParameter="base" Margin="0,0,8,6" />
-                        <Button Content="{h:Loc Settings_OpenData}" Command="{Binding OpenFolderCommand}" CommandParameter="data" Margin="0,0,8,6" />
-                        <Button Content="{h:Loc Settings_OpenLogs}" Command="{Binding OpenFolderCommand}" CommandParameter="logs" Margin="0,0,8,6" />
-                        <Button Content="{h:Loc Settings_OpenTools}" Command="{Binding OpenFolderCommand}" CommandParameter="tools" Margin="0,0,8,6" />
-                    </WrapPanel>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <DockPanel>
-                    <Button DockPanel.Dock="Right" Content="{h:Loc Home_Guide}" Command="{Binding ShowGuideCommand}" VerticalAlignment="Center" Margin="10,0,0,0" />
-                    <Button DockPanel.Dock="Right" Content="{h:Loc Settings_ShowWelcome}" Command="{Binding ShowWelcomeCommand}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                </Border>
+                <Border Style="{StaticResource Panel}" Margin="0,16,0,0">
                     <StackPanel>
-                        <TextBlock Text="{h:Loc Settings_GuideTitle}" Style="{StaticResource H3}" />
-                        <TextBlock Text="{h:Loc Settings_GuideDesc}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                <c:RowItem Glyph="&#xE7B3;" Title="{h:Loc Settings_DryTitle}" Description="{h:Loc Settings_DryDesc}" IsFirst="True">
+                    <c:RowItem.Action><CheckBox Style="{StaticResource Switch}" AutomationProperties.Name="{h:Loc Settings_DryTitle}" IsChecked="{Binding DryRun}" /></c:RowItem.Action>
+                </c:RowItem>
+                <c:RowItem Glyph="&#xE81C;" Title="{h:Loc Settings_RpTitle}" Description="{h:Loc Settings_RpDesc}">
+                    <c:RowItem.Action><CheckBox Style="{StaticResource Switch}" AutomationProperties.Name="{h:Loc Settings_RpTitle}" IsChecked="{Binding OfferRestorePoint}" /></c:RowItem.Action>
+                    <Button Content="{h:Loc Settings_RpNow}" Command="{Binding CreateRestorePointCommand}" HorizontalAlignment="Left" />
+                </c:RowItem>
                     </StackPanel>
-                </DockPanel>
-            </Border>
-
-
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <DockPanel>
-                    <Button DockPanel.Dock="Right" Content="{h:Loc Settings_UpdateCheck}" Command="{Binding CheckUpdateCommand}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                </Border>
+                <Border Style="{StaticResource Panel}" Margin="0,16,0,0">
                     <StackPanel>
-                        <TextBlock Text="{h:Loc Settings_UpdateTitle}" Style="{StaticResource H3}" />
-                        <TextBlock Text="{Binding UpdateStatus}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                <c:RowItem Glyph="&#xE896;" Title="winget" Description="{Binding WingetStatus}" IsFirst="True">
+                    <c:RowItem.Action><Button Content="{h:Loc Settings_WingetInstall}" Command="{Binding InstallWingetCommand}" /></c:RowItem.Action>
+                </c:RowItem>
+                <c:RowItem Glyph="&#xE7FC;" Title="Ludusavi" Description="{Binding LudusaviStatus}">
+                    <c:RowItem.Action><Button Content="{h:Loc Settings_LudusaviUpdate}" Command="{Binding UpdateLudusaviCommand}" /></c:RowItem.Action>
+                </c:RowItem>
+                <c:RowItem Glyph="&#xE8B7;" Title="{h:Loc Settings_FoldersTitle}" Description="{h:Loc Settings_FoldersDesc}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding BaseDir}" Style="{StaticResource Mono}" Margin="0,-4,0,10" TextWrapping="Wrap" />
+                        <WrapPanel><Button Content="{h:Loc Settings_OpenBase}" Command="{Binding OpenFolderCommand}" CommandParameter="base" Margin="0,0,8,6" /><Button Content="{h:Loc Settings_OpenData}" Command="{Binding OpenFolderCommand}" CommandParameter="data" Margin="0,0,8,6" /><Button Content="{h:Loc Settings_OpenLogs}" Command="{Binding OpenFolderCommand}" CommandParameter="logs" Margin="0,0,8,6" /><Button Content="{h:Loc Settings_OpenTools}" Command="{Binding OpenFolderCommand}" CommandParameter="tools" Margin="0,0,8,6" /></WrapPanel>
                     </StackPanel>
-                </DockPanel>
-            </Border>
-
-            <TextBlock Style="{StaticResource Caption}" Margin="4,16,0,0">
-                <Run Text="Rebornix" /><Run Text=" v" /><Run Text="{Binding Version, Mode=OneWay}" /><Run Text=" · " /><Run Text="{h:Loc Settings_About}" />
-            </TextBlock>
-        </StackPanel>
-    </ScrollViewer>
+                </c:RowItem>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Panel}" Margin="0,16,0,0">
+                    <StackPanel>
+                <c:RowItem Glyph="&#xE897;" Title="{h:Loc Settings_GuideTitle}" Description="{h:Loc Settings_GuideDesc}" IsFirst="True">
+                    <c:RowItem.Action><StackPanel Orientation="Horizontal"><Button Content="{h:Loc Settings_ShowWelcome}" Command="{Binding ShowWelcomeCommand}" Margin="0,0,8,0" /><Button Content="{h:Loc Home_Guide}" Command="{Binding ShowGuideCommand}" /></StackPanel></c:RowItem.Action>
+                </c:RowItem>
+                <c:RowItem Glyph="&#xE895;" Title="{h:Loc Settings_UpdateTitle}" Description="{Binding UpdateStatus}">
+                    <c:RowItem.Action><Button Content="{h:Loc Settings_UpdateCheck}" Command="{Binding CheckUpdateCommand}" /></c:RowItem.Action>
+                </c:RowItem>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource Caption}" Margin="4,16,0,0"><Run Text="Rebornix" /><Run Text=" v" /><Run Text="{Binding Version, Mode=OneWay}" /><Run Text=" · " /><Run Text="{h:Loc Settings_About}" /></TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

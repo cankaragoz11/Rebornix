@@ -4,71 +4,64 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:h="clr-namespace:Rebornix.Helpers"
+             xmlns:c="clr-namespace:Rebornix.Controls"
              xmlns:vm="clr-namespace:Rebornix.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:LogsViewModel}">
-    <Grid Margin="32,28,32,20">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="260" />
-        </Grid.ColumnDefinitions>
-
-        <DockPanel Grid.ColumnSpan="2" Margin="0,0,0,16">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Content="{h:Loc Logs_OpenCurrent}" Command="{Binding OpenLogFileCommand}" Margin="0,0,8,0" />
-                <Button Content="{h:Loc Logs_OpenFolder}" Command="{Binding OpenLogFolderCommand}" Margin="0,0,8,0" />
-                <Button Content="{h:Loc Logs_ClearView}" Command="{Binding ClearViewCommand}" />
-            </StackPanel>
+        <Border Style="{StaticResource PageHeader}">
             <StackPanel>
                 <TextBlock Text="{h:Loc Logs_Title}" Style="{StaticResource H1}" />
-                <TextBlock Text="{h:Loc Logs_Subtitle}" Style="{StaticResource Dim}" Margin="0,6,0,0" />
+                <TextBlock Text="{h:Loc Logs_Subtitle}" Style="{StaticResource Dim}" Margin="0,4,0,0" MaxWidth="700" HorizontalAlignment="Left" />
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <Button Content="{h:Loc Logs_OpenCurrent}" Command="{Binding OpenLogFileCommand}" Margin="0,0,8,0" />
+                    <Button Content="{h:Loc Logs_OpenFolder}" Command="{Binding OpenLogFolderCommand}" Margin="0,0,8,0" />
+                    <Button Style="{StaticResource GhostButton}" Content="{h:Loc Logs_ClearView}" Command="{Binding ClearViewCommand}" />
+                </StackPanel>
             </StackPanel>
-        </DockPanel>
-
-        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="8">
-            <ListBox ItemsSource="{Binding Entries}" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource PlainItem}"
-                     VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Grid Margin="6,2">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="72" />
-                                <ColumnDefinition Width="80" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{Binding TimeText}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="{StaticResource TextDimBrush}" />
-                            <TextBlock Grid.Column="1" Text="{Binding Level}" FontFamily="{StaticResource MonoFont}" FontSize="12.5"
-                                       Foreground="{Binding Level, Converter={StaticResource LogBrush}}" />
-                            <TextBlock Grid.Column="2" Text="{Binding Message}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" TextWrapping="Wrap"
-                                       Foreground="{Binding Level, Converter={StaticResource LogBrush}}" />
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
         </Border>
-
-        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0" Padding="12">
-            <DockPanel>
-                <DockPanel DockPanel.Dock="Top" Margin="4,0,0,8">
-                    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE72C;" Command="{Binding RefreshFilesCommand}" />
-                    <TextBlock Text="{h:Loc Logs_Files}" Style="{StaticResource H3}" VerticalAlignment="Center" />
-                </DockPanel>
-                <ListBox ItemsSource="{Binding Files}" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource PlainItem}">
+        <Grid Grid.Row="1" Margin="36,4,36,28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="220" />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Panel}" Padding="10">
+                <ListBox ItemsSource="{Binding Entries}" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource PlainItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" HorizontalAlignment="Stretch"
-                                    Command="{Binding DataContext.OpenLogFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                    CommandParameter="{Binding}">
-                                <TextBlock Text="{Binding}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" />
+                            <Grid Margin="6,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="76" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TimeText}" Style="{StaticResource Mono}" Foreground="{StaticResource TextDimBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Level}" Style="{StaticResource Mono}" Foreground="{Binding Level, Converter={StaticResource LogBrush}}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Message}" Style="{StaticResource Mono}" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+            <DockPanel Grid.Column="1" Margin="20,0,0,0">
+                <DockPanel DockPanel.Dock="Top" Margin="10,0,0,6">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE72C;" Command="{Binding RefreshFilesCommand}" ToolTip="{h:Loc Btn_Refresh}" AutomationProperties.Name="{h:Loc Btn_Refresh}" />
+                    <TextBlock Text="{h:Loc Logs_Files}" Style="{StaticResource H3}" VerticalAlignment="Center" />
+                </DockPanel>
+                <ListBox ItemsSource="{Binding Files}" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource PlainItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource GhostButton}" HorizontalContentAlignment="Left" HorizontalAlignment="Stretch" Padding="10,7"
+                                    Command="{Binding DataContext.OpenLogFileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+                                <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
                             </Button>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
             </DockPanel>
-        </Border>
+        </Grid>
     </Grid>
 </UserControl>

@@ -10,7 +10,7 @@
   <data name="Backup_AppCopied" xml:space="preserve"><value>App, catalog and Ludusavi copied to the backup folder: {0}</value></data>
   <data name="Backup_AppCopyFailed" xml:space="preserve"><value>Could not copy the app into the backup folder: {0}</value></data>
   <data name="Backup_AppsDesc" xml:space="preserve"><value>The list of apps installed via winget is saved as JSON. Programs winget doesn&apos;t know are written to a separate &quot;install manually&quot; list.</value></data>
-  <data name="Backup_AppsTitle" xml:space="preserve"><value>c) App list</value></data>
+  <data name="Backup_AppsTitle" xml:space="preserve"><value>App list</value></data>
   <data name="Backup_BadPath" xml:space="preserve"><value>The backup folder path is invalid.</value></data>
   <data name="Backup_ChooseFolder" xml:space="preserve"><value>Choose the folder to save the backup in</value></data>
   <data name="Backup_Confirm" xml:space="preserve"><value>The backup will be written to:
@@ -20,7 +20,7 @@ No file on your PC is deleted or changed; everything is only read and copied int
   <data name="Backup_DoneTitle" xml:space="preserve"><value>Backup summary</value></data>
   <data name="Backup_DriversDesc" xml:space="preserve"><value>Drivers installed after Windows (third-party) are exported. Network/Wi-Fi drivers are always included.</value></data>
   <data name="Backup_DriversHint" xml:space="preserve"><value>You can pick which drivers to back up one by one on the &quot;Drivers&quot; page on the left.</value></data>
-  <data name="Backup_DriversTitle" xml:space="preserve"><value>a) Drivers</value></data>
+  <data name="Backup_DriversTitle" xml:space="preserve"><value>Drivers</value></data>
   <data name="Backup_ExistingMessage" xml:space="preserve"><value>There is already a backup in {0}.
 
 The old backup is NOT deleted; it is moved into a &quot;_PreviousBackup_DATE&quot; folder in the same place and a new backup is made.</value></data>
@@ -32,9 +32,9 @@ The old backup is NOT deleted; it is moved into a &quot;_PreviousBackup_DATE&quo
   <data name="Backup_NothingSelected" xml:space="preserve"><value>No section was selected for backup.</value></data>
   <data name="Backup_PreviousMoved" xml:space="preserve"><value>Previous backup moved: {0}</value></data>
   <data name="Backup_SavesDesc" xml:space="preserve"><value>Game saves are found and copied with Ludusavi. You can also add your own folders.</value></data>
-  <data name="Backup_SavesTitle" xml:space="preserve"><value>d) Game and app saves</value></data>
+  <data name="Backup_SavesTitle" xml:space="preserve"><value>Game and app saves</value></data>
   <data name="Backup_SettingsDesc" xml:space="preserve"><value>Theme, wallpaper, taskbar, File Explorer, mouse/keyboard, regional formats and user environment variables. Details on the &quot;Windows Settings&quot; page.</value></data>
-  <data name="Backup_SettingsTitle" xml:space="preserve"><value>e) Windows settings</value></data>
+  <data name="Backup_SettingsTitle" xml:space="preserve"><value>Windows settings</value></data>
   <data name="Backup_Start" xml:space="preserve"><value>Start backup</value></data>
   <data name="Backup_Subtitle" xml:space="preserve"><value>Before you reinstall: drivers, Wi-Fi, app list, game saves and Windows settings are saved to a second drive.</value></data>
   <data name="Backup_SystemDriveBanner" xml:space="preserve"><value>The target you picked is the drive Windows is installed on. A reinstall wipes everything on it, including your backup! Please choose a second drive, an external drive or a USB stick.</value></data>
@@ -50,7 +50,7 @@ Do you still want to continue?</value></data>
   <data name="Backup_TargetTitle" xml:space="preserve"><value>Backup target</value></data>
   <data name="Backup_Title" xml:space="preserve"><value>Back up</value></data>
   <data name="Backup_WifiDesc" xml:space="preserve"><value>OFF by default. If you turn it on, your saved Wi-Fi networks and passwords are backed up into a single file encrypted with a password you choose.</value></data>
-  <data name="Backup_WifiTitle" xml:space="preserve"><value>b) Wi-Fi passwords</value></data>
+  <data name="Backup_WifiTitle" xml:space="preserve"><value>Wi-Fi passwords</value></data>
   <data name="Btn_Browse" xml:space="preserve"><value>Browse…</value></data>
   <data name="Btn_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Btn_Clear" xml:space="preserve"><value>Clear</value></data>
@@ -579,16 +579,12 @@ Items: {1}</value></data>
   <data name="Wel_Start" xml:space="preserve"><value>Get started</value></data>
   <data name="Wel_Guide" xml:space="preserve"><value>How does it work?</value></data>
   <data name="Wel_Language" xml:space="preserve"><value>Language</value></data>
-  <data name="Wel_S1_Kicker" xml:space="preserve"><value>WELCOME</value></data>
   <data name="Wel_S1_Title" xml:space="preserve"><value>Give your PC a fresh start.</value></data>
   <data name="Wel_S1_Text" xml:space="preserve"><value>Save everything before you reinstall, then bring it all back in one click.</value></data>
-  <data name="Wel_S2_Kicker" xml:space="preserve"><value>BEFORE REINSTALL</value></data>
   <data name="Wel_S2_Title" xml:space="preserve"><value>Back up in one click</value></data>
   <data name="Wel_S2_Text" xml:space="preserve"><value>Your drivers, Wi-Fi passwords, apps, game saves and settings, in one folder on a second drive.</value></data>
-  <data name="Wel_S3_Kicker" xml:space="preserve"><value>AFTER REINSTALL</value></data>
   <data name="Wel_S3_Title" xml:space="preserve"><value>Everything comes back</value></data>
   <data name="Wel_S3_Text" xml:space="preserve"><value>In the right order, automatically. Just sit back and watch.</value></data>
-  <data name="Wel_S4_Kicker" xml:space="preserve"><value>SAFE AND SIMPLE</value></data>
   <data name="Wel_S4_Title" xml:space="preserve"><value>Ready when you are</value></data>
   <data name="Wel_S4_Text" xml:space="preserve"><value>No installation, English, Turkish and German, and every step can be undone.</value></data>
   <data name="Wel_Chip_Drivers" xml:space="preserve"><value>Drivers</value></data>
@@ -675,10 +671,10 @@ Sign in to your browser, activate your licenses and copy your personal files bac
 Already reinstalled → Restore
 Just want to install apps → Quick Install</value></data>
   <data name="Onb_P7_Tip" xml:space="preserve"><value></value></data>
-  <data name="Nav_SectionBefore" xml:space="preserve"><value>BEFORE REINSTALL</value></data>
-  <data name="Nav_SectionAfter" xml:space="preserve"><value>AFTER REINSTALL</value></data>
-  <data name="Nav_SectionTools" xml:space="preserve"><value>TOOLS</value></data>
-  <data name="Nav_SectionApp" xml:space="preserve"><value>APP</value></data>
+  <data name="Nav_SectionBefore" xml:space="preserve"><value>Before reinstall</value></data>
+  <data name="Nav_SectionAfter" xml:space="preserve"><value>After reinstall</value></data>
+  <data name="Nav_SectionTools" xml:space="preserve"><value>Tools</value></data>
+  <data name="Nav_SectionApp" xml:space="preserve"><value>App</value></data>
   <data name="Home_BackupCta" xml:space="preserve"><value>Start backup</value></data>
   <data name="Home_RestoreCta" xml:space="preserve"><value>Start restore</value></data>
   <data name="Home_StepNote" xml:space="preserve"><value>Keep the backup on a second disk or USB stick. The disk Windows is installed on is wiped during the reinstall.</value></data>
@@ -718,7 +714,7 @@ Other backup: {1}</value></data>
   <data name="Compare_Folders" xml:space="preserve"><value>Your own folders</value></data>
   <data name="Compare_FewerFiles" xml:space="preserve"><value>{0}: {1} files in the other backup, {2} in this one</value></data>
   <data name="Compare_WifiCount" xml:space="preserve"><value>{0} networks in the other backup, {1} in this one (names are encrypted)</value></data>
-  <data name="Backup_PcTitle" xml:space="preserve"><value>f) PC information</value></data>
+  <data name="Backup_PcTitle" xml:space="preserve"><value>PC information</value></data>
   <data name="Backup_PcDesc" xml:space="preserve"><value>Motherboard, processor, graphics card, memory, drives, network card and your printers are written into the backup as PC-Info.txt. If a driver is missing after the reinstall, you know what to look for. Serial numbers and product keys are not written.</value></data>
   <data name="Backup_PcShow" xml:space="preserve"><value>Show now</value></data>
   <data name="Step_PcInfo" xml:space="preserve"><value>PC information</value></data>
@@ -741,9 +737,9 @@ Other backup: {1}</value></data>
   <data name="Pc_KeyNotInBoard" xml:space="preserve"><value>Windows activation: No Windows key was found in the motherboard. Before you reinstall, look at Settings &gt; System &gt; Activation. If it says &quot;digital license&quot;, sign in with your Microsoft account, then install the same edition. If you bought a key, keep it at hand.</value></data>
   <data name="Pc_MissingDriver" xml:space="preserve"><value>If a driver is missing after the reinstall: on another device, look up the model of the motherboard (on a laptop, the computer) on the maker&apos;s site and download the driver from its support page. If the model doesn&apos;t help, search for the ID in square brackets.</value></data>
   <data name="Pc_NoSecrets" xml:space="preserve"><value>This file does not contain this PC&apos;s serial numbers, network address or product key.</value></data>
-  <data name="Backup_BrowserTitle" xml:space="preserve"><value>g) Browser bookmarks and extensions</value></data>
+  <data name="Backup_BrowserTitle" xml:space="preserve"><value>Browser bookmarks and extensions</value></data>
   <data name="Backup_BrowserDesc" xml:space="preserve"><value>Bookmarks from Chrome, Edge, Firefox, Opera, Brave, Vivaldi and Yandex are saved as files any browser can import, and your extensions as a page of links. Passwords, history and cookies are not touched. For Firefox, its own latest automatic copy is used.</value></data>
-  <data name="Backup_FontsTitle" xml:space="preserve"><value>h) Fonts</value></data>
+  <data name="Backup_FontsTitle" xml:space="preserve"><value>Fonts</value></data>
   <data name="Backup_FontsDesc" xml:space="preserve"><value>Copies the fonts you installed yourself. Fonts that came with Windows or were installed for all users are left out.</value></data>
   <data name="Step_Browsers" xml:space="preserve"><value>Browser bookmarks</value></data>
   <data name="Step_Fonts" xml:space="preserve"><value>Fonts</value></data>
@@ -769,7 +765,7 @@ Other backup: {1}</value></data>
 Replace the old Rebornix.exe with the new one. Your backups and settings stay in the same folder.</value></data>
   <data name="Settings_UpdateOpen" xml:space="preserve"><value>Open download page</value></data>
   <data name="Settings_UpdateError" xml:space="preserve"><value>Could not reach GitHub. Check your internet connection and try again.</value></data>
-  <data name="Backup_DevTitle" xml:space="preserve"><value>i) Developer settings</value></data>
+  <data name="Backup_DevTitle" xml:space="preserve"><value>Developer settings</value></data>
   <data name="Backup_DevDesc" xml:space="preserve"><value>If you write code: your git settings, VS Code, VSCodium and Cursor settings with the list of extensions, Windows Terminal and your PowerShell profile. Does nothing if you have none of these. SSH keys are left out because they are like passwords.</value></data>
   <data name="Step_Developer" xml:space="preserve"><value>Developer settings</value></data>
   <data name="Dry_Developer" xml:space="preserve"><value>[DRY RUN] {0} settings files would be copied to: {1}</value></data>
@@ -786,4 +782,6 @@ Replace the old Rebornix.exe with the new one. Your backups and settings stay in
   <data name="Restore_DevKept" xml:space="preserve"><value>A different version was kept for: {0}. The old file is in the same folder, its name ends in {1}.</value></data>
   <data name="Pc_Printer" xml:space="preserve"><value>Printer</value></data>
   <data name="Pc_PrinterDefault" xml:space="preserve"><value>default</value></data>
+  <data name="Catalog_SearchHint" xml:space="preserve"><value>Search apps</value></data>
+  <data name="Backup_WhatTitle" xml:space="preserve"><value>What should be backed up?</value></data>
 </root>

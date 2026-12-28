@@ -7,6 +7,8 @@ public enum LogLevel { Debug, Info, Success, Warning, Error }
 public sealed record LogEntry(DateTime Time, LogLevel Level, string Message)
 {
     public string TimeText => Time.ToString("HH:mm:ss");
+    /// <summary>Alt çubukta tek başına görünen hali: logdaki "başladı / bitti" işaretleri olmadan.</summary>
+    public string Headline => Message.TrimStart('▶', '■', ' ');
 }
 
 public enum ItemStatus { Pending, Running, Success, AlreadyInstalled, Skipped, Failed, DryRun }
