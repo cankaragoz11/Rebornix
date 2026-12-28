@@ -4,6 +4,8 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-28
+
 ### Changed
 - **New look.** The whole interface was redrawn: navy and white themes with one blue action colour, lists of rows instead of walls of identical boxes, a clear path from *Back up* to *Restore* on the home page, numbered restore steps joined by a line, and a proper empty state when no backup is found. The restore steps now only show up once a backup is selected.
 - **Motion.** Menu highlight, buttons, switches, tick boxes and the progress bar move smoothly. All of it switches off when animations are turned off in Windows.
@@ -55,7 +57,8 @@ All notable changes to Rebornix are listed here. Older versions are described on
 ### Maintenance
 - Dependabot keeps NuGet packages and GitHub Actions up to date.
 
-[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/Rebornix/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/cankaragoz11/Rebornix/compare/v1.5.0...v1.6.0
