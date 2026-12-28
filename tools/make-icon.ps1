@@ -1,5 +1,5 @@
 # Rebornix uygulama ikonunu (Assets\Rebornix.ico) üretir.
-# Tasarım, Themes\Dark.xaml içindeki "LogoImage" vektör çizimiyle aynıdır (64x64 birimlik tasarım alanı).
+# Tasarım, Themes\Styles.xaml içindeki "LogoImage" vektör çizimiyle aynıdır (64x64 birimlik tasarım alanı).
 # Kullanım: powershell -ExecutionPolicy Bypass -File tools\make-icon.ps1
 param([string]$Out = (Join-Path $PSScriptRoot '..\src\Rebornix\Assets\Rebornix.ico'))
 
@@ -26,24 +26,11 @@ function Render([int]$size) {
     $g.ScaleTransform($s, $s)
 
     $bg = New-RoundRect 0 0 64 64 16
-    # Marka gradyanı: mor → indigo → mavi
-    $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush (New-Object System.Drawing.PointF 0, 0), (New-Object System.Drawing.PointF 64, 64), ([System.Drawing.Color]::White), ([System.Drawing.Color]::White)
-    $blend = New-Object System.Drawing.Drawing2D.ColorBlend 3
-    $blend.Colors = [System.Drawing.Color[]]@([System.Drawing.Color]::FromArgb(255, 0x8B, 0x5C, 0xF6), [System.Drawing.Color]::FromArgb(255, 0x63, 0x66, 0xF1), [System.Drawing.Color]::FromArgb(255, 0x3B, 0x82, 0xF6))
-    $blend.Positions = [single[]]@(0, 0.5, 1)
-    $brush.InterpolationColors = $blend
-    $g.FillPath($brush, $bg)
-
-    # Üstten hafif parlaklık
-    $shine = New-Object System.Drawing.Drawing2D.LinearGradientBrush (New-Object System.Drawing.PointF 0, -1), (New-Object System.Drawing.PointF 0, 65), ([System.Drawing.Color]::White), ([System.Drawing.Color]::White)
-    $sb = New-Object System.Drawing.Drawing2D.ColorBlend 3
-    $sb.Colors = [System.Drawing.Color[]]@([System.Drawing.Color]::FromArgb(51, 255, 255, 255), [System.Drawing.Color]::FromArgb(0, 255, 255, 255), [System.Drawing.Color]::FromArgb(0, 255, 255, 255))
-    $sb.Positions = [single[]]@(0, 0.55, 1)
-    $shine.InterpolationColors = $sb
-    $g.FillPath($shine, $bg)
+    # Marka mavisi (Themes\Colors.*.xaml içindeki AccentBrush)
+    $g.FillPath((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 0x2F, 0x6B, 0xF0))), $bg)
 
     # Yeniden doğuş halkası: merkez (32,32), yarıçap 24, -50°'den saat yönünde 280°
-    $ringColor = [System.Drawing.Color]::FromArgb(217, 255, 255, 255)
+    $ringColor = [System.Drawing.Color]::White
     $pen = New-Object System.Drawing.Pen $ringColor, 4.2
     $pen.StartCap = 'Round'; $pen.EndCap = 'Round'
     $g.DrawArc($pen, 8, 8, 48, 48, -50, 280)
