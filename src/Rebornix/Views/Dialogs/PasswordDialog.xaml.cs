@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using Rebornix.Helpers;
+using Rebornix.Controls;
 using Rebornix.Services;
 
 namespace Rebornix.Views.Dialogs;
@@ -15,6 +16,7 @@ public partial class PasswordDialog : Window
     public PasswordDialog(string title, string message, bool confirm, string? error)
     {
         InitializeComponent();
+        Loaded += (_, _) => Ui.Play(Shell, 0, 10);
         _confirm = confirm;
         TitleText.Text = title;
         MessageText.Text = message;

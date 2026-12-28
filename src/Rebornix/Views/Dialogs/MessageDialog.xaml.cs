@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using Rebornix.Controls;
 using Rebornix.Services;
 
 namespace Rebornix.Views.Dialogs;
@@ -13,6 +14,7 @@ public partial class MessageDialog : Window
     public MessageDialog(DialogKind kind, string title, string message, string[] buttons)
     {
         InitializeComponent();
+        Loaded += (_, _) => Ui.Play(Shell, 0, 10);
         TitleText.Text = title;
         MessageText.Text = message;
 
@@ -21,7 +23,7 @@ public partial class MessageDialog : Window
             DialogKind.Warning => ("", "WarningBrush", "WarningSoftBrush"),
             DialogKind.Error => ("", "DangerBrush", "DangerSoftBrush"),
             DialogKind.Danger => ("", "DangerBrush", "DangerSoftBrush"),
-            DialogKind.Question => ("", "AccentHoverBrush", "AccentSoftBrush"),
+            DialogKind.Question => ("", "AccentTextBrush", "AccentSoftBrush"),
             _ => ("", "InfoBrush", "InfoSoftBrush")
         };
         IconGlyph.Text = glyph;
