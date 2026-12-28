@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cankaragoz11/Rebornix/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/Rebornix?style=for-the-badge&color=E8793F&label=S%C3%BCr%C3%BCm" alt="Sürüm"></a>
+  <a href="https://github.com/cankaragoz11/Rebornix/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/Rebornix?style=for-the-badge&color=2F6BF0&label=S%C3%BCr%C3%BCm" alt="Sürüm"></a>
   <a href="https://github.com/cankaragoz11/Rebornix/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/cankaragoz11/Rebornix/ci.yml?branch=main&style=for-the-badge&label=Testler" alt="Testler"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3F3A36?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Kurulum-gerekmez-3F3A36?style=for-the-badge" alt="Kurulum gerekmez">
@@ -23,13 +23,13 @@
 
 <br>
 
-## 🟠 Şu an ne yapmalıyım? (3 adım)
+## 🔵 Şu an ne yapmalıyım? (3 adım)
 
-> **Kısaca:** Aşağıdaki turuncu düğmeden **tek bir dosya** indireceksin: `Rebornix.exe`. Kurulum yok; indirdiğin dosya programın kendisi.
+> **Kısaca:** Aşağıdaki mavi düğmeden **tek bir dosya** indireceksin: `Rebornix.exe`. Kurulum yok; indirdiğin dosya programın kendisi.
 
 <p align="center">
   <a href="https://github.com/cankaragoz11/Rebornix/releases/latest/download/Rebornix.exe">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20Rebornix.exe%20%C4%B0ND%C4%B0R%20%20(~64%20MB)-E8793F?style=for-the-badge" alt="Rebornix.exe İndir" height="54">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20Rebornix.exe%20%C4%B0ND%C4%B0R%20%20(~64%20MB)-2F6BF0?style=for-the-badge" alt="Rebornix.exe İndir" height="54">
   </a>
 </p>
 

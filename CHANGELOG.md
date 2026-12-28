@@ -4,6 +4,17 @@ All notable changes to Rebornix are listed here. Older versions are described on
 
 ## [Unreleased]
 
+### Changed
+- **New look.** The whole interface was redrawn: navy and white themes with one blue action colour, lists of rows instead of walls of identical boxes, a clear path from *Back up* to *Restore* on the home page, numbered restore steps joined by a line, and a proper empty state when no backup is found. The restore steps now only show up once a backup is selected.
+- **Motion.** Menu highlight, buttons, switches, tick boxes and the progress bar move smoothly. All of it switches off when animations are turned off in Windows.
+- Quick Install cards fill the whole width of the window and each app has its own colour. The log panel at the bottom is closed until you open it.
+
+### Fixed
+- The window froze for up to a second when a page started another program (for example when opening Settings). Programs now start in the background.
+- The bar at the bottom showed a green tick even when the last job had failed. It now shows a warning or error sign, and a long message ends with "…" and can be read by pointing at it.
+- The header of the Logs page was squeezed in a small window.
+- When saving a selection as a profile, *OK* stays off until you type a name.
+
 ## [1.8.0] - 2026-12-28
 
 ### Added

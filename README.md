@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cankaragoz11/Rebornix/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/Rebornix?style=for-the-badge&color=E8793F&label=Release" alt="Release"></a>
+  <a href="https://github.com/cankaragoz11/Rebornix/releases/latest"><img src="https://img.shields.io/github/v/release/cankaragoz11/Rebornix?style=for-the-badge&color=2F6BF0&label=Release" alt="Release"></a>
   <a href="https://github.com/cankaragoz11/Rebornix/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/cankaragoz11/Rebornix/ci.yml?branch=main&style=for-the-badge&label=Tests" alt="Tests"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3F3A36?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Install-not%20needed-3F3A36?style=for-the-badge" alt="No install needed">
@@ -23,13 +23,13 @@
 
 <br>
 
-## 🟠 What do I do now? (3 steps)
+## 🔵 What do I do now? (3 steps)
 
-> **In short:** download **one file**, `Rebornix.exe`, with the orange button below. There's nothing to install; the file you download *is* the app.
+> **In short:** download **one file**, `Rebornix.exe`, with the blue button below. There's nothing to install; the file you download *is* the app.
 
 <p align="center">
   <a href="https://github.com/cankaragoz11/Rebornix/releases/latest/download/Rebornix.exe">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20DOWNLOAD%20Rebornix.exe%20%20(~64%20MB)-E8793F?style=for-the-badge" alt="Download Rebornix.exe" height="54">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20DOWNLOAD%20Rebornix.exe%20%20(~64%20MB)-2F6BF0?style=for-the-badge" alt="Download Rebornix.exe" height="54">
   </a>
 </p>
 
