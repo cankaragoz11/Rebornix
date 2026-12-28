@@ -76,7 +76,8 @@ public static class ProcessRunner
             lock (sbErr) sbErr.AppendLine(e.Data);
         };
 
-        p.Start();
+        // Programı başlatmak (virüs taraması yüzünden) bir saniye sürebilir; pencere bu sırada donmasın
+        await Task.Run(p.Start, CancellationToken.None);
         p.BeginOutputReadLine();
         p.BeginErrorReadLine();
 
