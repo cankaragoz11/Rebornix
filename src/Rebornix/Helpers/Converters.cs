@@ -121,6 +121,28 @@ public sealed class SameValueConverter : IMultiValueConverter
     public object[] ConvertBack(object value, Type[] targetTypes, object? parameter, CultureInfo culture) => [];
 }
 
+/// <summary>Uygulama adından hep aynı çıkan bir renk: katalogdaki harf kutuları birbirinden ayrılsın diye.</summary>
+public sealed class NameToBrushConverter : IValueConverter
+{
+    // Hepsinin üstünde beyaz yazı okunur (karşıtlık en az 4,5)
+    private static readonly Brush[] Palette =
+        new[] { "#2F63D9", "#7A4FD0", "#B0397F", "#BF3B3B", "#A8551A", "#7C6A12", "#2E7D4F", "#17787F" }.Select(hex =>
+        {
+            var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+            b.Freeze();
+            return (Brush)b;
+        }).ToArray();
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var sum = 7;
+        foreach (var c in value?.ToString() ?? "") sum = unchecked(sum * 31 + c) & 0x7FFFFFFF;
+        return Palette[sum % Palette.Length];
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 public sealed class EqualsToVisibilityConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>

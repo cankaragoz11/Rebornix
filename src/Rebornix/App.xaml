@@ -20,6 +20,7 @@
             <h:PlusOneConverter x:Key="PlusOne" />
             <h:SameObjectConverter x:Key="SameObject" />
             <h:SameValueConverter x:Key="SameValue" />
+            <h:NameToBrushConverter x:Key="NameBrush" />
 
             <!-- Her sayfa modeli kendi görünümüyle eşleşir -->
             <DataTemplate DataType="{x:Type vm:HomeViewModel}"><v:HomeView /></DataTemplate>

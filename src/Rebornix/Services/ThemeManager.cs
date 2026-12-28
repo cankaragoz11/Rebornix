@@ -36,6 +36,13 @@ public static class ThemeManager
         dictionaries.Clear();
         // Sıra önemli: Styles.xaml renk anahtarlarını uygulama kaynaklarından okur.
         dictionaries.Add(Load(IsDark ? "Themes/Colors.Dark.xaml" : "Themes/Colors.Light.xaml"));
+        // Hareket süreleri de öyle: Windows'ta animasyonlar kapalıysa hepsi sıfır olur.
+        dictionaries.Add(new ResourceDictionary
+        {
+            ["DurFast"] = Controls.Ui.Time(120),
+            ["DurBase"] = Controls.Ui.Time(200),
+            ["DurSlow"] = Controls.Ui.Time(320)
+        });
         dictionaries.Add(Load("Themes/Styles.xaml"));
     }
 
