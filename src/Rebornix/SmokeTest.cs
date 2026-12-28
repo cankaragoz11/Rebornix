@@ -42,6 +42,24 @@ internal static class SmokeTest
             vm.Home.AdminOk = true;
             vm.Home.AdminStatus = Helpers.Loc.Get("Home_AdminOk");
 
+            // Diyaloglar: gerçek metinlerle, modal açılmadan
+            string T(string key) => Helpers.Loc.Get(key);
+            foreach (var (name, dialog) in new (string, Window)[]
+                     {
+                         ("dialog_danger", new Views.Dialogs.MessageDialog(Services.DialogKind.Danger, T("Backup_SystemDriveTitle"), T("Backup_SystemDriveWarning"), [T("Backup_SystemDriveContinue"), T("Btn_Cancel")])),
+                         ("dialog_question", new Views.Dialogs.MessageDialog(Services.DialogKind.Question, T("Settings_UpdateTitle"), Helpers.Loc.F("Settings_UpdateAsk", "9.9.9"), [T("Settings_UpdateOpen"), T("Btn_Later")])),
+                         ("dialog_password", new Views.Dialogs.PasswordDialog(T("Wifi_PasswordTitle"), T("Wifi_PasswordMessage"), true, T("Pwd_Mismatch"))),
+                         ("dialog_unlock", new Views.Dialogs.PasswordDialog(T("Wifi_UnlockTitle"), Helpers.Loc.F("Wifi_UnlockMessage", 1, 3), false, null)),
+                         ("dialog_name", new Views.Dialogs.InputDialog(T("Catalog_ProfileTitle"), T("Catalog_ProfileNamePrompt"), ""))
+                     })
+            {
+                dialog.Owner = window;
+                dialog.Show();
+                await Settle(dialog);
+                Save(dialog, Path.Combine(dir, name + ".png"));
+                dialog.Close();
+            }
+
             vm.Welcome.Open();
             for (var i = 0; i < WelcomeViewModel.SlideCount; i++)
             {
@@ -94,7 +112,7 @@ internal static class SmokeTest
             window.WindowState = WindowState.Normal;
             window.Width = window.MinWidth;
             window.Height = window.MinHeight;
-            foreach (var key in new[] { "home", "backup", "restore", "catalog" })
+            foreach (var key in vm.NavItems.Select(n => n.Key).ToList())
             {
                 vm.Navigate(key);
                 await Settle(window);
@@ -163,7 +181,9 @@ internal static class SmokeTest
     private static void Save(Window w, string file)
     {
         if (w.Content is not FrameworkElement el || el.ActualWidth < 1) return;
-        var rtb = new RenderTargetBitmap((int)el.ActualWidth, (int)el.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        var rtb = new RenderTargetBitmap(
+            (int)(el.ActualWidth + el.Margin.Left + el.Margin.Right), (int)(el.ActualHeight + el.Margin.Top + el.Margin.Bottom),
+            96, 96, PixelFormats.Pbgra32);
         rtb.Render(el);
         var enc = new PngBitmapEncoder();
         enc.Frames.Add(BitmapFrame.Create(rtb));
